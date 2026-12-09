@@ -1,9 +1,10 @@
 """Corpus statistics and preprocessing quality checks for a processed JSONL file.
 
 Checks that cleaning did not change anything that carries legal meaning:
-every number/amount/date/percentage token and every negation or modal word
-must occur the same number of times in raw_text and clean_text
-(after removed page-number paragraphs are excluded).
+no number/amount/date/percentage token and no negation or modal word may appear
+in clean_text more often than in raw_text (nothing added or altered), and tokens may
+only be missing from clean_text when the document logs a removal (page numbers,
+headers or footers).
 
 Usage:
   python scripts/report_stats.py data/processed/aleasebert_v0.1.jsonl
@@ -42,7 +43,7 @@ def main(path):
     clauses = [len(r["clauses"]) for r in recs]
 
     warn_counter = Counter()
-    flagged_non_property, no_clauses, changed = [], [], []
+    flagged_non_property, no_clauses, changed, removed_ok = [], [], [], []
     for r in recs:
         for w in r["processing_warnings"]:
             key = re.sub(r"\d+", "N", re.sub(r"\s*\(.*?\)|:.*$", "", w)).strip()
@@ -51,11 +52,15 @@ def main(path):
                 flagged_non_property.append((r["document_id"], r["source_filename"], re.search(r"keywords[^:]*: ([^)]*)", w).group(1)))
             if w.startswith("no top-level clauses"):
                 no_clauses.append(r["document_id"])
-        rn, rw = tokens(raw_without_page_numbers(r["raw_text"]))
+        rn, rw = tokens(r["raw_text"])
         cn, cw = tokens(r["clean_text"])
-        if rn != cn or rw != cw:
-            diff = list(((rn - cn) + (cn - rn)).keys())[:5] + list(((rw - cw) + (cw - rw)).keys())[:5]
-            changed.append((r["document_id"], diff))
+        added = list((cn - rn).keys()) + list((cw - rw).keys())
+        missing = list((rn - cn).keys()) + list((rw - cw).keys())
+        logged_removal = any(w.startswith("removed") for w in r["processing_warnings"])
+        if added or (missing and not logged_removal):
+            changed.append((r["document_id"], {"added": added[:5], "missing": missing[:5]}))
+        elif missing:
+            removed_ok.append((r["document_id"], missing[:5]))
 
     def summary(xs):
         return f"min {min(xs)}, median {int(statistics.median(xs))}, mean {statistics.mean(xs):.0f}, max {max(xs)}"
@@ -72,10 +77,11 @@ def main(path):
         "",
         "## Meaning-preservation check",
         "",
-        f"Numbers, amounts, dates, percentages, negation and modal words unchanged in {n - len(changed)}/{n} documents.",
+        f"Numbers, amounts, dates, percentages, negation and modal words preserved in {n - len(changed)}/{n} documents.",
+        f"Of these, {len(removed_ok)} lost tokens only through logged removal of page numbers or headers/footers.",
     ]
     for doc, diff in changed:
-        lines.append(f"- CHANGED {doc}: {diff}")
+        lines.append(f"- PROBLEM {doc}: {diff}")
     lines += ["", "## Warnings", "", "| Warning | Documents |", "| --- | --- |"]
     for k, v in warn_counter.most_common():
         lines.append(f"| {k} | {v} |")

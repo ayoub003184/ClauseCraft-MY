@@ -334,3 +334,13 @@ ALB-LEASE-0332,SRC-ALB,azrj1mAMo0M8jIBvpv_97zIQFmjW-lease_contract_224.plain.htm
 ALB-LEASE-0333,SRC-ALB,azTx_oKEHXPE6eAxVs.AQGzsj0fG-lease_423.plain.html,html,8ccbee8b29748fcd779a0ecc669f23e7da14a43a9428381a49eb956d0228f9f1,,false,extracted,,,v0.2,unannotated
 ALB-LEASE-0334,SRC-ALB,azVMqwVBF_D9jfBlqAg989G2P4F4-lease_contract_166.plain.html,html,4826ced362ab1409ab070cd71afc93a0bf201b92031b322bf83568b6a65f8502,,false,extracted,,,v0.2,annotated
 ALB-LEASE-0335,SRC-ALB,azWx5wQq9ND6APZRpGis78V.XLrS-lease_contract_152.plain.html,html,556d573c3fba0b6f88bd5c2f8a67902749d2e1c9c2d9acd39041cd0c8cb41882,,false,extracted,,,v0.2,annotated
+CUAD-PDF-0001,SRC-CUAD,CreditcardscomInc_20070810_S-1_EX-10.33_362297_EX-10.33_Affiliate Agreement.pdf,pdf,70e365473b45a7f2098ad2fd03cf87aeefd11137f22ce59d851cd4078b4d658a,12,false,extracted,,,v0.2,
+CUAD-PDF-0010,SRC-CUAD,2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement.pdf,pdf,db445255a65067160b9e9a7cf23afbd3379a715d000b0576fa8e7f64982e523c,9,false,extracted,,,v0.2,
+CUAD-PDF-0032,SRC-CUAD,AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement.pdf,pdf,c4af82e1da4bc66a56b6a4533286c3e677e8f578eef0ea42c1087df116ae8f6b,63,false,extracted,,,v0.2,
+CUAD-PDF-0055,SRC-CUAD,FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement.pdf,pdf,692444f7ad492a7a15297115d7af9b44412d616570f4df9c72243895a8f7df93,20,false,extracted,,,v0.2,
+CUAD-PDF-0068,SRC-CUAD,BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement.pdf,pdf,e7470bbb08750b163ef63a5b4744148c859efa21eec0ef2259e8fb755e197b60,12,false,extracted,,,v0.2,
+CUAD-PDF-0081,SRC-CUAD,PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1.pdf,pdf,74c17bbd0db5536cf09e6eb2826f765954d4e1624f93448245d28e0bc36cc552,42,false,extracted,,,v0.2,
+CUAD-PDF-0089,SRC-CUAD,Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement.pdf,pdf,4f7f73fad7d3f00c1f17c11894ac56867d049a7de006b38f172120e5c7bf458e,3,false,extracted,,,v0.2,
+CUAD-PDF-0093,SRC-CUAD,ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectual Property Agreement.pdf,pdf,23756d11a458640e4183b8b52f63ddfb2dee8e0eef071365a275e9374c88c4b8,40,false,extracted,,,v0.2,
+CUAD-PDF-0097,SRC-CUAD,ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT.PDF,pdf,b8fc19715a6290de9117291da70632eb1c2575453d228c45f63dbfbe58264dfd,3,false,extracted,,,v0.2,
+CUAD-PDF-0106,SRC-CUAD,AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement.pdf,pdf,2c5fe2d4f89cd8f305e99eefac75177858c8fd57155b4347a3b010e270e3ae8a,10,false,extracted,,,v0.2,
