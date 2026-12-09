@@ -10,7 +10,7 @@ data/tmp/
 *.7z
 
 # Large processed outputs (commit only small permitted samples under tests/fixtures/)
-data/processed/*.jsonl
+data/processed/*
 !data/processed/.gitkeep
 
 # Model weights and caches
