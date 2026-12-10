@@ -1,6 +1,16 @@
 # Download instructions
 
-Raw datasets are not stored in this repository. Download them manually as described below, check the SHA-256 checksum, and unzip them into `data/raw/`, which Git ignores.
+Raw datasets are not stored in this repository. Download them with the script below or manually, check the SHA-256 checksums, and unzip them into `data/raw/`, which Git ignores.
+
+## Automatic download (recommended)
+
+```text
+python scripts/download_data.py
+```
+
+The script downloads both zips into `data/raw/downloads/`, checks the SHA-256 checksums below, unzips them into the folders described below and checks the number of files. A zip with a wrong checksum is not unzipped. To check files you already have without downloading anything, put the zips in `data/raw/downloads/` and run `python scripts/download_data.py --verify-only`.
+
+If the download fails (for example, the repository is offline), use the manual steps below.
 
 Checksums were recorded on 2026-12-10 from the files used to build processing version v0.2.
 
