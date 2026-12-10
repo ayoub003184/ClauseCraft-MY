@@ -4,16 +4,21 @@ All text is invented for testing; it is not a real agreement.
 Creates in tests/fixtures/pdf/:
   01_searchable.pdf  3 pages, repeated header/footer, page numbers, a hyphenated line break,
                      amounts, dates, a percentage and negation
-  02_scanned.pdf     1 page that is only an image (no text layer)
+  02_scanned.pdf     1 page that is only an image (no text layer), clean 200 dpi scan
+  06_poor_scan.pdf   1 image-only page of poor quality (60 dpi, skewed, speckle noise) to test
+                     that low OCR confidence is flagged
   03_rotated.pdf     1 page rotated 90 degrees
   04_corrupted.pdf   truncated file that cannot be opened
   05_password.pdf    password-protected file
 Usage:
   python tests/make_pdf_fixtures.py
 """
+import io
+import random
 from pathlib import Path
 
 import pymupdf
+from PIL import Image, ImageFilter
 
 OUT = Path(__file__).resolve().parent / "fixtures" / "pdf"
 HEADER = "SYNTHETIC TENANCY AGREEMENT - TEST FIXTURE"
@@ -64,7 +69,7 @@ def main():
 
     # Scanned: render page 2 to an image and place only the image on a new page
     src = pymupdf.open(OUT / "01_searchable.pdf")
-    pix = src[1].get_pixmap(dpi=100)
+    pix = src[1].get_pixmap(dpi=200)
     scanned = pymupdf.open()
     page = scanned.new_page(width=595, height=842)
     page.insert_image(page.rect, pixmap=pix)
@@ -79,7 +84,21 @@ def main():
     protected = pymupdf.open(OUT / "01_searchable.pdf")
     protected.save(OUT / "05_password.pdf", encryption=pymupdf.PDF_ENCRYPT_AES_256,
                    owner_pw="owner-test", user_pw="user-test")
-    print(f"Created 5 fixtures in {OUT}")
+    # Poor scan: low resolution, slight skew, blur and random speckles (fixed seed = same file every run)
+    low = src[1].get_pixmap(dpi=60)
+    img = Image.frombytes("RGB", (low.width, low.height), low.samples).convert("L")
+    img = img.rotate(2.5, expand=False, fillcolor=255).filter(ImageFilter.GaussianBlur(0.8))
+    rng = random.Random(42)
+    px = img.load()
+    for _ in range(img.width * img.height // 40):
+        px[rng.randrange(img.width), rng.randrange(img.height)] = rng.choice((0, 90, 160))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    poor = pymupdf.open()
+    page = poor.new_page(width=595, height=842)
+    page.insert_image(page.rect, stream=buf.getvalue())
+    poor.save(OUT / "06_poor_scan.pdf")
+    print(f"Created 6 fixtures in {OUT}")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,8 @@
 What it does, per PDF:
   - Opens the file; records corrupted or password-protected files in the failure list.
   - Reads text blocks page by page (PyMuPDF), keeping page boundaries.
-  - Flags pages with no text layer as scanned (OCR is not applied in this script).
+  - Flags pages with no text layer as scanned. With --ocr, scanned pages are read with
+    Tesseract (300 dpi); the mean word confidence is logged and low-confidence pages are flagged.
   - Removes repeated headers/footers (same text at the top/bottom of >= 50% of pages)
     and standalone page numbers at the top/bottom of a page; every removal is logged.
   - Joins the lines of a block into one paragraph; repairs a line-break hyphen only when
@@ -13,12 +14,15 @@ What it does, per PDF:
 Usage:
   python scripts/extract_pdf.py --input data/raw/cuad/CUAD_v1/full_contract_pdf --source-id SRC-CUAD --prefix CUAD-PDF- --limit 10
   python scripts/extract_pdf.py --input tests/fixtures/pdf --source-id SRC-MYSYN --prefix FIX-PDF- --outdir tests/output
-Requires: pip install pymupdf
+  python scripts/extract_pdf.py --input tests/fixtures/pdf --source-id SRC-TEST --prefix FIX-PDF- --outdir tests/output --no-manifest --ocr
+Requires: pip install pymupdf; for --ocr also pip install pytesseract and the Tesseract program
+(Windows: C:\\Program Files\\Tesseract-OCR, found automatically; or set TESSERACT_CMD).
 """
 import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -34,6 +38,53 @@ CLAUSE_HEADING_RE = re.compile(
     r"^((Section|Article|Item|Clause)\s+(\d+[A-Z]?(?=\W|$)|\d+|[IVXLC]+\b)\.?|(\d{1,2})\.(?!\d))", re.IGNORECASE)
 MIN_TEXT_CHARS = 20  # a page with less text than this but with images is treated as scanned
 EDGE_BLOCKS = 2      # how many blocks at the top and bottom of a page count as header/footer zone
+OCR_DPI = 300
+OCR_LANG = "eng"
+LOW_OCR_CONFIDENCE = 80  # mean word confidence (0-100) below this is flagged for manual checking
+LOW_NUMBER_CONFIDENCE = 85  # an OCR word with a digit (amount, date, clause no.) below this is listed
+WINDOWS_TESSERACT = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+
+
+def setup_ocr():
+    """Load pytesseract and point it at the Tesseract program. Stops with a clear message if missing."""
+    try:
+        import pytesseract
+    except ImportError:
+        raise SystemExit("--ocr needs pytesseract: pip install pytesseract")
+    cmd = os.environ.get("TESSERACT_CMD")
+    if cmd:
+        pytesseract.pytesseract.tesseract_cmd = cmd
+    elif WINDOWS_TESSERACT.exists():
+        pytesseract.pytesseract.tesseract_cmd = str(WINDOWS_TESSERACT)
+    try:
+        version = pytesseract.get_tesseract_version()
+    except Exception:
+        raise SystemExit("Tesseract program not found. Install it or set TESSERACT_CMD to tesseract.exe")
+    return pytesseract, str(version)
+
+
+def ocr_page(page, pytesseract):
+    """OCR one page. Returns (blocks of text, mean word confidence or None, doubtful number words).
+    Words are grouped by Tesseract's block and line numbers so the output has the same
+    shape as PyMuPDF text blocks (one string per block, lines joined by newlines)."""
+    from PIL import Image
+    pix = page.get_pixmap(dpi=OCR_DPI)
+    img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    data = pytesseract.image_to_data(img, lang=OCR_LANG, output_type=pytesseract.Output.DICT)
+    lines, confs, doubtful = defaultdict(list), [], []
+    for i, word in enumerate(data["text"]):
+        conf = float(data["conf"][i])
+        if conf < 0 or not word.strip():
+            continue
+        lines[(data["block_num"][i], data["par_num"][i], data["line_num"][i])].append(word)
+        confs.append(conf)
+        if conf < LOW_NUMBER_CONFIDENCE and any(ch.isdigit() for ch in word):
+            doubtful.append(f"{word} ({conf:.0f})")
+    blocks = defaultdict(list)
+    for (block, par, _line), words in sorted(lines.items()):
+        blocks[(block, par)].append(" ".join(words))
+    texts = ["\n".join(ls) for _key, ls in sorted(blocks.items())]
+    return texts, (sum(confs) / len(confs) if confs else None), doubtful
 
 
 def norm(s):
@@ -45,12 +96,19 @@ def signature(s):
     return re.sub(r"\d+", "#", norm(s).lower())
 
 
-def read_pages(doc):
+def read_pages(doc, ocr=None):
     pages = []
     for page in doc:
         blocks = [b for b in page.get_text("blocks", sort=True) if b[6] == 0]  # text blocks only
         texts = [b[4].strip("\n") for b in blocks if b[4].strip()]
-        pages.append({"texts": texts, "has_images": bool(page.get_images()), "rotation": page.rotation})
+        has_images = bool(page.get_images())
+        scanned = sum(len(t) for t in texts) < MIN_TEXT_CHARS and has_images
+        info = {"texts": texts, "has_images": has_images, "rotation": page.rotation,
+                "scanned": scanned, "ocr_conf": None, "ocr": False, "doubtful": []}
+        if scanned and ocr is not None:
+            info["texts"], info["ocr_conf"], info["doubtful"] = ocr_page(page, ocr)
+            info["ocr"] = True
+        pages.append(info)
     return pages
 
 
@@ -65,7 +123,7 @@ def find_repeated_edges(pages):
     return {sig for sig, c in counts.items() if c >= max(3, 0.5 * n) and len(sig) < 120}
 
 
-def build_record(pdf_path, doc_id, source_id, version):
+def build_record(pdf_path, doc_id, source_id, version, ocr=None):
     warnings = []
     data = pdf_path.read_bytes()
     sha = hashlib.sha256(data).hexdigest()
@@ -78,7 +136,7 @@ def build_record(pdf_path, doc_id, source_id, version):
 
     if doc.is_repaired:
         warnings.append("file was damaged and repaired by the PDF reader; text may be incomplete")
-    pages = read_pages(doc)
+    pages = read_pages(doc, ocr)
     empty_pages = [i for i, p in enumerate(pages, 1) if not p["texts"] and not p["has_images"]]
     if empty_pages:
         warnings.append(f"empty page(s) with no text or image: {empty_pages}")
@@ -92,7 +150,7 @@ def build_record(pdf_path, doc_id, source_id, version):
     for pno, p in enumerate(pages, 1):
         if p["rotation"]:
             rotated_pages.append(pno)
-        if sum(len(t) for t in p["texts"]) < MIN_TEXT_CHARS and p["has_images"]:
+        if p["scanned"]:
             scanned_pages.append(pno)
         page_start = None
         last = len(p["texts"]) - 1
@@ -130,10 +188,23 @@ def build_record(pdf_path, doc_id, source_id, version):
         warnings.append(f"repaired {hyphen_fixes} line-break hyphenation(s)")
     if rotated_pages:
         warnings.append(f"rotated page(s): {rotated_pages}")
-    if scanned_pages:
+    ocr_pages = [i for i, p in enumerate(pages, 1) if p["ocr"]]
+    if scanned_pages and not ocr_pages:
         warnings.append(f"scanned page(s) without text layer, OCR not applied: {scanned_pages}")
+    if ocr_pages:
+        confs = {i: pages[i - 1]["ocr_conf"] for i in ocr_pages}
+        shown = ", ".join(f"p{i}={c:.0f}" if c is not None else f"p{i}=none" for i, c in confs.items())
+        warnings.append(f"OCR applied to page(s) {ocr_pages} (Tesseract, {OCR_DPI} dpi); mean word confidence: {shown}; "
+                        "check amounts, dates and names against the page image")
+        low = [i for i, c in confs.items() if c is None or c < LOW_OCR_CONFIDENCE]
+        if low:
+            warnings.append(f"low OCR confidence (< {LOW_OCR_CONFIDENCE}) on page(s) {low}; manual check required")
+        doubtful = [f"p{i}: {w}" for i in ocr_pages for w in pages[i - 1]["doubtful"]]
+        if doubtful and not low:
+            shown_words = "; ".join(doubtful[:10]) + (f"; ... {len(doubtful) - 10} more" if len(doubtful) > 10 else "")
+            warnings.append(f"OCR words with digits below confidence {LOW_NUMBER_CONFIDENCE} (check against image): {shown_words}")
     if not clean_text:
-        warnings.append("no extractable text; document needs OCR")
+        warnings.append("no extractable text; document needs OCR" if not ocr_pages else "no text found even after OCR")
 
     clauses, starts = [], []
     for para, text in zip(paragraphs, clean_parts):
@@ -152,7 +223,7 @@ def build_record(pdf_path, doc_id, source_id, version):
         "document_id": doc_id, "source_id": source_id, "source_filename": pdf_path.name,
         "language": "en", "jurisdiction": "unknown",
         "file_type": "pdf_scanned" if all_scanned else "pdf",
-        "page_count": len(pages), "ocr_used": False,
+        "page_count": len(pages), "ocr_used": bool(ocr_pages),
         "template_family": None, "duplicate_of": None,
         "raw_text": raw_text, "clean_text": clean_text,
         "pages": page_spans or [{"page_number": 1, "start_char": 0, "end_char": 0}],
@@ -202,7 +273,12 @@ def main():
     ap.add_argument("--outdir", default=str(ROOT / "data" / "processed"))
     ap.add_argument("--version", default="v0.2")
     ap.add_argument("--no-manifest", action="store_true", help="do not touch documents.csv (for tests)")
+    ap.add_argument("--ocr", action="store_true", help="run Tesseract OCR on scanned pages")
     args = ap.parse_args()
+    ocr = None
+    if args.ocr:
+        ocr, version = setup_ocr()
+        print(f"OCR on: Tesseract {version}")
 
     all_files, files = pick_files(Path(args.input), args.limit)
     position = {f: i for i, f in enumerate(all_files, 1)}
@@ -217,9 +293,9 @@ def main():
     with open(out_path, "w", encoding="utf-8", newline="\n") as out:
         for path in files:
             doc_id = f"{args.prefix}{position[path]:04d}"
-            record, sha, error = build_record(path, doc_id, args.source_id, args.version)
+            record, sha, error = build_record(path, doc_id, args.source_id, args.version, ocr)
             status = "failed" if error else "extracted"
-            if record and any(w.startswith(("file was damaged", "no extractable text")) for w in record["processing_warnings"]):
+            if record and any(w.startswith(("file was damaged", "no extractable text", "no text found", "low OCR confidence", "OCR words with digits")) for w in record["processing_warnings"]):
                 status = "extracted_with_problems"
             if error:
                 failures.append((doc_id, path.name, error))
@@ -228,7 +304,8 @@ def main():
                 out.write(json.dumps(record, ensure_ascii=False) + "\n")
             rows.append({"document_id": doc_id, "source_id": args.source_id, "source_filename": path.name,
                          "file_type": record["file_type"] if record else "pdf", "checksum_sha256": sha,
-                         "page_count": record["page_count"] if record else "", "ocr_used": "false",
+                         "page_count": record["page_count"] if record else "",
+                         "ocr_used": str(record["ocr_used"]).lower() if record else "false",
                          "processing_status": status, "duplicate_of": "", "template_family": "",
                          "processing_version": args.version, "notes": error or ""})
             print(f"{'OK  ' if not error else 'FAIL'} {doc_id} {path.name[:70]}" + (f"  ({error})" if error else ""))
