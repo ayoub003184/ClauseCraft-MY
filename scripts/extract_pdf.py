@@ -29,6 +29,8 @@ from pathlib import Path
 
 import pymupdf
 
+from structure import detect_schedules, end_clauses_at_schedules
+
 pymupdf.TOOLS.mupdf_display_errors(False)  # report problems as warnings instead of console noise
 ROOT = Path(__file__).resolve().parent.parent
 SPACE_RE = re.compile(r"[ \t   ]+")
@@ -217,6 +219,9 @@ def build_record(pdf_path, doc_id, source_id, version, ocr=None):
                         "parent_clause_id": None, "page_number": pno,
                         "start_char": start, "end_char": max(start, end)})
     warnings.append("clauses detected by heading pattern; check boundaries" if clauses else "no top-level clauses detected")
+    schedules, s_warn = detect_schedules(clean_parts, [p["start_char"] for p in paragraphs], len(clean_text))
+    warnings.extend(s_warn)
+    end_clauses_at_schedules(clauses, schedules)
 
     all_scanned = len(scanned_pages) == len(pages) and pages
     record = {
@@ -227,7 +232,7 @@ def build_record(pdf_path, doc_id, source_id, version, ocr=None):
         "template_family": None, "duplicate_of": None,
         "raw_text": raw_text, "clean_text": clean_text,
         "pages": page_spans or [{"page_number": 1, "start_char": 0, "end_char": 0}],
-        "paragraphs": paragraphs, "clauses": clauses, "tables": [], "schedules": [],
+        "paragraphs": paragraphs, "clauses": clauses, "tables": [], "schedules": schedules,
         "processing_warnings": warnings, "processing_version": version,
     }
     return record, sha, None
@@ -252,16 +257,29 @@ def pick_files(folder, limit):
     return files, picked
 
 
-def update_documents_csv(source_id, rows):
+def update_documents_csv(source_id, rows, prefix):
+    """Replace this run's rows (same source_id and document_id prefix); keep everything else,
+    so a source with both PDF and DOCX files keeps the rows of the other format."""
     path = ROOT / "data" / "manifests" / "documents.csv"
     with open(path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fields = reader.fieldnames
-        kept = [r for r in reader if r["source_id"] != source_id]
+        kept = [r for r in reader if not (r["source_id"] == source_id and r["document_id"].startswith(prefix))]
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         writer.writerows(kept + rows)
+
+
+def write_failure_report(out_path, rows):
+    """Save failed and problem files next to the JSONL, e.g. cuad_pdf_v0.2_failures.csv."""
+    problems = [r for r in rows if r["processing_status"] != "extracted"]
+    path = out_path.with_name(out_path.stem + "_failures.csv")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["document_id", "source_filename", "processing_status", "notes"])
+        writer.writeheader()
+        writer.writerows({k: r[k] for k in writer.fieldnames} for r in problems)
+    return path, len(problems)
 
 
 def main():
@@ -307,11 +325,16 @@ def main():
                          "page_count": record["page_count"] if record else "",
                          "ocr_used": str(record["ocr_used"]).lower() if record else "false",
                          "processing_status": status, "duplicate_of": "", "template_family": "",
-                         "processing_version": args.version, "notes": error or ""})
+                         "processing_version": args.version,
+                         "notes": error or "; ".join(w for w in record["processing_warnings"]
+                                                     if w.startswith(("file was damaged", "no extractable", "no text found",
+                                                                      "low OCR", "OCR words")))})
             print(f"{'OK  ' if not error else 'FAIL'} {doc_id} {path.name[:70]}" + (f"  ({error})" if error else ""))
     if not args.no_manifest:
-        update_documents_csv(args.source_id, rows)
-    print(f"\n{n_ok}/{len(files)} PDFs extracted, {len(failures)} failed")
+        update_documents_csv(args.source_id, rows, args.prefix)
+    report, n_problems = write_failure_report(out_path, rows)
+    print(f"\n{n_ok}/{len(files)} PDFs extracted, {len(failures)} failed, {n_problems} failed or with problems")
+    print(f"Wrote {report}")
     print(f"Wrote {out_path}")
 
 

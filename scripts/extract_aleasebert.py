@@ -28,6 +28,8 @@ import json
 import re
 from pathlib import Path
 
+from structure import detect_schedules, end_clauses_at_schedules
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_ID = "SRC-ALB"
 ID_PREFIX = "ALB-LEASE-"
@@ -108,7 +110,7 @@ def build_record(html_path, doc_id, version):
     warnings.append("page boundaries not available in source HTML; whole document stored as page 1")
 
     title_area = clean_text[:TITLE_AREA_CHARS].lower()
-    hits = [h for h in NON_PROPERTY_HINTS if h in title_area]
+    hits = [h for h in NON_PROPERTY_HINTS if re.search(rf"\b{re.escape(h)}s?\b", title_area)]  # whole words (plural allowed)
     if hits:
         warnings.append(f"possible non-real-estate lease (keywords in title area: {', '.join(hits)}); review before annotation")
     n_words = len(clean_text.split())
@@ -163,6 +165,10 @@ def build_record(html_path, doc_id, version):
         clauses.append({"clause_id": f"C{i + 1:03d}", "clause_number": number or None, "heading": None,
                         "parent_clause_id": None, "page_number": None,
                         "start_char": start, "end_char": max(start, end)})
+    infos = list(para_info.values())
+    schedules, s_warn = detect_schedules([i["text"] for i in infos], [i["start"] for i in infos], len(clean_text))
+    warnings.extend(s_warn)
+    end_clauses_at_schedules(clauses, schedules)
 
     record = {
         "document_id": doc_id,
@@ -181,7 +187,7 @@ def build_record(html_path, doc_id, version):
         "paragraphs": paragraphs,
         "clauses": clauses,
         "tables": [],
-        "schedules": [],
+        "schedules": schedules,
         "processing_warnings": warnings,
         "processing_version": version,
     }

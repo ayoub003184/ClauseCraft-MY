@@ -1,0 +1,7 @@
+# Data collection and preprocessing (Team 1)
+# Install: pip install -r requirements-data.txt
+pymupdf          # PDF text extraction
+pytesseract      # OCR for scanned PDF pages (needs the Tesseract program installed separately)
+python-docx      # DOCX extraction
+Pillow           # images for OCR and test fixtures
+jsonschema       # validate_documents.py
