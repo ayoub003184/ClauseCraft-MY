@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClauseCraft-MY — Malaysian Residential Tenancy Generation & Review</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --red-bg: #fee2e2; --red-fg: #991b1b;
+      --amber-bg: #fef3c7; --amber-fg: #92400e;
+      --green-bg: #dcfce7; --green-fg: #166534;
+      --grey-bg: #f1f5f9; --grey-fg: #334155;
+      --info-bg: #dbeafe; --info-fg: #1e40af;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: #0f172a; color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: 0.2px; }
+    header .sub { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .disclaimer { background: #fffbeb; border-bottom: 1px solid #fde68a; color: #78350f; padding: 10px 28px; font-size: 13px; }
+    .container { max-width: 1240px; margin: 22px auto; padding: 0 20px 60px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+    .tab { padding: 10px 18px; border: 1px solid var(--border); background: var(--card); border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: start; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    h3 { margin: 14px 0 8px; font-size: 14px; color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+    textarea { min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 9px 14px; border-radius: 7px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn:hover { background: var(--primary-hover); }
+    .btn.secondary { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn.success { background: #15803d; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .badge.red { background: var(--red-bg); color: var(--red-fg); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber-fg); }
+    .badge.green { background: var(--green-bg); color: var(--green-fg); }
+    .badge.grey { background: var(--grey-bg); color: var(--grey-fg); }
+    .badge.informational { background: var(--info-bg); color: var(--info-fg); }
+    .finding { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+    .finding .meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .evidence-box { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 10px; margin-top: 8px; font-size: 12px; font-family: ui-monospace, monospace; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+    th { background: #f8fafc; color: var(--muted); }
+    .redline-del { background: #fee2e2; color: #991b1b; text-decoration: line-through; }
+    .redline-ins { background: #dcfce7; color: #166534; font-weight: 600; }
+    .draft-view { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; max-height: 360px; overflow: auto; }
+    mark.hl { background: #fde047; padding: 1px 2px; border-radius: 3px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ClauseCraft-MY</h1>
+      <div class="sub">Controlled Malaysian Residential Tenancy Generation, Closed-Loop Verification &amp; Evidence-Linked Review</div>
+    </div>
+    <div><a href="/docs" style="color:#93c5fd; font-size:13px; text-decoration:none; font-weight:600;">OpenAPI Docs →</a></div>
+  </header>
+  <div class="disclaimer">
+    <strong>Draft &amp; Decision-Support Notice:</strong> ClauseCraft-MY highlights discussion points and provenance from configured playbooks and approved clauses. It does not determine legal validity, enforceability, or provide legal advice. Human review and approval are mandatory before export or signing handoff.
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" id="tabGen" onclick="switchTab('gen')">1. Generate Tenancy Draft</button>
+      <button class="tab" id="tabRev" onclick="switchTab('rev')">2. Review Existing Agreement</button>
+    </div>
+
+    <!-- GENERATION WORKSPACE -->
+    <div id="panelGen" class="grid">
+      <div class="card">
+        <h2>Structured Tenancy Term Sheet</h2>
+        <div class="form-grid">
+          <div><label>Perspective</label><select id="ts_perspective"><option value="tenant">Tenant</option><option value="landlord">Landlord</option><option value="balanced">Balanced</option></select></div>
+          <div><label>Currency</label><input id="ts_currency" value="MYR" readonly /></div>
+          <div><label>Landlord ID</label><input id="ts_landlord" value="LANDLORD_1" /></div>
+          <div><label>Tenant ID</label><input id="ts_tenant" value="TENANT_1" /></div>
+          <div style="grid-column:1 / -1;"><label>Property Address</label><input id="ts_property" value="Unit 12-03, Residensi Damai, Kuala Lumpur" /></div>
+          <div><label>Start Date</label><input id="ts_start_date" type="date" value="2027-01-01" /></div>
+          <div><label>Duration (Months)</label><input id="ts_duration" type="number" value="12" /></div>
+          <div><label>Monthly Rent (MYR)</label><input id="ts_rent" type="number" value="1800" /></div>
+          <div><label>Payment Day (1-28)</label><input id="ts_payday" type="number" value="1" /></div>
+          <div><label>Security Deposit (MYR)</label><input id="ts_secdep" type="number" value="3600" /></div>
+          <div><label>Utility Deposit (MYR)</label><input id="ts_utildep" type="number" value="900" /></div>
+          <div><label>Deposit Return (Days)</label><input id="ts_depdays" type="number" value="30" /></div>
+          <div><label>Notice Period (Days)</label><input id="ts_notice" type="number" value="60" /></div>
+          <div><label>Renewal Option</label><select id="ts_renewal"><option value="true">Yes</option><option value="false">No</option></select></div>
+          <div><label>Early Termination</label><select id="ts_early"><option value="true">Yes (with notice)</option><option value="false">No (fixed lock-in)</option></select></div>
+          <div><label>Major Repairs</label><select id="ts_major"><option value="landlord">Landlord</option><option value="shared">Shared</option><option value="tenant">Tenant</option></select></div>
+          <div><label>Minor Repairs</label><select id="ts_minor"><option value="tenant">Tenant</option><option value="shared">Shared</option><option value="landlord">Landlord</option></select></div>
+          <div><label>Subletting Allowed</label><select id="ts_sublet"><option value="false">No</option><option value="true">Yes (with consent)</option></select></div>
+          <div><label>Pets Allowed</label><select id="ts_pets"><option value="false">No</option><option value="true">Yes (indoor)</option></select></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" onclick="validateSheet()">Validate &amp; Follow-up Questions</button>
+          <button class="btn" onclick="generateContract()">Generate, Verify &amp; Review Draft</button>
+        </div>
+        <div id="validationBox" style="margin-top:12px;"></div>
+      </div>
+
+      <div>
+        <div class="card" id="genResultCard">
+          <h2>Generation, Closed-Loop Verification &amp; Approval</h2>
+          <div id="genStatus" style="color:var(--muted); font-size:13px;">Submit the term sheet to assemble from approved Malaysian tenancy clauses, run constrained editing with redlines, and verify every term via closed-loop re-extraction.</div>
+          <div id="approvalControls" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+            <div class="form-grid">
+              <div><label>Human Reviewer ID</label><input id="reviewer_id" value="REV-HUMAN-01" /></div>
+              <div><label>Review Perspective</label><select id="gen_review_persp" onchange="switchContractPerspective()"><option value="tenant">Tenant</option><option value="landlord">Landlord</option></select></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn success" id="btnApprove" onclick="approveContract()">Approve Draft</button>
+              <button class="btn secondary" onclick="exportContract('docx')">Export DOCX</button>
+              <button class="btn secondary" onclick="exportContract('pdf')">Export PDF</button>
+              <button class="btn secondary" onclick="exportContract('json')">Export JSON</button>
+              <button class="btn secondary" onclick="exportContract('report')">Review Report (.md)</button>
+              <button class="btn" id="btnHandoff" onclick="handoffSignature()">Mock E-Signature Handoff</button>
+            </div>
+            <div id="approvalMsg" style="margin-top:8px; font-size:12px;"></div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="verTableCard">
+          <h2>Closed-Loop Verification (Requested vs Re-Extracted)</h2>
+          <div id="verTable"></div>
+        </div>
+
+        <div class="card hidden" id="clausesCard">
+          <h2>Selected Approved Clauses &amp; Constrained LLM Redlines</h2>
+          <div id="clausesList"></div>
+        </div>
+
+        <div class="card hidden" id="genFindingsCard">
+          <h2>Party-Specific Review Findings</h2>
+          <div id="genFindingsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEW WORKSPACE -->
+    <div id="panelRev" class="grid hidden">
+      <div class="card">
+        <h2>Upload or Paste Tenancy Agreement</h2>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div><label>Review Perspective</label><select id="rev_perspective"><option value="tenant">Tenant</option><option value="landlord">Landlord</option></select></div>
+          <div><label>Upload File (.txt / .docx)</label><input type="file" id="rev_file" accept=".txt,.docx" /></div>
+        </div>
+        <label>Agreement Text</label>
+        <textarea id="rev_text">TENANCY AGREEMENT
+
+Made on 2026-11-20 between LANDLORD_10 (the "Landlord") and TENANT_10 (the "Tenant") for No. 7 Jalan Ampang Hilir, Kuala Lumpur ("PROPERTY_10").
+
+1. TERM AND RENTAL
+1.1 Duration of 12 months commencing on 2027-01-01 and ending on 2027-12-31.
+1.2 Monthly rent is RM2,800.00 payable on the 1st day of each month.
+
+2. DEPOSITS
+2.1 The Tenant shall pay a security deposit of RM11,200.00.
+
+3. REPAIRS AND ENTRY
+3.1 The Tenant shall bear all structural repairs and roof repairs.
+3.2 The Landlord may enter the Property at any time without prior notice.
+
+4. LIABILITY AND INDEMNITY
+4.1 The Tenant shall indemnify and hold harmless the Landlord against all claims and liability whatsoever.
+
+5. GOVERNING LAW
+5.1 Governed by the laws of Malaysia.</textarea>
+        <div class="btn-row">
+          <button class="btn" onclick="analyzeAgreement()">Extract &amp; Review Agreement</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Evidence-Linked Findings</h2>
+          <div id="revFindingsList" style="color:var(--muted); font-size:13px;">Run analysis to inspect red, amber, green, grey, and informational findings. Click any evidence snippet to highlight it in the source text below.</div>
+        </div>
+        <div class="card">
+          <h2>Extracted Fields &amp; Confidence</h2>
+          <div id="revFieldsTable"></div>
+        </div>
+        <div class="card">
+          <h2>Source Agreement Viewer (Click Evidence to Jump)</h2>
+          <div id="revSourceView" class="draft-view">No document analysed yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentContractId = null;
+    let currentSourceText = "";
+
+    function switchTab(which) {
+      document.getElementById("tabGen").classList.toggle("active", which === "gen");
+      document.getElementById("tabRev").classList.toggle("active", which === "rev");
+      document.getElementById("panelGen").classList.toggle("hidden", which !== "gen");
+      document.getElementById("panelRev").classList.toggle("hidden", which !== "rev");
+    }
+
+    function collectTermSheet() {
+      return {
+        agreement_type: "residential_tenancy",
+        jurisdiction: "Malaysia",
+        perspective: document.getElementById("ts_perspective").value,
+        landlord: document.getElementById("ts_landlord").value.trim(),
+        tenant: document.getElementById("ts_tenant").value.trim(),
+        property: document.getElementById("ts_property").value.trim(),
+        start_date: document.getElementById("ts_start_date").value,
+        duration_months: Number(document.getElementById("ts_duration").value),
+        monthly_rent: Number(document.getElementById("ts_rent").value),
+        currency: "MYR",
+        security_deposit: Number(document.getElementById("ts_secdep").value),
+        utility_deposit: Number(document.getElementById("ts_utildep").value),
+        deposit_return_days: Number(document.getElementById("ts_depdays").value),
+        payment_day: Number(document.getElementById("ts_payday").value),
+        renewal: document.getElementById("ts_renewal").value === "true",
+        early_termination: document.getElementById("ts_early").value === "true",
+        notice_days: Number(document.getElementById("ts_notice").value),
+        major_repairs: document.getElementById("ts_major").value,
+        minor_repairs: document.getElementById("ts_minor").value,
+        subletting_allowed: document.getElementById("ts_sublet").value === "true",
+        pets_allowed: document.getElementById("ts_pets").value === "true",
+        furnished: true,
+        inventory_items: [{ item: "Air Conditioner", quantity: 3, condition: "Working" }, { item: "Refrigerator", quantity: 1, condition: "Working" }]
+      };
+    }
+
+    async function validateSheet() {
+      const res = await fetch("/api/v1/term-sheet/validate", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(collectTermSheet())
+      });
+      const data = await res.json();
+      let html = data.valid
+        ? `<span class="badge green">VALID TERM SHEET</span>`
+        : `<span class="badge red">VALIDATION ISSUES FOUND</span>`;
+      if (data.contradictions.length) {
+        html += "<ul>" + data.contradictions.map(c => `<li><strong>${c.code}:</strong> ${c.message}</li>`).join("") + "</ul>";
+      }
+      if (data.follow_up_questions.length) {
+        html += "<h3>Targeted Follow-up Questions</h3><ul>" + data.follow_up_questions.map(q => `<li>[${q.priority}] ${q.question}</li>`).join("") + "</ul>";
+      }
+      document.getElementById("validationBox").innerHTML = html;
+    }
+
+    async function generateContract() {
+      const res = await fetch("/api/v1/contracts/generate", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ term_sheet: collectTermSheet(), enable_constrained_editing: true })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById("genStatus").innerHTML = `<span class="badge red">Validation Failed</span><pre>${JSON.stringify(data.validation, null, 2)}</pre>`;
+        return;
+      }
+      currentContractId = data.contract_id;
+      document.getElementById("gen_review_persp").value = data.review_perspective;
+      const v = data.verification;
+      document.getElementById("genStatus").innerHTML = `
+        <div><strong>Contract ID:</strong> ${data.contract_id} &nbsp;
+        <span class="badge ${v.passed ? 'green' : 'red'}">${v.passed ? 'VERIFICATION PASSED' : 'VERIFICATION BLOCKED'}</span></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:6px;">
+          Library: ${data.library_id} v${data.library_version} | Playbook: v${data.playbook_version} |
+          Term Match: ${(v.summary_metrics.value_match_rate*100).toFixed(1)}% |
+          Traceability: ${(v.summary_metrics.approved_clause_traceability_rate*100).toFixed(1)}%
+        </div>
+        <h3>Generated Draft Text</h3>
+        <div class="draft-view">${escapeHtml(data.draft_text)}</div>
+      `;
+      document.getElementById("approvalControls").classList.remove("hidden");
+      document.getElementById("btnApprove").disabled = !data.approval_eligible;
+      document.getElementById("approvalMsg").innerHTML = "";
+
+      // Verification table
+      document.getElementById("verTableCard").classList.remove("hidden");
+      document.getElementById("verTable").innerHTML = `<table><thead><tr><th>Field</th><th>Requested</th><th>Re-Extracted</th><th>Status</th></tr></thead><tbody>` +
+        v.checked_terms.map(t => `<tr><td>${t.field}</td><td>${escapeHtml(String(t.requested_value))}</td><td>${escapeHtml(String(t.extracted_value))}</td><td><span class="badge ${t.status === 'matched' ? 'green' : t.status === 'not_applicable' ? 'grey' : 'red'}">${t.status}</span></td></tr>`).join("") +
+        `</tbody></table>`;
+
+      // Clauses + Redlines
+      document.getElementById("clausesCard").classList.remove("hidden");
+      document.getElementById("clausesList").innerHTML = data.selected_clauses.map(c => {
+        const redlineHtml = (c.redline && c.redline.ops && c.redline.ops.length)
+          ? c.redline.ops.map(op => op.type === 'delete' ? `<span class="redline-del">${escapeHtml(op.text)}</span>` : op.type === 'insert' ? `<span class="redline-ins">${escapeHtml(op.text)}</span>` : escapeHtml(op.text)).join("")
+          : escapeHtml(c.final_text);
+        return `<div class="finding">
+          <div><strong>${c.clause_number} ${escapeHtml(c.heading)}</strong> &nbsp;<span class="badge informational">${c.clause_id} v${c.version}</span> <span class="badge green">${c.edit_decision}</span></div>
+          <div style="margin-top:6px; font-size:13px;">${redlineHtml}</div>
+          <div class="meta">Source: ${escapeHtml(c.source)} | Plain language: ${escapeHtml(c.plain_language_explanation)}</div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("genFindingsCard").classList.remove("hidden");
+      document.getElementById("genFindingsList").innerHTML = renderFindings(data.findings, false);
+    }
+
+    async function switchContractPerspective() {
+      if (!currentContractId) return;
+      const persp = document.getElementById("gen_review_persp").value;
+      const res = await fetch(`/api/v1/contracts/${currentContractId}/review`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ perspective: persp })
+      });
+      const data = await res.json();
+      document.getElementById("genFindingsList").innerHTML = renderFindings(data.findings, false);
+    }
+
+    async function approveContract() {
+      if (!currentContractId) return;
+      const reviewer_id = document.getElementById("reviewer_id").value.trim() || "REV-HUMAN-01";
+      const res = await fetch(`/api/v1/contracts/${currentContractId}/approve`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reviewer_id, notes: "Approved via UI" })
+      });
+      const data = await res.json();
+      document.getElementById("approvalMsg").innerHTML = res.ok
+        ? `<span class="badge green">APPROVED</span> by ${escapeHtml(data.approval_record.reviewer_id)} at ${data.approval_record.approved_at}`
+        : `<span class="badge red">BLOCKED</span> ${escapeHtml(data.detail)}`;
+    }
+
+    function exportContract(fmt) {
+      if (!currentContractId) return;
+      window.open(`/api/v1/contracts/${currentContractId}/export?format=${fmt}`, "_blank");
+    }
+
+    async function handoffSignature() {
+      if (!currentContractId) return;
+      const res = await fetch(`/api/v1/contracts/${currentContractId}/handoff-signature`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider: "mock_esign_my" })
+      });
+      const data = await res.json();
+      document.getElementById("approvalMsg").innerHTML = res.ok
+        ? `<span class="badge green">SENT TO SIGNING</span> Envelope ${data.envelope_id} (${data.provider})`
+        : `<span class="badge red">HANDOFF BLOCKED</span> ${escapeHtml(data.detail)}`;
+    }
+
+    async function analyzeAgreement() {
+      const fileInput = document.getElementById("rev_file");
+      const persp = document.getElementById("rev_perspective").value;
+      let res;
+      if (fileInput.files.length > 0) {
+        const fd = new FormData();
+        fd.append("file", fileInput.files[0]);
+        fd.append("perspective", persp);
+        res = await fetch("/api/v1/analyses/upload", { method: "POST", body: fd });
+      } else {
+        res = await fetch("/api/v1/analyses", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: document.getElementById("rev_text").value, perspective: persp })
+        });
+      }
+      const data = await res.json();
+      currentSourceText = data.document.clean_text;
+      document.getElementById("revFindingsList").innerHTML = renderFindings(data.findings, true);
+      document.getElementById("revSourceView").innerText = currentSourceText;
+      const fields = data.extraction.fields;
+      document.getElementById("revFieldsTable").innerHTML = `<table><thead><tr><th>Field</th><th>Status</th><th>Normalized Value</th><th>Confidence</th></tr></thead><tbody>` +
+        Object.entries(fields).map(([k, v]) => `<tr><td>${k}</td><td><span class="badge ${v.status === 'present' ? 'green' : 'grey'}">${v.status}</span></td><td>${escapeHtml(String(v.value))}</td><td>${(v.confidence*100).toFixed(0)}%</td></tr>`).join("") +
+        `</tbody></table>`;
+    }
+
+    function renderFindings(findings, clickableEvidence) {
+      return findings.map(f => {
+        const ev = f.evidence
+          ? `<div class="evidence-box" ${clickableEvidence ? `onclick="highlightSpan(${f.evidence.start_char}, ${f.evidence.end_char})"` : ""}>
+               <strong>Clause ${escapeHtml(String(f.evidence.clause_number || f.evidence.clause_id || "-"))}:</strong> "${escapeHtml(f.evidence.source_text)}"
+             </div>`
+          : `<div class="meta"><strong>Evidence:</strong> Not found</div>`;
+        return `<div class="finding">
+          <div><span class="badge ${f.category}">${f.category}</span> <strong>${escapeHtml(f.topic)}</strong> <span class="meta">(${f.playbook_rule_id} | conf ${(f.confidence*100).toFixed(0)}%)</span></div>
+          <div style="margin-top:5px; font-size:13px;">${escapeHtml(f.finding)}</div>
+          <div class="meta"><strong>Discussion guidance:</strong> ${escapeHtml(f.discussion_guidance)}</div>
+          ${ev}
+        </div>`;
+      }).join("");
+    }
+
+    function highlightSpan(start, end) {
+      if (!currentSourceText) return;
+      const before = escapeHtml(currentSourceText.slice(0, start));
+      const mid = escapeHtml(currentSourceText.slice(start, end));
+      const after = escapeHtml(currentSourceText.slice(end));
+      const box = document.getElementById("revSourceView");
+      box.innerHTML = `${before}<mark class="hl" id="hlMark">${mid}</mark>${after}`;
+      const el = document.getElementById("hlMark");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
