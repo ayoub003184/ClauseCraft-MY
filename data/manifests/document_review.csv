@@ -1,0 +1,27 @@
+document_id,source_id,decision,category,reason,reviewer,review_date,related_documents
+ALB-LEASE-0001,SRC-ALB,EXCLUDE,resource_lease,US federal geothermal resources lease (BLM form 3200-24),M1,2026-12-10,ALB-LEASE-0170
+ALB-LEASE-0020,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0135;ALB-LEASE-0233;ALB-LEASE-0265
+ALB-LEASE-0042,SRC-ALB,EXCLUDE,not_a_lease,Federal Reserve written agreement with a bank holding company,M1,2026-12-10,ALB-LEASE-0075
+ALB-LEASE-0063,SRC-ALB,KEEP,property_lease,Workshop (building) lease in Jinan China; flagged only because of the word charter,M1,2026-12-10,ALB-LEASE-0192
+ALB-LEASE-0075,SRC-ALB,EXCLUDE,not_a_lease,Federal Reserve written agreement with a bank holding company,M1,2026-12-10,ALB-LEASE-0042
+ALB-LEASE-0101,SRC-ALB,EXCLUDE,resource_lease,Utah state geothermal and mining lease,M1,2026-12-10,
+ALB-LEASE-0110,SRC-ALB,KEEP,property_lease,Office lease; flagged only because of the word charter,M1,2026-12-10,
+ALB-LEASE-0113,SRC-ALB,EXCLUDE,equipment_lease,Lease schedule for gaming equipment,M1,2026-12-10,ALB-LEASE-0273
+ALB-LEASE-0128,SRC-ALB,EXCLUDE,resource_lease,US federal geothermal resources lease (BLM form 3200-21),M1,2026-12-10,
+ALB-LEASE-0134,SRC-ALB,EXCLUDE,resource_lease,BLM geothermal lease stipulations,M1,2026-12-10,
+ALB-LEASE-0135,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0020;ALB-LEASE-0233;ALB-LEASE-0265
+ALB-LEASE-0141,SRC-ALB,EXCLUDE,land_lease,Commercial lease of a 322-acre land tract with a former mine; not a building or premises lease,M1,2026-12-10,
+ALB-LEASE-0170,SRC-ALB,EXCLUDE,resource_lease,US federal geothermal resources lease (BLM form 3200-24),M1,2026-12-10,ALB-LEASE-0001
+ALB-LEASE-0192,SRC-ALB,KEEP,property_lease,Workshop (building) lease in Jinan China; flagged only because of the word charter,M1,2026-12-10,ALB-LEASE-0063
+ALB-LEASE-0197,SRC-ALB,EXCLUDE,not_a_lease,Airbus aircraft purchase agreement,M1,2026-12-10,ALB-LEASE-0211
+ALB-LEASE-0211,SRC-ALB,EXCLUDE,not_a_lease,Airbus aircraft purchase agreement,M1,2026-12-10,ALB-LEASE-0197
+ALB-LEASE-0215,SRC-ALB,EXCLUDE,equipment_lease,Rice bran stabilization equipment lease,M1,2026-12-10,
+ALB-LEASE-0228,SRC-ALB,EXCLUDE,resource_lease,Chilean mining claims and pit lease,M1,2026-12-10,
+ALB-LEASE-0233,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0020;ALB-LEASE-0135;ALB-LEASE-0265
+ALB-LEASE-0239,SRC-ALB,EXCLUDE,resource_lease,Addendum to hydrocarbon and mineral lease,M1,2026-12-10,
+ALB-LEASE-0257,SRC-ALB,EXCLUDE,resource_lease,Lease with option to purchase a silver mine,M1,2026-12-10,
+ALB-LEASE-0261,SRC-ALB,EXCLUDE,resource_lease,Assignment of a minerals lease (mining claims),M1,2026-12-10,
+ALB-LEASE-0265,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0020;ALB-LEASE-0135;ALB-LEASE-0233
+ALB-LEASE-0267,SRC-ALB,EXCLUDE,resource_lease,Lease of mining properties with option to purchase,M1,2026-12-10,
+ALB-LEASE-0273,SRC-ALB,EXCLUDE,equipment_lease,Equipment lease schedule,M1,2026-12-10,ALB-LEASE-0113
+ALB-LEASE-0301,SRC-ALB,EXCLUDE,resource_lease,BLM transfer of operating rights in an oil gas or geothermal lease,M1,2026-12-10,
