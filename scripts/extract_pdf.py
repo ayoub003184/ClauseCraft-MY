@@ -7,8 +7,10 @@ What it does, per PDF:
     Tesseract (300 dpi); the mean word confidence is logged and low-confidence pages are flagged.
   - Removes repeated headers/footers (same text at the top/bottom of >= 50% of pages)
     and standalone page numbers at the top/bottom of a page; every removal is logged.
-  - Joins the lines of a block into one paragraph; repairs a line-break hyphen only when
-    a lowercase word is split across lines ("pay-\\nment" -> "payment"), and logs the count.
+  - Joins the lines of a block into one paragraph. A word split across lines with a hyphen is
+    joined; the hyphen is dropped only when the joined word appears elsewhere in the same
+    document ("pay-/ment" -> "payment"), otherwise it is kept ("non-/exclusive" -> "non-exclusive").
+    Both cases are counted in the warnings.
   - Never changes any other character of the contract text.
 
 Usage:
@@ -36,6 +38,26 @@ ROOT = Path(__file__).resolve().parent.parent
 SPACE_RE = re.compile(r"[ \t   ]+")
 PAGE_NUMBER_RE = re.compile(r"^(-\s*\d{1,3}\s*-|Page\s+\d{1,3}(\s+of\s+\d{1,3})?|\d{1,3}|[A-Z]-\d{1,3})$", re.IGNORECASE)
 HYPHEN_RE = re.compile(r"([a-z]{2,})-\n([a-z]{2,})")
+
+
+def repair_hyphens(text, doc_lower):
+    """Join a word split across lines with a hyphen. The hyphen is dropped only when the joined
+    word appears elsewhere in the same document and the hyphenated form does not ("pay-/ment"
+    -> "payment"). Otherwise it is a compound ("non-/exclusive", "twenty-/five") and the hyphen
+    is kept ("non-exclusive"). Returns (text, hyphens removed, hyphens kept)."""
+    removed = kept = 0
+
+    def fix(m):
+        nonlocal removed, kept
+        a, b = m.group(1), m.group(2)
+        joined = re.search(rf"\b{a}{b}\b", doc_lower)
+        hyphenated = re.search(rf"\b{a}-{b}\b", doc_lower)
+        if joined and not hyphenated:
+            removed += 1
+            return a + b
+        kept += 1
+        return a + "-" + b
+    return HYPHEN_RE.sub(fix, text), removed, kept
 CLAUSE_HEADING_RE = re.compile(
     r"^((Section|Article|Item|Clause)\s+(\d+[A-Z]?(?=\W|$)|\d+|[IVXLC]+\b)\.?|(\d{1,2})\.(?!\d))", re.IGNORECASE)
 MIN_TEXT_CHARS = 20  # a page with less text than this but with images is treated as scanned
@@ -146,7 +168,8 @@ def build_record(pdf_path, doc_id, source_id, version, ocr=None):
     raw_text = "\n".join("\n".join(p["texts"]) for p in pages)
 
     clean_parts, paragraphs, page_spans = [], [], []
-    cursor, removed_edges, removed_numbers, hyphen_fixes = 0, 0, 0, 0
+    cursor, removed_edges, removed_numbers, hyphen_fixes, hyphen_kept = 0, 0, 0, 0, 0
+    doc_lower = raw_text.lower()
     scanned_pages, rotated_pages = [], []
     para_no = 0
     for pno, p in enumerate(pages, 1):
@@ -164,8 +187,9 @@ def build_record(pdf_path, doc_id, source_id, version, ocr=None):
             if at_edge and PAGE_NUMBER_RE.match(norm(text)):
                 removed_numbers += 1
                 continue
-            fixed, n = HYPHEN_RE.subn(r"\1\2", text)
+            fixed, n, k = repair_hyphens(text, doc_lower)
             hyphen_fixes += n
+            hyphen_kept += k
             cleaned = norm(fixed.replace("\n", " "))
             if not cleaned:
                 continue
@@ -187,7 +211,9 @@ def build_record(pdf_path, doc_id, source_id, version, ocr=None):
     if removed_numbers:
         warnings.append(f"removed {removed_numbers} standalone page-number block(s)")
     if hyphen_fixes:
-        warnings.append(f"repaired {hyphen_fixes} line-break hyphenation(s)")
+        warnings.append(f"repaired {hyphen_fixes} line-break hyphenation(s) (hyphen removed; joined word found elsewhere in the document)")
+    if hyphen_kept:
+        warnings.append(f"joined {hyphen_kept} compound word(s) split at a line-break hyphen; hyphen kept (e.g. non-exclusive)")
     if rotated_pages:
         warnings.append(f"rotated page(s): {rotated_pages}")
     ocr_pages = [i for i, p in enumerate(pages, 1) if p["ocr"]]

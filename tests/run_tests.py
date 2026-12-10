@@ -94,6 +94,7 @@ def main():
     check("PDF: repeated header removed", "SYNTHETIC TENANCY AGREEMENT - TEST FIXTURE" not in s["clean_text"])
     check("PDF: header kept in raw_text", "SYNTHETIC TENANCY AGREEMENT - TEST FIXTURE" in s["raw_text"])
     check("PDF: line-break hyphen repaired", "Late payment" in s["clean_text"])
+    check("PDF: hyphen kept in compound split across lines", "a non-exclusive right" in s["clean_text"])
     check("PDF: amounts, rate and negation kept",
           all(x in s["clean_text"] for x in ["RM1,800.00", "RM3,600.00", "RM900.00", "8%", "shall not", "not less than"]))
     check("PDF: rotated page flagged", any("rotated" in w for w in pdf["03_rotated.pdf"]["processing_warnings"]))

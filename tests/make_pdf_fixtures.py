@@ -2,7 +2,8 @@
 
 All text is invented for testing; it is not a real agreement.
 Creates in tests/fixtures/pdf/:
-  01_searchable.pdf  3 pages, repeated header/footer, page numbers, a hyphenated line break,
+  01_searchable.pdf  3 pages, repeated header/footer, page numbers, a hyphenated line break (pay-/ment) and a
+                     compound split across lines (non-/exclusive),
                      amounts, dates, a percentage and negation
   02_scanned.pdf     1 page that is only an image (no text layer), clean 200 dpi scan
   06_poor_scan.pdf   1 image-only page of poor quality (60 dpi, skewed, speckle noise) to test
@@ -39,6 +40,7 @@ PAGES = [
     [
         "3. TERMINATION",
         "3.1 Either party may terminate this Agreement by giving not less than sixty (60) days' written notice.",
+        "3.2 The Landlord grants the Tenant a non-\nexclusive right to use the car park.",
         "IN WITNESS WHEREOF the parties have signed this Agreement.",
     ],
 ]
