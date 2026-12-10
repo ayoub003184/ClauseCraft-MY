@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clausecraft-my/finding.schema.json",
+  "title": "ClauseCraft-MY Review Finding",
+  "description": "Evidence-linked party-specific finding produced by a versioned review playbook.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "analysis_id",
+    "perspective",
+    "category",
+    "severity",
+    "topic",
+    "status",
+    "finding",
+    "discussion_guidance",
+    "reason",
+    "evidence",
+    "playbook_rule_id",
+    "playbook_version",
+    "confidence",
+    "requires_human_review"
+  ],
+  "properties": {
+    "finding_id": { "type": "string" },
+    "analysis_id": { "type": "string" },
+    "perspective": { "enum": ["tenant", "landlord"] },
+    "category": { "enum": ["red", "amber", "green", "grey", "informational"] },
+    "severity": { "enum": ["high", "medium", "low", "info"] },
+    "topic": { "type": "string" },
+    "status": { "enum": ["present", "not_found", "ambiguous", "conflicting", "not_applicable"] },
+    "finding": { "type": "string" },
+    "discussion_guidance": { "type": "string" },
+    "reason": { "type": "string" },
+    "evidence": {
+      "type": ["object", "null"],
+      "required": ["source_text", "start_char", "end_char"],
+      "properties": {
+        "source_text": { "type": "string" },
+        "clause_id": { "type": ["string", "null"] },
+        "clause_number": { "type": ["string", "null"] },
+        "page_number": { "type": ["integer", "null"] },
+        "start_char": { "type": "integer", "minimum": 0 },
+        "end_char": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "playbook_rule_id": { "type": "string" },
+    "playbook_version": { "type": "string" },
+    "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "requires_human_review": { "type": "boolean" }
+  }
+}

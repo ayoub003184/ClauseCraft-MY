@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clausecraft-my/extraction_output.schema.json",
+  "title": "ClauseCraft-MY Unified Extraction and Classification Output",
+  "description": "Shared output schema for both baseline and proposed extraction, clause-classification, and relation-extraction models.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id",
+    "model_name",
+    "model_version",
+    "dataset_version",
+    "entities",
+    "fields",
+    "clauses",
+    "relations"
+  ],
+  "properties": {
+    "document_id": { "type": "string" },
+    "model_name": { "type": "string" },
+    "model_version": { "type": "string" },
+    "dataset_version": { "type": "string" },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label", "source_text", "normalized_value", "start_char", "end_char",
+          "clause_id", "clause_number", "page_number", "party", "confidence"
+        ],
+        "properties": {
+          "label": { "type": "string" },
+          "source_text": { "type": "string" },
+          "normalized_value": {},
+          "unit_or_currency": { "type": ["string", "null"] },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 0 },
+          "clause_id": { "type": ["string", "null"] },
+          "clause_number": { "type": ["string", "null"] },
+          "page_number": { "type": ["integer", "null"] },
+          "party": { "enum": ["landlord", "tenant", "both", "neutral"] },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "description": "Structured per-field summary. Missing fields MUST be explicitly marked status='not_found' with value='Not found'.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "value", "confidence", "evidence"],
+        "properties": {
+          "status": { "enum": ["present", "not_found", "ambiguous", "conflicting", "not_applicable"] },
+          "value": {},
+          "unit_or_currency": { "type": ["string", "null"] },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "evidence": {
+            "type": ["object", "null"],
+            "properties": {
+              "source_text": { "type": "string" },
+              "start_char": { "type": "integer", "minimum": 0 },
+              "end_char": { "type": "integer", "minimum": 0 },
+              "clause_id": { "type": ["string", "null"] },
+              "clause_number": { "type": ["string", "null"] },
+              "page_number": { "type": ["integer", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clause_id", "clause_number", "heading", "text", "labels",
+          "label_scores", "page_number", "start_char", "end_char"
+        ],
+        "properties": {
+          "clause_id": { "type": "string" },
+          "clause_number": { "type": ["string", "null"] },
+          "heading": { "type": ["string", "null"] },
+          "text": { "type": "string" },
+          "labels": { "type": "array", "items": { "type": "string" } },
+          "label_scores": {
+            "type": "object",
+            "additionalProperties": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          },
+          "page_number": { "type": ["integer", "null"] },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relation_id", "relation_type", "party", "action_text",
+          "clause_id", "clause_number", "page_number",
+          "start_char", "end_char", "has_condition_or_exception",
+          "modifiers", "confidence"
+        ],
+        "properties": {
+          "relation_id": { "type": "string" },
+          "relation_type": {
+            "enum": ["OBLIGATION", "PERMISSION", "PROHIBITION", "ENTITLEMENT", "EXCEPTION", "CONDITION"]
+          },
+          "party": { "enum": ["landlord", "tenant", "both", "unknown"] },
+          "action_text": { "type": "string" },
+          "clause_id": { "type": ["string", "null"] },
+          "clause_number": { "type": ["string", "null"] },
+          "page_number": { "type": ["integer", "null"] },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 0 },
+          "has_condition_or_exception": { "type": "boolean" },
+          "modifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["modifier_type", "trigger", "text", "start_char", "end_char"],
+              "properties": {
+                "modifier_type": { "enum": ["CONDITION", "EXCEPTION"] },
+                "trigger": { "type": "string" },
+                "text": { "type": "string" },
+                "start_char": { "type": "integer", "minimum": 0 },
+                "end_char": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+        }
+      }
+    }
+  }
+}

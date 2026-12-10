@@ -1,0 +1,23 @@
+# Core scientific & ML dependencies
+numpy>=2.0.0
+scikit-learn>=1.5.0
+jsonschema>=4.23.0
+pydantic>=2.9.0
+
+# API & Web server
+fastapi>=0.115.0
+uvicorn>=0.32.0
+httpx>=0.27.0
+python-multipart>=0.0.12
+
+# Document export (DOCX & PDF)
+python-docx>=1.1.2
+reportlab>=4.2.5
+
+# Testing
+pytest>=8.3.0
+
+# Optional transformer / dense-embedding backends (install when GPU / frozen dataset ready):
+# torch>=2.4.0
+# transformers>=4.45.0
+# sentence-transformers>=3.1.0
