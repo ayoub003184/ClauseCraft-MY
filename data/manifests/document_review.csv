@@ -25,3 +25,27 @@ ALB-LEASE-0265,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-
 ALB-LEASE-0267,SRC-ALB,EXCLUDE,resource_lease,Lease of mining properties with option to purchase,M1,2026-12-10,
 ALB-LEASE-0273,SRC-ALB,EXCLUDE,equipment_lease,Equipment lease schedule,M1,2026-12-10,ALB-LEASE-0113
 ALB-LEASE-0301,SRC-ALB,EXCLUDE,resource_lease,BLM transfer of operating rights in an oil gas or geothermal lease,M1,2026-12-10,
+ALB-LEASE-0030,SRC-ALB,KEEP,property_lease,Office lease in Korea Design Center between KIDP and Leadis Technology Korea (2006),M1,2026-12-11,ALB-LEASE-0099;ALB-LEASE-0198
+ALB-LEASE-0099,SRC-ALB,KEEP,property_lease,Notarised office lease between KIDP and Leadis Technology Korea (2004),M1,2026-12-11,ALB-LEASE-0030;ALB-LEASE-0198
+ALB-LEASE-0198,SRC-ALB,KEEP,property_lease,Notarised office lease between KIDP and Leadis Technology Korea (2003),M1,2026-12-11,ALB-LEASE-0030;ALB-LEASE-0099
+ALB-LEASE-0207,SRC-ALB,KEEP,property_lease,House ownership certificate followed by a workshop lease at No. 80 Jiangjun Road Jinan; same property as 0063 and 0192,M1,2026-12-11,ALB-LEASE-0299;ALB-LEASE-0063;ALB-LEASE-0192
+ALB-LEASE-0299,SRC-ALB,KEEP,property_lease,House ownership certificate followed by a workshop lease at No. 80 Jiangjun Road Jinan; same property as 0063 and 0192,M1,2026-12-11,ALB-LEASE-0207;ALB-LEASE-0063;ALB-LEASE-0192
+ALB-LEASE-0047,SRC-ALB,EXCLUDE,not_a_lease,Supply agreement with an incidental lease of manufacturing assets,M1,2026-12-11,ALB-LEASE-0127
+ALB-LEASE-0127,SRC-ALB,EXCLUDE,not_a_lease,Supply agreement with an incidental lease of manufacturing assets,M1,2026-12-11,ALB-LEASE-0047
+ALB-LEASE-0059,SRC-ALB,EXCLUDE,equipment_lease,Financial sale-and-leaseback of automobile manufacturing equipment,M1,2026-12-11,ALB-LEASE-0235
+ALB-LEASE-0235,SRC-ALB,EXCLUDE,equipment_lease,Financial sale-and-leaseback of automobile manufacturing equipment,M1,2026-12-11,ALB-LEASE-0059
+ALB-LEASE-0091,SRC-ALB,EXCLUDE,not_a_lease,Letter agreement to purchase and lease back assisted living facilities; not the lease itself,M1,2026-12-11,ALB-LEASE-0326
+ALB-LEASE-0326,SRC-ALB,EXCLUDE,not_a_lease,Letter agreement to purchase and lease back assisted living facilities; not the lease itself,M1,2026-12-11,ALB-LEASE-0091
+ALB-LEASE-0094,SRC-ALB,EXCLUDE,equipment_lease,Basic lease contract for flash memory manufacturing equipment (signature copy),M1,2026-12-11,ALB-LEASE-0335
+ALB-LEASE-0335,SRC-ALB,EXCLUDE,equipment_lease,Basic lease contract for flash memory manufacturing equipment (execution version),M1,2026-12-11,ALB-LEASE-0094
+ALB-LEASE-0270,SRC-ALB,EXCLUDE,not_a_lease,Russian telecommunications operating licence,M1,2026-12-11,ALB-LEASE-0282
+ALB-LEASE-0282,SRC-ALB,EXCLUDE,not_a_lease,Russian telecommunications operating licence,M1,2026-12-11,ALB-LEASE-0270
+ALB-LEASE-0318,SRC-ALB,EXCLUDE,equipment_lease,Synthetic lease financing letter for gas compression equipment,M1,2026-12-11,ALB-LEASE-0327
+ALB-LEASE-0327,SRC-ALB,EXCLUDE,equipment_lease,Near duplicate of 0318: synthetic lease financing letter for gas compression equipment,M1,2026-12-11,ALB-LEASE-0318
+ALB-LEASE-0026,SRC-ALB,EXCLUDE,not_a_lease,Series G share subscription agreement of Uxin Limited (title verified in full text),M1,2026-12-11,ALB-LEASE-0053;ALB-LEASE-0060;ALB-LEASE-0068;ALB-LEASE-0069;ALB-LEASE-0237;ALB-LEASE-0308
+ALB-LEASE-0053,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0060,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0068,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0069,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0237,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0308,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026

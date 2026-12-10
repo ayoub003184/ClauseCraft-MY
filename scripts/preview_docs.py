@@ -3,6 +3,7 @@
 Typical use: check the documents flagged as possible non-real-estate leases.
   python scripts/preview_docs.py data/processed/aleasebert_v0.2.jsonl --warning non-real-estate
   python scripts/preview_docs.py data/processed/aleasebert_v0.2.jsonl --ids ALB-LEASE-0008 ALB-LEASE-0009
+  python scripts/preview_docs.py data/processed/aleasebert_v0.2.jsonl --ids-file data/manifests/review_batch2_ids.txt --chars 1500
 Output: data/processed/preview_<input name>.md (git-ignored)
 """
 import argparse
@@ -14,10 +15,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("jsonl")
     ap.add_argument("--warning", help="select documents whose warnings contain this text")
-    ap.add_argument("--ids", nargs="*", help="select these document IDs")
+    ap.add_argument("--ids", nargs="*", default=[], help="select these document IDs")
+    ap.add_argument("--ids-file", help="text file with one document ID per line")
     ap.add_argument("--chars", type=int, default=800, help="how much opening text to show")
     args = ap.parse_args()
 
+    if args.ids_file:
+        args.ids += [l.strip() for l in open(args.ids_file, encoding="utf-8") if l.strip()]
     path = Path(args.jsonl)
     out = path.with_name(f"preview_{path.stem}.md")
     lines = [f"# Preview of {path.name}", "",
