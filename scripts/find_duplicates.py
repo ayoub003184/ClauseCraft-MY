@@ -115,7 +115,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("jsonl", nargs="+")
     ap.add_argument("--dup-threshold", type=float, default=0.90)
-    ap.add_argument("--family-threshold", type=float, default=0.50)
+    ap.add_argument("--family-threshold", type=float, default=0.30)
     ap.add_argument("--report-threshold", type=float, default=0.30)
     ap.add_argument("--no-write", action="store_true",
                     help="do not change the JSONL files or manifests (similar_pairs.csv is still written)")
