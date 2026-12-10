@@ -1,0 +1,19 @@
+{
+  "experiment_id": "EXP-TEAM2-GENERATION-VERIFICATION-DEV-001",
+  "dataset_version": "dev-synthetic-v0.1",
+  "note": "Three-way comparison (Fixed-Template vs Prompt-Only LLM vs Proposed Hybrid) + Injected-Defect Verification Benchmark on 10 development tenancy term sheets.",
+  "seed": 42,
+  "clause_library_id": "MY-RES-TENANCY-LIB",
+  "clause_library_version": "1.0.0",
+  "playbook_version": "1.0.0",
+  "prompt_only_config": {
+    "prompt_version": "prompt-only-v1.0",
+    "llm_model": "gpt-4o-mini-simulated",
+    "temperature": 0.7,
+    "mode": "offline_reproducible"
+  },
+  "constrained_editor_config": {
+    "prompt_version": "constrained-polish-v1.0",
+    "temperature": 0.0
+  }
+}

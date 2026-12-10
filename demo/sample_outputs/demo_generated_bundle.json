@@ -1,0 +1,2075 @@
+{
+  "contract_id": "CTR-ED32B6C5",
+  "status": "approved",
+  "disclaimer": "DRAFT / DECISION-SUPPORT NOTICE: ClauseCraft-MY is a document-understanding and decision-support tool. It does not determine legal validity, enforceability, or provide legal advice, and does not replace review by a qualified legal professional.",
+  "versions": {
+    "generator_name": "clausecraft_my_hybrid_generator",
+    "generator_version": "1.0.0",
+    "library_id": "MY-RES-TENANCY-LIB",
+    "library_version": "1.0.0",
+    "playbook_version": "v1.0"
+  },
+  "term_sheet": {
+    "agreement_type": "residential_tenancy",
+    "jurisdiction": "Malaysia",
+    "perspective": "tenant",
+    "landlord": "LANDLORD_DEMO_1",
+    "tenant": "TENANT_DEMO_1",
+    "property": "Unit 12-03, Residensi Damai, Kuala Lumpur",
+    "start_date": "2027-01-01",
+    "duration_months": 12,
+    "monthly_rent": 1800,
+    "currency": "MYR",
+    "security_deposit": 3600,
+    "utility_deposit": 900,
+    "deposit_return_days": 30,
+    "payment_day": 1,
+    "renewal": true,
+    "renewal_term_months": 12,
+    "rent_review_cap_pct": 5,
+    "early_termination": true,
+    "notice_days": 60,
+    "major_repairs": "landlord",
+    "minor_repairs": "tenant",
+    "subletting_allowed": false,
+    "pets_allowed": false,
+    "furnished": true,
+    "inventory_items": [
+      {
+        "item": "Air Conditioner",
+        "quantity": 3,
+        "condition": "Working"
+      },
+      {
+        "item": "Refrigerator",
+        "quantity": 1,
+        "condition": "Working"
+      }
+    ],
+    "end_date": "2027-12-31"
+  },
+  "selected_clauses": [
+    {
+      "clause_id": "TEN-TERM-001",
+      "version": "1.0",
+      "topic": "TERM",
+      "heading": "TERM AND DURATION",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "States the exact start date, end date, and length of the tenancy in months.",
+      "template_text": "The Landlord lets and the Tenant takes the Property for a fixed term of {DURATION_MONTHS} months commencing on {START_DATE} and expiring on {END_DATE}.",
+      "rendered_text": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31.",
+      "alternatives": [],
+      "section_number": "2",
+      "clause_number": "2.1",
+      "final_text": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31."
+          }
+        ],
+        "markdown_redline": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-RENT-001",
+      "version": "1.0",
+      "topic": "RENT",
+      "heading": "MONTHLY RENT AND PAYMENT",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Sets out how much rent is payable every month and the exact monthly due date.",
+      "template_text": "The Tenant shall pay a monthly rental of {MONTHLY_RENT_FMT} in advance on or before the {PAYMENT_DAY_ORD} day of each month by bank transfer to the Landlord's designated account.",
+      "rendered_text": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account.",
+      "alternatives": [],
+      "section_number": "3",
+      "clause_number": "3.1",
+      "final_text": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account."
+          }
+        ],
+        "markdown_redline": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-SECDEP-001",
+      "version": "1.0",
+      "topic": "SECURITY_DEPOSIT",
+      "heading": "SECURITY DEPOSIT",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Specifies the security deposit amount held by the Landlord during the tenancy.",
+      "template_text": "Upon execution of this Agreement, the Tenant shall pay a security deposit of {SECURITY_DEPOSIT_FMT} to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+      "rendered_text": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+      "alternatives": [],
+      "section_number": "4",
+      "clause_number": "4.1",
+      "final_text": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations."
+          }
+        ],
+        "markdown_redline": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-DEPRET-001",
+      "version": "1.0",
+      "topic": "SECURITY_DEPOSIT_RETURN",
+      "heading": "DEPOSIT REFUND CONDITIONS",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Requires the Landlord to return deposits within a fixed number of days after handover, with transparent itemized deductions.",
+      "template_text": "The Landlord shall refund the security deposit and any utility deposit free of interest within {DEPOSIT_RETURN_DAYS} days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+      "rendered_text": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+      "alternatives": [
+        {
+          "clause_id": "TEN-DEPRET-002",
+          "version": "1.0",
+          "perspective": "tenant",
+          "similarity_score": 1.0
+        }
+      ],
+      "section_number": "5",
+      "clause_number": "5.1",
+      "final_text": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear."
+          }
+        ],
+        "markdown_redline": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-UTILDEP-001",
+      "version": "1.0",
+      "topic": "UTILITY_DEPOSIT",
+      "heading": "UTILITY DEPOSIT",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 0.9783,
+      "plain_language_explanation": "Specifies the utility deposit held to settle unpaid final utility bills at move-out.",
+      "template_text": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of {UTILITY_DEPOSIT_FMT} as security for outstanding electricity, water, sewerage, and gas charges.",
+      "rendered_text": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges.",
+      "alternatives": [],
+      "section_number": "6",
+      "clause_number": "6.1",
+      "final_text": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges."
+          }
+        ],
+        "markdown_redline": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-RENEWAL-001",
+      "version": "1.0",
+      "topic": "RENEWAL",
+      "heading": "OPTION TO RENEW",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Gives the Tenant the right to renew the tenancy with advance written notice and a capped rent review.",
+      "template_text": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of {RENEWAL_TERM_MONTHS} months by giving {NOTICE_DAYS} days prior written notice before expiry, subject to a rent review increase not exceeding {RENT_REVIEW_CAP_PCT}%.",
+      "rendered_text": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%.",
+      "alternatives": [],
+      "section_number": "7",
+      "clause_number": "7.1",
+      "final_text": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%."
+          }
+        ],
+        "markdown_redline": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-NOTICE-001",
+      "version": "1.0",
+      "topic": "NOTICE",
+      "heading": "NOTICES",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Defines valid delivery methods for official notices under the tenancy.",
+      "template_text": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+      "rendered_text": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+      "alternatives": [],
+      "section_number": "8",
+      "clause_number": "8.1",
+      "final_text": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule."
+          }
+        ],
+        "markdown_redline": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-TERMINATION-004",
+      "version": "1.0",
+      "topic": "EARLY_TERMINATION",
+      "heading": "EARLY TERMINATION",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Explains how either party may end the tenancy early by giving the agreed written notice period.",
+      "template_text": "Either party may terminate this Agreement early by serving at least {NOTICE_DAYS} days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+      "rendered_text": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+      "alternatives": [],
+      "section_number": "9",
+      "clause_number": "9.1",
+      "final_text": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled."
+          }
+        ],
+        "markdown_redline": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-REPAIRS-001",
+      "version": "1.0",
+      "topic": "REPAIRS",
+      "heading": "MAJOR STRUCTURAL REPAIRS",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Allocates responsibility for major structural, roof, and concealed pipe repairs.",
+      "template_text": "The {MAJOR_REPAIRS_PARTY} shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+      "rendered_text": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+      "alternatives": [],
+      "section_number": "10",
+      "clause_number": "10.1",
+      "final_text": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence."
+          }
+        ],
+        "markdown_redline": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-MAINT-001",
+      "version": "1.0",
+      "topic": "MAINTENANCE",
+      "heading": "ROUTINE MAINTENANCE",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Defines routine interior upkeep, air-conditioner servicing, and the per-item minor maintenance cap.",
+      "template_text": "The {MINOR_REPAIRS_PARTY} shall keep the interior clean and bear routine minor maintenance costs up to {MINOR_REPAIR_CAP_FMT} per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+      "rendered_text": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+      "alternatives": [],
+      "section_number": "11",
+      "clause_number": "11.1",
+      "final_text": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear."
+          }
+        ],
+        "markdown_redline": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-UTIL-001",
+      "version": "1.0",
+      "topic": "UTILITIES",
+      "heading": "UTILITIES",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "States which party pays monthly electricity, water, sewerage, and internet bills.",
+      "template_text": "The {UTILITIES_PARTY} shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+      "rendered_text": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+      "alternatives": [],
+      "section_number": "12",
+      "clause_number": "12.1",
+      "final_text": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period."
+          }
+        ],
+        "markdown_redline": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-DAMAGE-001",
+      "version": "1.0",
+      "topic": "DAMAGE",
+      "heading": "DAMAGE AND FAIR WEAR AND TEAR",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Distinguishes accidental or negligent damage from ordinary wear and tear.",
+      "template_text": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+      "rendered_text": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+      "alternatives": [],
+      "section_number": "13",
+      "clause_number": "13.1",
+      "final_text": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear."
+          }
+        ],
+        "markdown_redline": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-ALT-001",
+      "version": "1.0",
+      "topic": "ALTERATIONS",
+      "heading": "ALTERATIONS",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Requires the Landlord's written permission before modifying the premises.",
+      "template_text": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+      "rendered_text": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+      "alternatives": [],
+      "section_number": "14",
+      "clause_number": "14.1",
+      "final_text": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord."
+          }
+        ],
+        "markdown_redline": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-SUBLET-001",
+      "version": "1.0",
+      "topic": "SUBLETTING_PROHIBITED",
+      "heading": "SUBLETTING AND ASSIGNMENT",
+      "perspective": "landlord",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 0.9932,
+      "plain_language_explanation": "Prohibits subletting or short-term rental listings unless the Landlord approves in writing.",
+      "template_text": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part thereof without the prior written consent of the Landlord.",
+      "rendered_text": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part thereof without the prior written consent of the Landlord.",
+      "alternatives": [],
+      "section_number": "15",
+      "clause_number": "15.1",
+      "final_text": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part of the Property without the prior written consent of the Landlord.",
+      "redline": {
+        "has_changes": true,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part "
+          },
+          {
+            "type": "delete",
+            "text": "thereof"
+          },
+          {
+            "type": "insert",
+            "text": "of the Property"
+          },
+          {
+            "type": "equal",
+            "text": " without the prior written consent of the Landlord."
+          }
+        ],
+        "markdown_redline": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part ~~thereof~~ **of the Property** without the prior written consent of the Landlord.",
+        "unified_diff": "--- approved_clause\n+++ edited_clause\n@@ -1 +1 @@\n-The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part thereof without the prior written consent of the Landlord.\n+The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part of the Property without the prior written consent of the Landlord."
+      },
+      "edit_decision": "accepted"
+    },
+    {
+      "clause_id": "TEN-PETS-001",
+      "version": "1.0",
+      "topic": "PETS_PROHIBITED",
+      "heading": "PETS",
+      "perspective": "landlord",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 0.9873,
+      "plain_language_explanation": "Disallows pets unless specifically approved in writing and permitted by building rules.",
+      "template_text": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+      "rendered_text": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+      "alternatives": [],
+      "section_number": "16",
+      "clause_number": "16.1",
+      "final_text": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws."
+          }
+        ],
+        "markdown_redline": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-OCC-001",
+      "version": "1.0",
+      "topic": "OCCUPANCY",
+      "heading": "OCCUPANCY AND RESIDENTIAL USE",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Limits residential use and maximum number of occupants.",
+      "template_text": "The Property shall be occupied strictly as a private residence by no more than {MAX_OCCUPANTS} occupants and shall not be used for any commercial or unlawful purpose.",
+      "rendered_text": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+      "alternatives": [],
+      "section_number": "17",
+      "clause_number": "17.1",
+      "final_text": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose."
+          }
+        ],
+        "markdown_redline": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-INSP-001",
+      "version": "1.0",
+      "topic": "INSPECTION",
+      "heading": "INSPECTION AND ENTRY RIGHTS",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Allows Landlord inspection only with advance written notice, preserving tenant privacy.",
+      "template_text": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least {INSPECTION_NOTICE_HOURS} hours prior written notice to the Tenant, except in genuine emergencies.",
+      "rendered_text": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+      "alternatives": [],
+      "section_number": "18",
+      "clause_number": "18.1",
+      "final_text": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies."
+          }
+        ],
+        "markdown_redline": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-HAND-001",
+      "version": "1.0",
+      "topic": "HANDOVER",
+      "heading": "HANDOVER AND VACANT POSSESSION",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Sets out move-out handover obligations including returning keys and cleaning the unit.",
+      "template_text": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+      "rendered_text": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+      "alternatives": [],
+      "section_number": "19",
+      "clause_number": "19.1",
+      "final_text": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted."
+          }
+        ],
+        "markdown_redline": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-INV-001",
+      "version": "1.0",
+      "topic": "INVENTORY",
+      "heading": "INVENTORY AND FURNISHINGS",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Links the furnishings list in the Second Schedule to move-in and move-out checks.",
+      "template_text": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+      "rendered_text": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+      "alternatives": [],
+      "section_number": "20",
+      "clause_number": "20.1",
+      "final_text": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover."
+          }
+        ],
+        "markdown_redline": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-STAMP-001",
+      "version": "1.0",
+      "topic": "STAMP_DUTY",
+      "heading": "STAMP DUTY",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Specifies the stamp duty amount and which party pays it.",
+      "template_text": "Stamp duty of {STAMP_DUTY_FMT} payable on this Agreement under Malaysian stamp duty practice shall be borne by the {STAMP_DUTY_PARTY}.",
+      "rendered_text": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant.",
+      "alternatives": [],
+      "section_number": "21",
+      "clause_number": "21.1",
+      "final_text": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant."
+          }
+        ],
+        "markdown_redline": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-LIAB-001",
+      "version": "1.0",
+      "topic": "LIABILITY_INDEMNITY",
+      "heading": "LIABILITY AND MUTUAL INDEMNITY",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Applies balanced fault-based responsibility and excludes indirect losses.",
+      "template_text": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+      "rendered_text": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+      "alternatives": [],
+      "section_number": "22",
+      "clause_number": "22.1",
+      "final_text": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss."
+          }
+        ],
+        "markdown_redline": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-DISP-001",
+      "version": "1.0",
+      "topic": "DISPUTE_RESOLUTION",
+      "heading": "DISPUTE RESOLUTION",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Encourages parties to resolve disagreements through negotiation or mediation before litigation.",
+      "template_text": "Any dispute arising out of this Agreement shall first be referred to good-faith {DISPUTE_RESOLUTION_METHOD} in Malaysia before initiating court proceedings.",
+      "rendered_text": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+      "alternatives": [],
+      "section_number": "23",
+      "clause_number": "23.1",
+      "final_text": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings."
+          }
+        ],
+        "markdown_redline": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    },
+    {
+      "clause_id": "TEN-LAW-001",
+      "version": "1.0",
+      "topic": "GOVERNING_LAW",
+      "heading": "GOVERNING LAW",
+      "perspective": "balanced",
+      "source": "ClauseCraft-MY Reviewed Residential Tenancy Library v1.0",
+      "approval_status": "approved",
+      "similarity_score": 1.0,
+      "plain_language_explanation": "Confirms that Malaysian law applies to the agreement.",
+      "template_text": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+      "rendered_text": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+      "alternatives": [],
+      "section_number": "24",
+      "clause_number": "24.1",
+      "final_text": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia."
+          }
+        ],
+        "markdown_redline": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+        "unified_diff": ""
+      },
+      "edit_decision": "unchanged"
+    }
+  ],
+  "triggered_rules": [
+    {
+      "rule_id": "RULE-CORE-001",
+      "topic": "TERM",
+      "reason": "Mandatory tenancy term clause"
+    },
+    {
+      "rule_id": "RULE-CORE-002",
+      "topic": "RENT",
+      "reason": "Mandatory monthly rent clause"
+    },
+    {
+      "rule_id": "RULE-DEP-001",
+      "topic": "SECURITY_DEPOSIT",
+      "reason": "Non-zero security deposit requested"
+    },
+    {
+      "rule_id": "RULE-DEP-DEP01",
+      "topic": "SECURITY_DEPOSIT_RETURN",
+      "reason": "Dependency: security deposit requires deposit return conditions"
+    },
+    {
+      "rule_id": "RULE-DEP-002",
+      "topic": "UTILITY_DEPOSIT",
+      "reason": "Non-zero utility deposit requested"
+    },
+    {
+      "rule_id": "RULE-REN-001",
+      "topic": "RENEWAL",
+      "reason": "Renewal option requested"
+    },
+    {
+      "rule_id": "RULE-REN-DEP01",
+      "topic": "NOTICE",
+      "reason": "Dependency: renewal requires notice delivery clause"
+    },
+    {
+      "rule_id": "RULE-TERM-001",
+      "topic": "EARLY_TERMINATION",
+      "reason": "Early termination with notice selected"
+    },
+    {
+      "rule_id": "RULE-REP-001",
+      "topic": "REPAIRS",
+      "reason": "Mandatory major repair allocation"
+    },
+    {
+      "rule_id": "RULE-REP-002",
+      "topic": "MAINTENANCE",
+      "reason": "Mandatory routine maintenance allocation"
+    },
+    {
+      "rule_id": "RULE-UTIL-001",
+      "topic": "UTILITIES",
+      "reason": "Mandatory utilities responsibility"
+    },
+    {
+      "rule_id": "RULE-DMG-001",
+      "topic": "DAMAGE",
+      "reason": "Standard damage and fair wear and tear boundary"
+    },
+    {
+      "rule_id": "RULE-ALT-001",
+      "topic": "ALTERATIONS",
+      "reason": "Standard alterations control"
+    },
+    {
+      "rule_id": "RULE-SUB-002",
+      "topic": "SUBLETTING_PROHIBITED",
+      "reason": "Subletting restricted by default or request"
+    },
+    {
+      "rule_id": "RULE-PET-002",
+      "topic": "PETS_PROHIBITED",
+      "reason": "Pets prohibited by default or request"
+    },
+    {
+      "rule_id": "RULE-OCC-001",
+      "topic": "OCCUPANCY",
+      "reason": "Standard residential occupancy limit"
+    },
+    {
+      "rule_id": "RULE-INSP-001",
+      "topic": "INSPECTION",
+      "reason": "Balanced inspection and entry rights with notice"
+    },
+    {
+      "rule_id": "RULE-HAND-001",
+      "topic": "HANDOVER",
+      "reason": "Mandatory handover obligations"
+    },
+    {
+      "rule_id": "RULE-INV-001",
+      "topic": "INVENTORY",
+      "reason": "Furnished property / inventory items require Inventory clause and Second Schedule"
+    },
+    {
+      "rule_id": "RULE-STAMP-001",
+      "topic": "STAMP_DUTY",
+      "reason": "Malaysian tenancy stamp duty allocation"
+    },
+    {
+      "rule_id": "RULE-LIAB-001",
+      "topic": "LIABILITY_INDEMNITY",
+      "reason": "Balanced fault-based liability and indemnity"
+    },
+    {
+      "rule_id": "RULE-DISP-001",
+      "topic": "DISPUTE_RESOLUTION",
+      "reason": "Dispute resolution pathway"
+    },
+    {
+      "rule_id": "RULE-LAW-001",
+      "topic": "GOVERNING_LAW",
+      "reason": "Mandatory Malaysian governing law clause"
+    }
+  ],
+  "edit_audit": [
+    {
+      "clause_id": "TEN-TERM-001",
+      "original_text": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31.",
+      "proposed_edited_text": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31.",
+      "final_text": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "2027-01-01",
+        "__PROTECTED_002__": "2027-12-31",
+        "__PROTECTED_003__": "12 months"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31."
+          }
+        ],
+        "markdown_redline": "The Landlord lets and the Tenant takes the Property for a fixed term of 12 months commencing on 2027-01-01 and expiring on 2027-12-31.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Landlord lets and the Tenant takes the Property for a fixed term of __PROTECTED_003__ commencing on __PROTECTED_001__ and expiring on __PROTECTED_002__.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-RENT-001",
+      "original_text": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account.",
+      "proposed_edited_text": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account.",
+      "final_text": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "RM1,800.00",
+        "__PROTECTED_002__": "1st day"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account."
+          }
+        ],
+        "markdown_redline": "The Tenant shall pay a monthly rental of RM1,800.00 in advance on or before the 1st day of each month by bank transfer to the Landlord's designated account.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Tenant shall pay a monthly rental of __PROTECTED_001__ in advance on or before the __PROTECTED_002__ of each month by bank transfer to the Landlord's designated account.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-SECDEP-001",
+      "original_text": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+      "proposed_edited_text": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+      "final_text": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "RM3,600.00"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations."
+          }
+        ],
+        "markdown_redline": "Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nUpon execution of this Agreement, the Tenant shall pay a security deposit of __PROTECTED_001__ to be held by the Landlord as security for the due performance of the Tenant's obligations.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-DEPRET-001",
+      "original_text": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+      "proposed_edited_text": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+      "final_text": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "30 days"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear."
+          }
+        ],
+        "markdown_redline": "The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Landlord shall refund the security deposit and any utility deposit free of interest within __PROTECTED_001__ after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-UTILDEP-001",
+      "original_text": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges.",
+      "proposed_edited_text": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges.",
+      "final_text": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "RM900.00"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges."
+          }
+        ],
+        "markdown_redline": "Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nUpon execution of this Agreement, the Tenant shall pay a utility deposit of __PROTECTED_001__ as security for outstanding electricity, water, sewerage, and gas charges.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-RENEWAL-001",
+      "original_text": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%.",
+      "proposed_edited_text": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%.",
+      "final_text": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "12 months",
+        "__PROTECTED_002__": "60 days",
+        "__PROTECTED_003__": "5%"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%."
+          }
+        ],
+        "markdown_redline": "Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nProvided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of __PROTECTED_001__ by giving __PROTECTED_002__ prior written notice before expiry, subject to a rent review increase not exceeding __PROTECTED_003__.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-NOTICE-001",
+      "original_text": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+      "proposed_edited_text": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+      "final_text": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule."
+          }
+        ],
+        "markdown_redline": "All notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nAll notices required under this Agreement shall be in writing and delivered by email with acknowledgement or registered post to the addresses stated in the First Schedule.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-TERMINATION-004",
+      "original_text": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+      "proposed_edited_text": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+      "final_text": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "60 days"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled."
+          }
+        ],
+        "markdown_redline": "Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nEither party may terminate this Agreement early by serving at least __PROTECTED_001__ prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-REPAIRS-001",
+      "original_text": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+      "proposed_edited_text": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+      "final_text": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence."
+          }
+        ],
+        "markdown_redline": "The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-MAINT-001",
+      "original_text": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+      "proposed_edited_text": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+      "final_text": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "RM150.00",
+        "__PROTECTED_002__": "6 months"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear."
+          }
+        ],
+        "markdown_redline": "The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Tenant shall keep the interior clean and bear routine minor maintenance costs up to __PROTECTED_001__ per item, including regular air-conditioner servicing every __PROTECTED_002__, except for fair wear and tear.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-UTIL-001",
+      "original_text": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+      "proposed_edited_text": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+      "final_text": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period."
+          }
+        ],
+        "markdown_redline": "The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-DAMAGE-001",
+      "original_text": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+      "proposed_edited_text": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+      "final_text": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear."
+          }
+        ],
+        "markdown_redline": "The Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Tenant shall compensate the Landlord for any damage to the Property or furnishings caused by the negligence or misuse of the Tenant or guests, excluding fair wear and tear.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-ALT-001",
+      "original_text": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+      "proposed_edited_text": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+      "final_text": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord."
+          }
+        ],
+        "markdown_redline": "The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-SUBLET-001",
+      "original_text": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part thereof without the prior written consent of the Landlord.",
+      "proposed_edited_text": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part of the Property without the prior written consent of the Landlord.",
+      "final_text": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part of the Property without the prior written consent of the Landlord.",
+      "decision": "accepted",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": true,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part "
+          },
+          {
+            "type": "delete",
+            "text": "thereof"
+          },
+          {
+            "type": "insert",
+            "text": "of the Property"
+          },
+          {
+            "type": "equal",
+            "text": " without the prior written consent of the Landlord."
+          }
+        ],
+        "markdown_redline": "The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part ~~thereof~~ **of the Property** without the prior written consent of the Landlord.",
+        "unified_diff": "--- approved_clause\n+++ edited_clause\n@@ -1 +1 @@\n-The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part thereof without the prior written consent of the Landlord.\n+The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part of the Property without the prior written consent of the Landlord."
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part thereof without the prior written consent of the Landlord.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-PETS-001",
+      "original_text": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+      "proposed_edited_text": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+      "final_text": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws."
+          }
+        ],
+        "markdown_redline": "The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-OCC-001",
+      "original_text": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+      "proposed_edited_text": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+      "final_text": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose."
+          }
+        ],
+        "markdown_redline": "The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-INSP-001",
+      "original_text": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+      "proposed_edited_text": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+      "final_text": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "48 hours"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies."
+          }
+        ],
+        "markdown_redline": "The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least __PROTECTED_001__ prior written notice to the Tenant, except in genuine emergencies.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-HAND-001",
+      "original_text": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+      "proposed_edited_text": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+      "final_text": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted."
+          }
+        ],
+        "markdown_redline": "Upon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nUpon expiry or earlier termination, the Tenant shall hand over vacant possession, all keys and access cards, and return the Property in clean tenantable condition, fair wear and tear excepted.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-INV-001",
+      "original_text": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+      "proposed_edited_text": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+      "final_text": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover."
+          }
+        ],
+        "markdown_redline": "The fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThe fixtures, appliances, and furnishings provided with the Property are listed in the Second Schedule and shall be jointly checked at move-in and handover.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-STAMP-001",
+      "original_text": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant.",
+      "proposed_edited_text": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant.",
+      "final_text": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {
+        "__PROTECTED_001__": "RM90.00"
+      },
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant."
+          }
+        ],
+        "markdown_redline": "Stamp duty of RM90.00 payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nStamp duty of __PROTECTED_001__ payable on this Agreement under Malaysian stamp duty practice shall be borne by the Tenant.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-LIAB-001",
+      "original_text": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+      "proposed_edited_text": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+      "final_text": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss."
+          }
+        ],
+        "markdown_redline": "Each party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nEach party shall indemnify the other only for direct losses or third-party claims arising from its own breach or negligence, and neither party shall be liable for indirect or consequential loss.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-DISP-001",
+      "original_text": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+      "proposed_edited_text": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+      "final_text": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings."
+          }
+        ],
+        "markdown_redline": "Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nAny dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "clause_id": "TEN-LAW-001",
+      "original_text": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+      "proposed_edited_text": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+      "final_text": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+      "decision": "unchanged",
+      "escalated_for_human_review": false,
+      "protected_tokens": {},
+      "semantic_check": {
+        "preserved": true,
+        "violations": []
+      },
+      "redline": {
+        "has_changes": false,
+        "ops": [
+          {
+            "type": "equal",
+            "text": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia."
+          }
+        ],
+        "markdown_redline": "This Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+        "unified_diff": ""
+      },
+      "audit": {
+        "model_name": "constrained_llm_polisher",
+        "model_version": "1.0.0",
+        "prompt_version": "constrained-polish-v1.0",
+        "prompt": "Improve grammar, readability, and terminology consistency ONLY. Do NOT modify __PROTECTED_*__ tokens, modal verbs (shall/must/may), negation, conditions, exceptions, numbers, or add new obligations.\n\nCLAUSE:\nThis Agreement shall be governed by and construed in accordance with the laws of Malaysia.",
+        "parameters": {
+          "temperature": 0.0,
+          "seed": 42
+        }
+      }
+    }
+  ],
+  "verification": {
+    "verification_id": "VER-CTR-ED32B6C5",
+    "contract_id": "CTR-ED32B6C5",
+    "passed": true,
+    "approval_eligible": true,
+    "checked_terms": [
+      {
+        "field": "landlord",
+        "requested_value": "LANDLORD_DEMO_1",
+        "extracted_value": "LANDLORD_DEMO_1",
+        "status": "matched",
+        "evidence_clause_id": null
+      },
+      {
+        "field": "tenant",
+        "requested_value": "TENANT_DEMO_1",
+        "extracted_value": "TENANT_DEMO_1",
+        "status": "matched",
+        "evidence_clause_id": null
+      },
+      {
+        "field": "property",
+        "requested_value": "Unit 12-03, Residensi Damai, Kuala Lumpur",
+        "extracted_value": "Unit 12-03, Residensi Damai, Kuala Lumpur",
+        "status": "matched",
+        "evidence_clause_id": null
+      },
+      {
+        "field": "start_date",
+        "requested_value": "2027-01-01",
+        "extracted_value": "2027-01-01",
+        "status": "matched",
+        "evidence_clause_id": "C2.1"
+      },
+      {
+        "field": "end_date",
+        "requested_value": "2027-12-31",
+        "extracted_value": "2027-12-31",
+        "status": "matched",
+        "evidence_clause_id": "C2.1"
+      },
+      {
+        "field": "duration_months",
+        "requested_value": 12,
+        "extracted_value": 12,
+        "status": "matched",
+        "evidence_clause_id": "C2.1"
+      },
+      {
+        "field": "monthly_rent",
+        "requested_value": 1800,
+        "extracted_value": 1800.0,
+        "status": "matched",
+        "evidence_clause_id": "C3.1"
+      },
+      {
+        "field": "payment_day",
+        "requested_value": 1,
+        "extracted_value": 1,
+        "status": "matched",
+        "evidence_clause_id": "C3.1"
+      },
+      {
+        "field": "security_deposit",
+        "requested_value": 3600,
+        "extracted_value": 3600.0,
+        "status": "matched",
+        "evidence_clause_id": "C4.1"
+      },
+      {
+        "field": "utility_deposit",
+        "requested_value": 900,
+        "extracted_value": 900.0,
+        "status": "matched",
+        "evidence_clause_id": "C6.1"
+      },
+      {
+        "field": "rent_review_cap_pct",
+        "requested_value": 5,
+        "extracted_value": 5.0,
+        "status": "matched",
+        "evidence_clause_id": "C7.1"
+      },
+      {
+        "field": "notice_days",
+        "requested_value": 60,
+        "extracted_value": 60,
+        "status": "matched",
+        "evidence_clause_id": null
+      }
+    ],
+    "mismatches": [],
+    "missing_terms": [],
+    "duplicate_clauses": [],
+    "conflicting_clauses": [],
+    "unresolved_placeholders": [],
+    "missing_schedules": [],
+    "unapproved_clauses": [],
+    "semantic_edit_failures": [],
+    "summary_metrics": {
+      "requested_term_inclusion_rate": 1.0,
+      "value_match_rate": 1.0,
+      "approved_clause_traceability_rate": 1.0,
+      "mandatory_failures_count": 0
+    }
+  },
+  "review_perspective": "tenant",
+  "findings": [
+    {
+      "finding_id": "F-0001",
+      "analysis_id": "A-CTR-ED32B6C5",
+      "perspective": "tenant",
+      "category": "green",
+      "severity": "info",
+      "topic": "INSPECTION_NOTICE",
+      "status": "present",
+      "finding": "Landlord entry for inspection requires prior written notice.",
+      "discussion_guidance": "Check that the notice period and permitted viewing hours are practical for you.",
+      "reason": "Requiring advance notice supports tenant privacy and quiet enjoyment.",
+      "evidence": {
+        "source_text": "18.1 The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+        "clause_id": "C18.1",
+        "clause_number": "18.1",
+        "page_number": 1,
+        "start_char": 3769,
+        "end_char": 3975
+      },
+      "playbook_rule_id": "PB-TENANT-ENTRY-002",
+      "playbook_version": "1.0.0",
+      "confidence": 0.93,
+      "requires_human_review": false
+    },
+    {
+      "finding_id": "F-0002",
+      "analysis_id": "A-CTR-ED32B6C5",
+      "perspective": "tenant",
+      "category": "green",
+      "severity": "info",
+      "topic": "MAJOR_REPAIRS_LANDLORD",
+      "status": "present",
+      "finding": "Major structural repairs are allocated to the Landlord.",
+      "discussion_guidance": "Confirm how repair requests should be notified and within what response time.",
+      "reason": "Allocating structural repairs to the Landlord aligns with common residential tenancy expectations.",
+      "evidence": {
+        "source_text": "10.1 The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence.",
+        "clause_id": "C10.1",
+        "clause_number": "10.1",
+        "page_number": 1,
+        "start_char": 2145,
+        "end_char": 2362
+      },
+      "playbook_rule_id": "PB-TENANT-REPAIR-003",
+      "playbook_version": "1.0.0",
+      "confidence": 0.93,
+      "requires_human_review": false
+    },
+    {
+      "finding_id": "F-0003",
+      "analysis_id": "A-CTR-ED32B6C5",
+      "perspective": "tenant",
+      "category": "green",
+      "severity": "info",
+      "topic": "EARLY_TERMINATION",
+      "status": "present",
+      "finding": "The agreement provides a clear notice-based early termination mechanism.",
+      "discussion_guidance": "Confirm any minimum lock-in period and notice delivery method.",
+      "reason": "Explicit notice-based termination provides clarity if plans change.",
+      "evidence": {
+        "source_text": "9.1 Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+        "clause_id": "C9.1",
+        "clause_number": "9.1",
+        "page_number": 1,
+        "start_char": 1894,
+        "end_char": 2114
+      },
+      "playbook_rule_id": "PB-TENANT-TERM-004",
+      "playbook_version": "1.0.0",
+      "confidence": 0.93,
+      "requires_human_review": false
+    },
+    {
+      "finding_id": "F-0004",
+      "analysis_id": "A-CTR-ED32B6C5",
+      "perspective": "tenant",
+      "category": "green",
+      "severity": "info",
+      "topic": "SECURITY_DEPOSIT_RETURN",
+      "status": "present",
+      "finding": "The agreement specifies a timeframe and conditions for refunding the security deposit.",
+      "discussion_guidance": "Verify that the stated refund timeframe and deduction rules match your expectations.",
+      "reason": "Clear refund timelines reduce ambiguity at handover.",
+      "evidence": {
+        "source_text": "5.1 The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear.",
+        "clause_id": "C5.1",
+        "clause_number": "5.1",
+        "page_number": 1,
+        "start_char": 1011,
+        "end_char": 1258
+      },
+      "playbook_rule_id": "PB-TENANT-DEPOSIT-004",
+      "playbook_version": "1.0.0",
+      "confidence": 0.94,
+      "requires_human_review": false
+    },
+    {
+      "finding_id": "F-0005",
+      "analysis_id": "A-CTR-ED32B6C5",
+      "perspective": "tenant",
+      "category": "informational",
+      "severity": "info",
+      "topic": "MONTHLY_RENT_SUMMARY",
+      "status": "present",
+      "finding": "Monthly rent is RM1,800.00 due on day 1 of each month.",
+      "discussion_guidance": "Confirm the rent amount, currency, payment due date, and bank account details.",
+      "reason": "Core financial obligation extracted for verification.",
+      "evidence": {
+        "source_text": "RM1,800.00",
+        "start_char": 660,
+        "end_char": 670,
+        "clause_id": "C3.1",
+        "clause_number": "3.1",
+        "page_number": 1
+      },
+      "playbook_rule_id": "PB-TENANT-INFO-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.98,
+      "requires_human_review": false
+    }
+  ],
+  "summary": {
+    "document_id": "MY-GEN-0001",
+    "model_name": "party_specific_verified_summarizer",
+    "model_version": "1.0.0",
+    "perspective": "tenant",
+    "disclaimer": "DRAFT / DECISION-SUPPORT NOTICE: ClauseCraft-MY is a document-understanding and decision-support tool. It does not determine legal validity, enforceability, or provide legal advice, and does not replace review by a qualified legal professional.",
+    "sections": {
+      "parties_and_property": {
+        "landlord": {
+          "status": "present",
+          "value": "LANDLORD_DEMO_1",
+          "source_clauses": []
+        },
+        "tenant": {
+          "status": "present",
+          "value": "TENANT_DEMO_1",
+          "source_clauses": []
+        },
+        "property": {
+          "status": "present",
+          "value": "Unit 12-03, Residensi Damai, Kuala Lumpur",
+          "source_clauses": []
+        }
+      },
+      "rent": {
+        "monthly_rent": {
+          "status": "present",
+          "value": "MYR 1,800.00",
+          "source_clauses": [
+            "C3.1"
+          ]
+        },
+        "payment_date": {
+          "status": "present",
+          "value": "1",
+          "source_clauses": [
+            "C3.1"
+          ]
+        },
+        "late_payment": {
+          "status": "not_found",
+          "value": "Not found",
+          "source_clauses": []
+        }
+      },
+      "deposits": {
+        "security_deposit": {
+          "status": "present",
+          "value": "MYR 3,600.00",
+          "source_clauses": [
+            "C4.1"
+          ]
+        },
+        "utility_deposit": {
+          "status": "present",
+          "value": "MYR 900.00",
+          "source_clauses": [
+            "C6.1"
+          ]
+        },
+        "other_deposit": {
+          "status": "not_found",
+          "value": "Not found",
+          "source_clauses": []
+        },
+        "deposit_clauses": {
+          "status": "present",
+          "summary": "1.1 In this Agreement, \"Landlord\", \"Tenant\", \"Property\", \"Security Deposit\", and \"Utility Deposit\" bear the meanings set out in the First Schedule. | 4.1 Upon execution of this Agreement, the Tenant shall pay a security deposit of RM3,600.00 to be held by the Landlord as security for the due performance of the Tenant's obligations. | 5.1 The Landlord shall refund the security deposit and any utility deposit free of interest within 30 days after vacant possession and handover, subject to itemized deductions for unpaid rent, unpaid utilities, or damage beyond fair wear and tear. | 6.1 Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges. | 9.1 Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled.",
+          "source_clauses": [
+            "C1.1",
+            "C4.1",
+            "C5.1",
+            "C6.1",
+            "C9.1"
+          ]
+        }
+      },
+      "duration": {
+        "start_date": {
+          "status": "present",
+          "value": "2027-01-01",
+          "source_clauses": [
+            "C2.1"
+          ]
+        },
+        "end_date": {
+          "status": "present",
+          "value": "2027-12-31",
+          "source_clauses": [
+            "C2.1"
+          ]
+        },
+        "duration": {
+          "status": "present",
+          "value": "12 months",
+          "source_clauses": [
+            "C2.1"
+          ]
+        }
+      },
+      "renewal": {
+        "status": "present",
+        "summary": "7.1 Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%.",
+        "source_clauses": [
+          "C7.1"
+        ]
+      },
+      "termination": {
+        "status": "present",
+        "summary": "7.1 Provided that there is no unremedied breach, the Tenant may renew this tenancy for a further term of 12 months by giving 60 days prior written notice before expiry, subject to a rent review increase not exceeding 5%. | 9.1 Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled. | 18.1 The Landlord or authorised representative may enter and inspect the Property at reasonable daytime hours upon giving at least 48 hours prior written notice to the Tenant, except in genuine emergencies.",
+        "source_clauses": [
+          "C7.1",
+          "C9.1",
+          "C18.1"
+        ]
+      },
+      "repairs": {
+        "status": "present",
+        "summary": "10.1 The Landlord shall be responsible for all major structural repairs, roofing, external walls, concealed plumbing, and main electrical wiring, except where damage is caused by the Tenant's wilful act or negligence. | 11.1 The Tenant shall keep the interior clean and bear routine minor maintenance costs up to RM150.00 per item, including regular air-conditioner servicing every 6 months, except for fair wear and tear.",
+        "source_clauses": [
+          "C10.1",
+          "C11.1"
+        ]
+      },
+      "utilities": {
+        "status": "present",
+        "summary": "6.1 Upon execution of this Agreement, the Tenant shall pay a utility deposit of RM900.00 as security for outstanding electricity, water, sewerage, and gas charges. | 9.1 Either party may terminate this Agreement early by serving at least 60 days prior written notice to the other party without forfeiture of the security deposit, provided all accrued rent and utility bills are settled. | 12.1 The Tenant shall pay all electricity, water, sewerage, gas, and internet utility bills incurred during the tenancy period.",
+        "source_clauses": [
+          "C6.1",
+          "C9.1",
+          "C12.1"
+        ]
+      },
+      "restrictions": {
+        "status": "present",
+        "summary": "14.1 The Tenant shall not make any structural alterations, renovations, or permanent fixture installations to the Property without the prior written consent of the Landlord. | 15.1 The Tenant shall not sublet, assign, list for short-term rental, or part with possession of the Property or any part of the Property without the prior written consent of the Landlord. | 16.1 The Tenant shall not keep pets or domestic animals on the Property without the prior written approval of the Landlord and compliance with building management bylaws. | 17.1 The Property shall be occupied strictly as a private residence by no more than 4 occupants and shall not be used for any commercial or unlawful purpose.",
+        "source_clauses": [
+          "C14.1",
+          "C15.1",
+          "C16.1",
+          "C17.1"
+        ]
+      },
+      "dispute_resolution": {
+        "status": "present",
+        "summary": "23.1 Any dispute arising out of this Agreement shall first be referred to good-faith mediation in Malaysia before initiating court proceedings.",
+        "source_clauses": [
+          "C23.1"
+        ]
+      }
+    },
+    "finding_overview": {
+      "red": 0,
+      "amber": 0,
+      "green": 4,
+      "grey": 0,
+      "informational": 1
+    }
+  },
+  "approval_eligible": true,
+  "approved": true,
+  "approval_record": {
+    "approved": true,
+    "reviewer_id": "REV-DEMO-01",
+    "notes": "Verified all terms and schedules",
+    "approved_at": "2026-12-10T02:26:42.676772+00:00",
+    "verification_id": "VER-CTR-ED32B6C5"
+  }
+}
