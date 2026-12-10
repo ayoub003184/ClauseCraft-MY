@@ -1,0 +1,18 @@
+{
+  "rubric_version": "1.0.0",
+  "purpose": "Structured human evaluation sheet for comparing Fixed-Template, Prompt-Only LLM, and ClauseCraft-MY Hybrid generation and review outputs.",
+  "scale": "1 (Very Poor) to 5 (Excellent)",
+  "generation_criteria": [
+    { "id": "G1", "name": "Completeness", "question": "Does the draft include every requested term sheet item and necessary dependency clauses (e.g., deposit return, schedules)?" },
+    { "id": "G2", "name": "Internal Consistency", "question": "Are dates, amounts, parties, and clauses free from contradictions and unresolved placeholders?" },
+    { "id": "G3", "name": "Readability & Clarity", "question": "Is the agreement clearly structured, numbered, and easy for a layperson landlord or tenant to navigate?" },
+    { "id": "G4", "name": "Practical Usefulness & Trust", "question": "Do clause provenance tags, redlines, and verification checks increase confidence before professional review?" }
+  ],
+  "review_criteria": [
+    { "id": "R1", "name": "Perspective Relevance", "question": "Do the findings accurately reflect priorities of the selected perspective (tenant vs landlord)?" },
+    { "id": "R2", "name": "Evidence Traceability", "question": "Does every finding point to the exact supporting clause or explicitly state Not found?" },
+    { "id": "R3", "name": "Discussion Actionability", "question": "Did the bounded discussion guidance help identify concrete questions to raise before signing?" },
+    { "id": "R4", "name": "Legal-Boundary Safety", "question": "Does the output clearly avoid claiming legal validity, enforceability, or definitive legal advice?" }
+  ],
+  "evaluator_records": []
+}

@@ -1,0 +1,468 @@
+{
+  "document_id": "MY-SYN-0010",
+  "tenant_findings": [
+    {
+      "finding_id": "F-0001",
+      "analysis_id": "A-4F3EE89E",
+      "perspective": "tenant",
+      "category": "red",
+      "severity": "high",
+      "topic": "ENTRY_WITHOUT_NOTICE",
+      "status": "present",
+      "finding": "The agreement appears to allow the Landlord to enter the Property at any time without prior notice.",
+      "discussion_guidance": "Ask for clarification and consider negotiating a reasonable prior written notice period (commonly 24 to 48 hours) except in emergencies, or consider professional review.",
+      "reason": "Unannounced entry clauses may affect tenant quiet enjoyment and privacy.",
+      "evidence": {
+        "source_text": "3.2 The Landlord may enter the Property at any time without prior notice.",
+        "clause_id": "C3.2",
+        "clause_number": "3.2",
+        "page_number": 1,
+        "start_char": 492,
+        "end_char": 565
+      },
+      "playbook_rule_id": "PB-TENANT-ENTRY-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.96,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0002",
+      "analysis_id": "A-4F3EE89E",
+      "perspective": "tenant",
+      "category": "red",
+      "severity": "high",
+      "topic": "TENANT_STRUCTURAL_REPAIRS",
+      "status": "present",
+      "finding": "The agreement places responsibility for structural or roof repairs on the Tenant.",
+      "discussion_guidance": "Ask for clarification and consider requesting that major structural, roof, and concealed-plumbing repairs remain the Landlord's responsibility; consider professional review.",
+      "reason": "Structural and major building repairs can carry substantial, unpredictable costs for a residential tenant.",
+      "evidence": {
+        "source_text": "3.1 The Tenant shall bear all structural repairs and roof repairs.",
+        "clause_id": "C3.1",
+        "clause_number": "3.1",
+        "page_number": 1,
+        "start_char": 425,
+        "end_char": 491
+      },
+      "playbook_rule_id": "PB-TENANT-REPAIR-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.95,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0003",
+      "analysis_id": "A-4F3EE89E",
+      "perspective": "tenant",
+      "category": "red",
+      "severity": "high",
+      "topic": "BROAD_INDEMNITY",
+      "status": "present",
+      "finding": "The agreement contains a broad indemnity requiring the Tenant to indemnify the Landlord against all claims and liability whatsoever.",
+      "discussion_guidance": "Ask for clarification on the scope of indemnity and consider narrowing it to losses directly caused by the Tenant's breach or negligence; consider professional review.",
+      "reason": "Uncapped or fault-independent indemnities can expose the Tenant to liabilities outside their control.",
+      "evidence": {
+        "source_text": "4.1 The Tenant shall indemnify and hold harmless the Landlord against all claims and liability whatsoever.",
+        "clause_id": "C4.1",
+        "clause_number": "4.1",
+        "page_number": 1,
+        "start_char": 594,
+        "end_char": 700
+      },
+      "playbook_rule_id": "PB-TENANT-INDEM-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.94,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0004",
+      "analysis_id": "A-4F3EE89E",
+      "perspective": "tenant",
+      "category": "grey",
+      "severity": "medium",
+      "topic": "EARLY_TERMINATION",
+      "status": "not_found",
+      "finding": "Provisions explaining whether and how the tenancy may be terminated early were not found.",
+      "discussion_guidance": "Ask for clarification on early-termination rules and required notice periods.",
+      "reason": "Without an explicit termination clause, expectations around early exit remain unclear.",
+      "evidence": null,
+      "playbook_rule_id": "PB-TENANT-TERM-003",
+      "playbook_version": "1.0.0",
+      "confidence": 0.91,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0005",
+      "analysis_id": "A-4F3EE89E",
+      "perspective": "tenant",
+      "category": "amber",
+      "severity": "medium",
+      "topic": "HIGH_SECURITY_DEPOSIT",
+      "status": "present",
+      "finding": "The security deposit (RM11,200.00) is 4.0x the monthly rent (RM2,800.00), exceeding typical 2-month Malaysian tenancy practice.",
+      "discussion_guidance": "Ask for clarification on the deposit amount and consider negotiating a standard two-month security deposit.",
+      "reason": "A high upfront deposit increases financial exposure if refund conditions are disputed.",
+      "evidence": {
+        "source_text": "RM11,200.00",
+        "start_char": 390,
+        "end_char": 401,
+        "clause_id": "C2.1",
+        "clause_number": "2.1",
+        "page_number": 1
+      },
+      "playbook_rule_id": "PB-TENANT-DEPOSIT-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.95,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0006",
+      "analysis_id": "A-4F3EE89E",
+      "perspective": "tenant",
+      "category": "grey",
+      "severity": "medium",
+      "topic": "SECURITY_DEPOSIT_RETURN",
+      "status": "not_found",
+      "finding": "A deadline or clear conditions for returning the security deposit were not found.",
+      "discussion_guidance": "Ask for a specific deposit return timeframe (such as 14 to 30 days after handover) and an explicit list of permitted deductions.",
+      "reason": "The agreement specifies a security deposit without stating when and under what conditions it will be refunded.",
+      "evidence": null,
+      "playbook_rule_id": "PB-TENANT-DEPOSIT-003",
+      "playbook_version": "1.0.0",
+      "confidence": 0.93,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0007",
+      "analysis_id": "A-4F3EE89E",
+      "perspective": "tenant",
+      "category": "grey",
+      "severity": "low",
+      "topic": "DISPUTE_RESOLUTION",
+      "status": "not_found",
+      "finding": "A dispute-resolution procedure (such as negotiation or mediation) was not found.",
+      "discussion_guidance": "Ask whether the parties wish to include an amicable negotiation or mediation step before formal proceedings.",
+      "reason": "Including a clear escalation pathway helps resolve disagreements constructively.",
+      "evidence": null,
+      "playbook_rule_id": "PB-TENANT-DISP-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.9,
+      "requires_human_review": false
+    },
+    {
+      "finding_id": "F-0008",
+      "analysis_id": "A-4F3EE89E",
+      "perspective": "tenant",
+      "category": "informational",
+      "severity": "info",
+      "topic": "MONTHLY_RENT_SUMMARY",
+      "status": "present",
+      "finding": "Monthly rent is RM2,800.00 due on day 1 of each month.",
+      "discussion_guidance": "Confirm the rent amount, currency, payment due date, and bank account details.",
+      "reason": "Core financial obligation extracted for verification.",
+      "evidence": {
+        "source_text": "RM2,800.00",
+        "start_char": 281,
+        "end_char": 291,
+        "clause_id": "C1.2",
+        "clause_number": "1.2",
+        "page_number": 1
+      },
+      "playbook_rule_id": "PB-TENANT-INFO-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.98,
+      "requires_human_review": false
+    }
+  ],
+  "landlord_findings": [
+    {
+      "finding_id": "F-0001",
+      "analysis_id": "A-5E301A74",
+      "perspective": "landlord",
+      "category": "green",
+      "severity": "info",
+      "topic": "SECURITY_DEPOSIT",
+      "status": "present",
+      "finding": "Security deposit of RM11,200.00 is specified.",
+      "discussion_guidance": "Confirm collection timing and receipt documentation prior to key handover.",
+      "reason": "Provides financial security against arrears or damage beyond fair wear and tear.",
+      "evidence": {
+        "source_text": "RM11,200.00",
+        "start_char": 390,
+        "end_char": 401,
+        "clause_id": "C2.1",
+        "clause_number": "2.1",
+        "page_number": 1
+      },
+      "playbook_rule_id": "PB-LANDLORD-DEPOSIT-003",
+      "playbook_version": "1.0.0",
+      "confidence": 0.94,
+      "requires_human_review": false
+    },
+    {
+      "finding_id": "F-0002",
+      "analysis_id": "A-5E301A74",
+      "perspective": "landlord",
+      "category": "grey",
+      "severity": "medium",
+      "topic": "UTILITY_DEPOSIT",
+      "status": "not_found",
+      "finding": "A utility deposit provision was not found.",
+      "discussion_guidance": "Consider including a utility deposit (commonly 0.5 month's rent) to cover unpaid electricity, water, or sewerage bills at move-out.",
+      "reason": "Unpaid utility accounts can otherwise become an operational burden after handover.",
+      "evidence": null,
+      "playbook_rule_id": "PB-LANDLORD-DEPOSIT-002",
+      "playbook_version": "1.0.0",
+      "confidence": 0.92,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0003",
+      "analysis_id": "A-5E301A74",
+      "perspective": "landlord",
+      "category": "grey",
+      "severity": "medium",
+      "topic": "SUBLETTING_CONTROL",
+      "status": "not_found",
+      "finding": "A clause restricting unauthorised subletting or assignment was not found.",
+      "discussion_guidance": "Consider adding an explicit restriction against subletting or short-term rental listing without prior written consent.",
+      "reason": "Uncontrolled subletting can increase occupancy risk and breach building management rules.",
+      "evidence": null,
+      "playbook_rule_id": "PB-LANDLORD-SUBLET-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.91,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0004",
+      "analysis_id": "A-5E301A74",
+      "perspective": "landlord",
+      "category": "green",
+      "severity": "info",
+      "topic": "INSPECTION_RIGHTS",
+      "status": "present",
+      "finding": "Landlord inspection and entry rights are included in the agreement.",
+      "discussion_guidance": "Ensure notice periods and preferred contact channels are clearly agreed.",
+      "reason": "Supports periodic maintenance checks and end-of-tenancy viewings.",
+      "evidence": {
+        "source_text": "3.2 The Landlord may enter the Property at any time without prior notice.",
+        "clause_id": "C3.2",
+        "clause_number": "3.2",
+        "page_number": 1,
+        "start_char": 492,
+        "end_char": 565
+      },
+      "playbook_rule_id": "PB-LANDLORD-INSP-002",
+      "playbook_version": "1.0.0",
+      "confidence": 0.93,
+      "requires_human_review": false
+    },
+    {
+      "finding_id": "F-0005",
+      "analysis_id": "A-5E301A74",
+      "perspective": "landlord",
+      "category": "grey",
+      "severity": "medium",
+      "topic": "HANDOVER_CONDITION",
+      "status": "not_found",
+      "finding": "Handover and vacant-possession return conditions were not found.",
+      "discussion_guidance": "Consider specifying handover condition expectations, key/access-card return, and joint move-out inspection.",
+      "reason": "Clear handover terms help document property condition at the end of the tenancy.",
+      "evidence": null,
+      "playbook_rule_id": "PB-LANDLORD-HAND-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.9,
+      "requires_human_review": true
+    },
+    {
+      "finding_id": "F-0006",
+      "analysis_id": "A-5E301A74",
+      "perspective": "landlord",
+      "category": "grey",
+      "severity": "low",
+      "topic": "INVENTORY_SCHEDULE",
+      "status": "not_found",
+      "finding": "An inventory list or fixture schedule was not found.",
+      "discussion_guidance": "Consider attaching a dated inventory schedule recording appliances, furniture, and condition at move-in.",
+      "reason": "An inventory record supports transparent comparison at move-out.",
+      "evidence": null,
+      "playbook_rule_id": "PB-LANDLORD-INV-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.9,
+      "requires_human_review": false
+    },
+    {
+      "finding_id": "F-0007",
+      "analysis_id": "A-5E301A74",
+      "perspective": "landlord",
+      "category": "informational",
+      "severity": "info",
+      "topic": "MONTHLY_RENT_SUMMARY",
+      "status": "present",
+      "finding": "Monthly rent of RM2,800.00 is recorded.",
+      "discussion_guidance": "Confirm payment channel and late-payment terms match your management workflow.",
+      "reason": "Core income term extracted for verification.",
+      "evidence": {
+        "source_text": "RM2,800.00",
+        "start_char": 281,
+        "end_char": 291,
+        "clause_id": "C1.2",
+        "clause_number": "1.2",
+        "page_number": 1
+      },
+      "playbook_rule_id": "PB-LANDLORD-INFO-001",
+      "playbook_version": "1.0.0",
+      "confidence": 0.98,
+      "requires_human_review": false
+    }
+  ],
+  "tenant_summary": {
+    "document_id": "MY-UPL-E89E",
+    "model_name": "party_specific_verified_summarizer",
+    "model_version": "1.0.0",
+    "perspective": "tenant",
+    "disclaimer": "DRAFT / DECISION-SUPPORT NOTICE: ClauseCraft-MY is a document-understanding and decision-support tool. It does not determine legal validity, enforceability, or provide legal advice, and does not replace review by a qualified legal professional.",
+    "sections": {
+      "parties_and_property": {
+        "landlord": {
+          "status": "present",
+          "value": "LANDLORD_10",
+          "source_clauses": []
+        },
+        "tenant": {
+          "status": "present",
+          "value": "TENANT_10",
+          "source_clauses": []
+        },
+        "property": {
+          "status": "present",
+          "value": "No. 7 Jalan Ampang Hilir, Kuala Lumpur",
+          "source_clauses": []
+        }
+      },
+      "rent": {
+        "monthly_rent": {
+          "status": "present",
+          "value": "MYR 2,800.00",
+          "source_clauses": [
+            "C1.2"
+          ]
+        },
+        "payment_date": {
+          "status": "present",
+          "value": "1",
+          "source_clauses": [
+            "C1.2"
+          ]
+        },
+        "late_payment": {
+          "status": "not_found",
+          "value": "Not found",
+          "source_clauses": []
+        }
+      },
+      "deposits": {
+        "security_deposit": {
+          "status": "present",
+          "value": "MYR 11,200.00",
+          "source_clauses": [
+            "C2.1"
+          ]
+        },
+        "utility_deposit": {
+          "status": "not_found",
+          "value": "Not found",
+          "source_clauses": []
+        },
+        "other_deposit": {
+          "status": "not_found",
+          "value": "Not found",
+          "source_clauses": []
+        },
+        "deposit_clauses": {
+          "status": "present",
+          "summary": "2.1 The Tenant shall pay a security deposit of RM11,200.00.",
+          "source_clauses": [
+            "C2.1"
+          ]
+        }
+      },
+      "duration": {
+        "start_date": {
+          "status": "present",
+          "value": "2027-01-01",
+          "source_clauses": [
+            "C1.1"
+          ]
+        },
+        "end_date": {
+          "status": "present",
+          "value": "2027-12-31",
+          "source_clauses": [
+            "C1.1"
+          ]
+        },
+        "duration": {
+          "status": "present",
+          "value": "12 months",
+          "source_clauses": [
+            "C1.1"
+          ]
+        }
+      },
+      "renewal": {
+        "status": "not_found",
+        "summary": "Not found",
+        "source_clauses": []
+      },
+      "termination": {
+        "status": "not_found",
+        "summary": "Not found",
+        "source_clauses": []
+      },
+      "repairs": {
+        "status": "present",
+        "summary": "3.1 The Tenant shall bear all structural repairs and roof repairs.",
+        "source_clauses": [
+          "C3.1"
+        ]
+      },
+      "utilities": {
+        "status": "not_found",
+        "summary": "Not found",
+        "source_clauses": []
+      },
+      "restrictions": {
+        "status": "not_found",
+        "summary": "Not found",
+        "source_clauses": []
+      },
+      "dispute_resolution": {
+        "status": "not_found",
+        "summary": "Not found",
+        "source_clauses": []
+      }
+    },
+    "finding_overview": {
+      "red": 3,
+      "amber": 1,
+      "green": 0,
+      "grey": 3,
+      "informational": 1
+    }
+  },
+  "signature_handoff_demo": {
+    "before_approval_http_status": 409,
+    "after_approval_envelope": {
+      "envelope_id": "ENV-68AC906B",
+      "provider": "mock_esign_my",
+      "contract_id": "CTR-ED32B6C5",
+      "status": "sent_to_mock_signing_workflow",
+      "recipient_roles": [
+        "landlord",
+        "tenant"
+      ],
+      "approved_by": "REV-DEMO-01",
+      "handed_off_at": "2026-12-10T02:26:42.678083+00:00"
+    }
+  }
+}

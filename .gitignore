@@ -41,3 +41,4 @@ credentials*.json
 Thumbs.db
 .vscode/
 .idea/
+~$*.docx

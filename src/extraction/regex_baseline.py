@@ -164,7 +164,7 @@ class RegexExtractionBaseline:
 
         # 3. PROPERTY
         m_prop = re.search(
-            r"(?:residential\s+premises\s+at|premises\s+known\s+as|premises\s+at|property\s+at|for)\s+"
+            r"(?:for\s+(?:the\s+)?residential\s+premises\s+at|(?:the\s+)?residential\s+premises\s+at|premises\s+known\s+as|premises\s+at|property\s+at|for)\s+"
             r"([A-Za-z0-9][^\n\(\)]{6,120}?)(?:\s*\(\s*[\"']?(?:the\s+)?PROPERTY[A-Z0-9_]*[\"']?\s*\)|\s*\(\s*[\"']?the\s+Property[\"']?\s*\)|\.)",
             text,
             re.IGNORECASE,
