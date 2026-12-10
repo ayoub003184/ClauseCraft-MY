@@ -53,3 +53,4 @@ ALB-LEASE-0016,SRC-ALB,KEEP,property_lease,Short office sublease (Hoboken NJ) wi
 ALB-LEASE-0024,SRC-ALB,EXCLUDE,not_a_lease,Executive compensation table of Capital Lease Funding; included only because of the company name,M1,2026-12-11,
 ALB-LEASE-0137,SRC-ALB,KEEP,property_lease,Renewal of an office lease (Austin TX); amendment with rent and term,M1,2026-12-11,
 ALB-LEASE-0147,SRC-ALB,KEEP,property_lease,Allonge (amendment) to a commercial property lease (Culemborg NL); English translation with term and rent,M1,2026-12-11,
+ALB-LEASE-0292,SRC-ALB,EXCLUDE,not_a_lease,Summary of a lease and its 17 supplemental agreements (lease abstract); not the agreement text,M1,2026-12-11,

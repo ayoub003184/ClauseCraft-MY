@@ -290,7 +290,7 @@ ALB-LEASE-0288,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0226,1,,20
 ALB-LEASE-0289,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0227,1,,893,3,1,false,
 ALB-LEASE-0290,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0228,1,,16222,88,3,false,
 ALB-LEASE-0291,SRC-ALB,SKIP_DUPLICATE,near duplicate of ALB-LEASE-0021; annotate the original only,,yes,FAM-0021,,ALB-LEASE-0021,7067,12,2,false,
-ALB-LEASE-0292,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0229,1,,16167,0,0,false,no top-level clauses detected
+ALB-LEASE-0292,SRC-ALB,EXCLUDED,review: not_a_lease - Summary of a lease and its 17 supplemental agreements (lease abstract); not the agreement text,EXCLUDE,no,FAM-0229,,,16167,0,0,false,no top-level clauses detected
 ALB-LEASE-0293,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0230,1,,13370,48,3,false,
 ALB-LEASE-0294,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0027,3,,10812,0,4,false,no top-level clauses detected
 ALB-LEASE-0295,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0231,1,,609,10,0,false,
