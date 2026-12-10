@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clausecraft-my/document.schema.json",
+  "title": "ClauseCraft-MY annotation-ready document record",
+  "description": "One record per agreement. All start_char/end_char offsets refer to clean_text, which is frozen per processing_version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id", "source_id", "source_filename", "language", "jurisdiction",
+    "file_type", "page_count", "ocr_used", "template_family", "duplicate_of",
+    "raw_text", "clean_text", "pages", "paragraphs", "clauses", "tables",
+    "schedules", "processing_warnings", "processing_version"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "pattern": "^[A-Z0-9]+-[A-Z0-9]+-[0-9]{4,}$", "description": "Stable ID, e.g. ALB-LEASE-0001 or MY-TEN-0001. Never renumber after sharing." },
+    "source_id": { "type": "string", "description": "Must match a source_id in data/manifests/public_sources.csv." },
+    "source_filename": { "type": "string" },
+    "language": { "type": "string", "description": "ISO 639-1 code, e.g. en, ms." },
+    "jurisdiction": { "type": "string", "description": "e.g. Malaysia, United States, Netherlands, unknown." },
+    "file_type": { "enum": ["pdf", "pdf_scanned", "docx", "txt", "html", "json", "synthetic"] },
+    "page_count": { "type": ["integer", "null"], "minimum": 0 },
+    "ocr_used": { "type": "boolean" },
+    "template_family": { "type": ["string", "null"] },
+    "duplicate_of": { "type": ["string", "null"], "description": "document_id of the original if this is an exact or near duplicate." },
+    "raw_text": { "type": "string", "description": "Text exactly as extracted, before cleaning." },
+    "clean_text": { "type": "string", "description": "Cleaned text. Frozen. All offsets refer to this field." },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page_number", "start_char", "end_char"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "paragraphs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["paragraph_id", "page_number", "start_char", "end_char"],
+        "properties": {
+          "paragraph_id": { "type": "string" },
+          "page_number": { "type": ["integer", "null"] },
+          "kind": { "enum": ["title", "recital", "definition", "heading", "body", "list_item", "signature", "other"] },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["clause_id", "clause_number", "start_char", "end_char"],
+        "properties": {
+          "clause_id": { "type": "string" },
+          "clause_number": { "type": ["string", "null"], "description": "As written in the document, e.g. 2.1 or (a)." },
+          "heading": { "type": ["string", "null"] },
+          "parent_clause_id": { "type": ["string", "null"] },
+          "page_number": { "type": ["integer", "null"] },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["table_id", "start_char", "end_char"],
+        "properties": {
+          "table_id": { "type": "string" },
+          "page_number": { "type": ["integer", "null"] },
+          "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "schedules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["schedule_id", "start_char", "end_char"],
+        "properties": {
+          "schedule_id": { "type": "string" },
+          "title": { "type": ["string", "null"] },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "processing_warnings": { "type": "array", "items": { "type": "string" } },
+    "processing_version": { "type": "string", "pattern": "^v[0-9]+\\.[0-9]+$" }
+  }
+}
