@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clausecraft-my/verification.schema.json",
+  "title": "ClauseCraft-MY Closed-Loop Verification Report",
+  "description": "Machine-readable report comparing re-extracted generated terms against original user term sheet and clause provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verification_id",
+    "contract_id",
+    "passed",
+    "approval_eligible",
+    "checked_terms",
+    "mismatches",
+    "missing_terms",
+    "duplicate_clauses",
+    "conflicting_clauses",
+    "unresolved_placeholders",
+    "missing_schedules",
+    "unapproved_clauses",
+    "semantic_edit_failures",
+    "summary_metrics"
+  ],
+  "properties": {
+    "verification_id": { "type": "string" },
+    "contract_id": { "type": "string" },
+    "passed": { "type": "boolean" },
+    "approval_eligible": { "type": "boolean" },
+    "checked_terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field", "requested_value", "extracted_value", "status"],
+        "properties": {
+          "field": { "type": "string" },
+          "requested_value": {},
+          "extracted_value": {},
+          "status": { "enum": ["matched", "mismatch", "missing", "not_applicable"] },
+          "evidence_clause_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "mismatches": { "type": "array", "items": { "type": "object" } },
+    "missing_terms": { "type": "array", "items": { "type": "string" } },
+    "duplicate_clauses": { "type": "array", "items": { "type": "string" } },
+    "conflicting_clauses": { "type": "array", "items": { "type": "object" } },
+    "unresolved_placeholders": { "type": "array", "items": { "type": "string" } },
+    "missing_schedules": { "type": "array", "items": { "type": "string" } },
+    "unapproved_clauses": { "type": "array", "items": { "type": "string" } },
+    "semantic_edit_failures": { "type": "array", "items": { "type": "object" } },
+    "summary_metrics": {
+      "type": "object",
+      "required": [
+        "requested_term_inclusion_rate",
+        "value_match_rate",
+        "approved_clause_traceability_rate",
+        "mandatory_failures_count"
+      ],
+      "properties": {
+        "requested_term_inclusion_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "value_match_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "approved_clause_traceability_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "mandatory_failures_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
