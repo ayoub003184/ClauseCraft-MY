@@ -49,3 +49,7 @@ ALB-LEASE-0068,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agree
 ALB-LEASE-0069,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
 ALB-LEASE-0237,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
 ALB-LEASE-0308,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0016,SRC-ALB,KEEP,property_lease,Short office sublease (Hoboken NJ) with rent deposit and term; complete agreement,M1,2026-12-11,
+ALB-LEASE-0024,SRC-ALB,EXCLUDE,not_a_lease,Executive compensation table of Capital Lease Funding; included only because of the company name,M1,2026-12-11,
+ALB-LEASE-0137,SRC-ALB,KEEP,property_lease,Renewal of an office lease (Austin TX); amendment with rent and term,M1,2026-12-11,
+ALB-LEASE-0147,SRC-ALB,KEEP,property_lease,Allonge (amendment) to a commercial property lease (Culemborg NL); English translation with term and rent,M1,2026-12-11,

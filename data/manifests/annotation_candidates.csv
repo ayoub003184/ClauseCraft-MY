@@ -14,7 +14,7 @@ ALB-LEASE-0012,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0012,1,,118
 ALB-LEASE-0013,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0013,1,,2978,13,0,false,
 ALB-LEASE-0014,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0014,1,,24037,187,2,false,
 ALB-LEASE-0015,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0015,1,,1586,0,0,false,no top-level clauses detected
-ALB-LEASE-0016,SRC-ALB,CHECK,very short (273 words); may be an excerpt or amendment,,yes,FAM-0016,,,273,0,0,false,very short document (273 words); may be an excerpt or amendment; no top-level clauses detected
+ALB-LEASE-0016,SRC-ALB,ANNOTATE,kept after review,KEEP,yes,FAM-0016,1,,273,0,0,false,very short document (273 words); may be an excerpt or amendment; no top-level clauses detected
 ALB-LEASE-0017,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0017,1,,33238,0,0,false,no top-level clauses detected
 ALB-LEASE-0018,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0018,2,,10089,41,4,false,
 ALB-LEASE-0019,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0019,1,,6715,23,1,false,
@@ -22,7 +22,7 @@ ALB-LEASE-0020,SRC-ALB,EXCLUDED,review: resource_lease - Oil gas and mineral lea
 ALB-LEASE-0021,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0021,1,,7169,57,2,false,
 ALB-LEASE-0022,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0006,2,,3757,2,1,false,
 ALB-LEASE-0023,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0022,1,,9821,10,2,false,
-ALB-LEASE-0024,SRC-ALB,CHECK,very short (48 words); may be an excerpt or amendment,,no,FAM-0023,,,48,0,0,false,very short document (48 words); may be an excerpt or amendment; no top-level clauses detected
+ALB-LEASE-0024,SRC-ALB,EXCLUDED,review: not_a_lease - Executive compensation table of Capital Lease Funding; included only because of the company name,EXCLUDE,no,FAM-0023,,,48,0,0,false,very short document (48 words); may be an excerpt or amendment; no top-level clauses detected
 ALB-LEASE-0025,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0024,1,,13979,44,0,false,
 ALB-LEASE-0026,SRC-ALB,EXCLUDED,review: not_a_lease - Series G share subscription agreement of Uxin Limited (title verified in full text),EXCLUDE,yes,FAM-0025,,,17639,10,0,false,
 ALB-LEASE-0027,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0026,1,,9293,33,2,false,
@@ -135,7 +135,7 @@ ALB-LEASE-0133,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0112,1,,136
 ALB-LEASE-0134,SRC-ALB,EXCLUDED,review: resource_lease - BLM geothermal lease stipulations,EXCLUDE,yes,FAM-0001,,,1349,0,0,false,possible non-real-estate lease (keywords in title area: geothermal); review before annotation; no top-level clauses detected
 ALB-LEASE-0135,SRC-ALB,EXCLUDED,review: resource_lease - Oil gas and mineral lease,EXCLUDE,yes,FAM-0020,,,2675,11,0,false,"possible non-real-estate lease (keywords in title area: oil, gas, mineral, mining); review before annotation"
 ALB-LEASE-0136,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0113,1,,511,0,0,false,no top-level clauses detected
-ALB-LEASE-0137,SRC-ALB,CHECK,very short (211 words); may be an excerpt or amendment,,no,FAM-0114,,,211,0,0,false,very short document (211 words); may be an excerpt or amendment; no top-level clauses detected
+ALB-LEASE-0137,SRC-ALB,ANNOTATE,kept after review,KEEP,no,FAM-0114,1,,211,0,0,false,very short document (211 words); may be an excerpt or amendment; no top-level clauses detected
 ALB-LEASE-0138,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0108,4,,13204,23,1,false,
 ALB-LEASE-0139,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0115,1,,1023,4,0,false,
 ALB-LEASE-0140,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0116,1,,3229,0,0,false,no top-level clauses detected
@@ -145,7 +145,7 @@ ALB-LEASE-0143,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0119,2,,94
 ALB-LEASE-0144,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0120,1,,1540,14,0,false,
 ALB-LEASE-0145,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0121,1,,3268,0,0,false,no top-level clauses detected
 ALB-LEASE-0146,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0122,1,,5345,28,1,false,
-ALB-LEASE-0147,SRC-ALB,CHECK,very short (248 words); may be an excerpt or amendment,,yes,FAM-0123,,,248,3,0,false,very short document (248 words); may be an excerpt or amendment
+ALB-LEASE-0147,SRC-ALB,ANNOTATE,kept after review,KEEP,yes,FAM-0123,1,,248,3,0,false,very short document (248 words); may be an excerpt or amendment
 ALB-LEASE-0148,SRC-ALB,ANNOTATE,lease agreement; not flagged,,yes,FAM-0124,1,,4679,22,1,false,
 ALB-LEASE-0149,SRC-ALB,SKIP_DUPLICATE,near duplicate of ALB-LEASE-0021; annotate the original only,,yes,FAM-0021,,ALB-LEASE-0021,7167,10,2,false,
 ALB-LEASE-0150,SRC-ALB,ANNOTATE,lease agreement; not flagged,,no,FAM-0125,1,,13110,47,4,false,

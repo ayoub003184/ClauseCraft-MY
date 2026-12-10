@@ -80,7 +80,7 @@ def main():
             rec, reason = "CHECK", f"near duplicate of excluded {d['duplicate_of']}; probably exclude as well"
         elif d["duplicate_of"]:
             rec, reason = "SKIP_DUPLICATE", f"near duplicate of {d['duplicate_of']}; annotate the original only"
-        elif st and st["words"] < SHORT_DOC_WORDS:
+        elif st and st["words"] < SHORT_DOC_WORDS and rev.get("decision") != "KEEP":
             rec, reason = "CHECK", f"very short ({st['words']} words); may be an excerpt or amendment"
         elif st is None:
             rec, reason = "CHECK", "no processed record found in the given JSONL files"
