@@ -10,7 +10,7 @@ ALB-LEASE-0113,SRC-ALB,EXCLUDE,equipment_lease,Lease schedule for gaming equipme
 ALB-LEASE-0128,SRC-ALB,EXCLUDE,resource_lease,US federal geothermal resources lease (BLM form 3200-21),M1,2026-12-10,
 ALB-LEASE-0134,SRC-ALB,EXCLUDE,resource_lease,BLM geothermal lease stipulations,M1,2026-12-10,
 ALB-LEASE-0135,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0020;ALB-LEASE-0233;ALB-LEASE-0265
-ALB-LEASE-0141,SRC-ALB,EXCLUDE,land_lease,Commercial lease of a 322-acre land tract with a former mine; not a building or premises lease,M1,2026-12-10,
+ALB-LEASE-0141,SRC-ALB,KEEP,property_lease,Commercial lease of land and a former mine site for industrial (cladding and diamond) operations; fixed rent with CPI review; renewal; subletting; termination and surrender clauses,M1,2026-12-10,
 ALB-LEASE-0170,SRC-ALB,EXCLUDE,resource_lease,US federal geothermal resources lease (BLM form 3200-24),M1,2026-12-10,ALB-LEASE-0001
 ALB-LEASE-0192,SRC-ALB,KEEP,property_lease,Workshop (building) lease in Jinan China; flagged only because of the word charter,M1,2026-12-10,ALB-LEASE-0063
 ALB-LEASE-0197,SRC-ALB,EXCLUDE,not_a_lease,Airbus aircraft purchase agreement,M1,2026-12-10,ALB-LEASE-0211
