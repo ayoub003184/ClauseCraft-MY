@@ -33,8 +33,8 @@ from docx.oxml.ns import qn
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 
-from extract_pdf import CLAUSE_HEADING_RE, update_documents_csv, write_failure_report
-from structure import detect_schedules, end_clauses_at_schedules
+from extract_pdf import CLAUSE_HEADING_RE, find_files, sort_key, update_documents_csv, write_failure_report
+from structure import detect_schedules, tidy_clauses
 
 ROOT = Path(__file__).resolve().parent.parent
 SPACE_RE = re.compile(r"[ \t    ]+")
@@ -76,10 +76,23 @@ def format_number(n, fmt):
 
 
 class Numbering:
-    """Rebuilds Word's automatic list numbers from word/numbering.xml."""
+    """Rebuilds Word's automatic list numbers from word/numbering.xml.
+    Lists that share an abstract numbering definition continue one count (as Word does),
+    unless the list restarts with w:lvlOverride/w:startOverride, which gives it its own count.
+    Level definitions inside w:lvlOverride replace the abstract ones for that list."""
+
+    @staticmethod
+    def read_level(lvl):
+        fmt = lvl.find(qn("w:numFmt"))
+        text = lvl.find(qn("w:lvlText"))
+        start = lvl.find(qn("w:start"))
+        return (fmt.get(qn("w:val")) if fmt is not None else "decimal",
+                text.get(qn("w:val")) if text is not None else "",
+                int(start.get(qn("w:val"))) if start is not None else 1)
 
     def __init__(self, document):
         self.levels = {}   # numId -> {ilvl: (fmt, lvlText, start)}
+        self.counter_key = {}  # numId -> key of the count it uses
         self.counters = {}
         try:
             root = document.part.numbering_part.element
@@ -87,20 +100,28 @@ class Numbering:
             return
         abstract = {}
         for an in root.findall(qn("w:abstractNum")):
-            levels = {}
-            for lvl in an.findall(qn("w:lvl")):
-                ilvl = int(lvl.get(qn("w:ilvl")))
-                fmt = lvl.find(qn("w:numFmt"))
-                text = lvl.find(qn("w:lvlText"))
-                start = lvl.find(qn("w:start"))
-                levels[ilvl] = (fmt.get(qn("w:val")) if fmt is not None else "decimal",
-                                text.get(qn("w:val")) if text is not None else "",
-                                int(start.get(qn("w:val"))) if start is not None else 1)
+            levels = {int(lvl.get(qn("w:ilvl"))): self.read_level(lvl) for lvl in an.findall(qn("w:lvl"))}
             abstract[an.get(qn("w:abstractNumId"))] = levels
         for num in root.findall(qn("w:num")):
             ref = num.find(qn("w:abstractNumId"))
-            if ref is not None:
-                self.levels[num.get(qn("w:numId"))] = abstract.get(ref.get(qn("w:val")), {})
+            if ref is None:
+                continue
+            num_id, abs_id = num.get(qn("w:numId")), ref.get(qn("w:val"))
+            levels = dict(abstract.get(abs_id, {}))
+            restarted = False
+            for ov in num.findall(qn("w:lvlOverride")):
+                ilvl = int(ov.get(qn("w:ilvl")))
+                lvl = ov.find(qn("w:lvl"))
+                if lvl is not None:
+                    levels[ilvl] = self.read_level(lvl)
+                    restarted = True
+                so = ov.find(qn("w:startOverride"))
+                if so is not None:
+                    fmt, text, _start = levels.get(ilvl, ("decimal", f"%{ilvl + 1}.", 1))
+                    levels[ilvl] = (fmt, text, int(so.get(qn("w:val"))))
+                    restarted = True
+            self.levels[num_id] = levels
+            self.counter_key[num_id] = f"num{num_id}" if restarted else f"abs{abs_id}"
 
     def label(self, paragraph):
         """Return (label or None, is_list_item)."""
@@ -116,7 +137,7 @@ class Numbering:
         levels = self.levels.get(num_id)
         if not levels or num_id == "0":
             return None, False
-        counts = self.counters.setdefault(num_id, {})
+        counts = self.counters.setdefault(self.counter_key.get(num_id, num_id), {})
         fmt, text, start = levels.get(ilvl, ("decimal", f"%{ilvl + 1}.", 1))
         counts[ilvl] = counts.get(ilvl, start - 1) + 1
         for deeper in [k for k in counts if k > ilvl]:
@@ -131,13 +152,21 @@ class Numbering:
         return re.sub(r"%(\d)", repl, text), True
 
 
-def iter_body(document):
-    """Yield ("p", Paragraph) and ("t", Table) in document order."""
-    for child in document.element.body.iterchildren():
-        if child.tag == qn("w:p"):
-            yield "p", Paragraph(child, document)
-        elif child.tag == qn("w:tbl"):
-            yield "t", Table(child, document)
+def iter_body(document, stats):
+    """Yield ("p", Paragraph) and ("t", Table) in document order. Content controls (w:sdt,
+    common in Word templates) are opened so the paragraphs and tables inside them are kept."""
+    def walk(parent):
+        for child in parent.iterchildren():
+            if child.tag == qn("w:p"):
+                yield "p", Paragraph(child, document)
+            elif child.tag == qn("w:tbl"):
+                yield "t", Table(child, document)
+            elif child.tag == qn("w:sdt"):
+                stats["content_controls"] += 1
+                content = child.find(qn("w:sdtContent"))
+                if content is not None:
+                    yield from walk(content)
+    yield from walk(document.element.body)
 
 
 def table_rows(table):
@@ -177,7 +206,8 @@ def build_record(path, doc_id, source_id, version):
         cursor += len(text)
         return start, cursor
 
-    for kind, item in iter_body(document):
+    stats = {"content_controls": 0}
+    for kind, item in iter_body(document, stats):
         if kind == "p":
             label, is_list = numbering.label(item)
             raw = (label + " " if label else "") + item.text
@@ -213,6 +243,8 @@ def build_record(path, doc_id, source_id, version):
         warnings.append(f"rebuilt {rebuilt} automatic Word list number(s) and wrote them before the paragraph text")
     if tables:
         warnings.append(f"{len(tables)} table(s) written as rows with cells joined by ' | '")
+    if stats["content_controls"]:
+        warnings.append(f"read the content of {stats['content_controls']} Word content control(s)")
     if merged_tables:
         warnings.append(f"{merged_tables} table(s) contain merged cells; each merged cell written once")
 
@@ -228,7 +260,7 @@ def build_record(path, doc_id, source_id, version):
     warnings.append("clauses detected by heading pattern; check boundaries" if clauses else "no top-level clauses detected")
     schedules, s_warn = detect_schedules(para_texts, [p["start_char"] for p in paragraphs], len(clean_text))
     warnings.extend(s_warn)
-    end_clauses_at_schedules(clauses, schedules)
+    warnings.extend(tidy_clauses(clauses, schedules, len(clean_text)))
     if not clean_text:
         warnings.append("no text found in document body")
 
@@ -254,7 +286,7 @@ def main():
     args = ap.parse_args()
 
     folder = Path(args.input)
-    files = sorted(folder.rglob("*.docx"), key=lambda p: str(p.relative_to(folder)).lower())
+    files = sorted(find_files(folder, ".docx"), key=lambda p: sort_key(p, folder))
     files = [f for f in files if not f.name.startswith("~$")]  # Word lock files
     if not files:
         raise SystemExit(f"No .docx files found in {args.input}")

@@ -7,6 +7,11 @@ What it does, per PDF:
     Tesseract (300 dpi); the mean word confidence is logged and low-confidence pages are flagged.
   - Removes repeated headers/footers (same text at the top/bottom of >= 50% of pages)
     and standalone page numbers at the top/bottom of a page; every removal is logged.
+    A lone number ("7") counts as a page number only if such numbers appear on at least half
+    of the pages, or follow the page count on at least 3 pages; otherwise it may be a clause
+    number set as its own block, and it is kept.
+  - Clauses are found by heading pattern. Numbered sections inside schedules/exhibits are not
+    top-level clauses and are removed from `clauses` (see scripts/structure.py: tidy_clauses).
   - Joins the lines of a block into one paragraph. A word split across lines with a hyphen is
     joined; the hyphen is dropped only when the joined word appears elsewhere in the same
     document ("pay-/ment" -> "payment"), otherwise it is kept ("non-/exclusive" -> "non-exclusive").
@@ -27,17 +32,20 @@ import json
 import os
 import re
 from collections import Counter, defaultdict
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pymupdf
 
-from structure import detect_schedules, end_clauses_at_schedules
+from structure import detect_schedules, tidy_clauses
 
 pymupdf.TOOLS.mupdf_display_errors(False)  # report problems as warnings instead of console noise
 ROOT = Path(__file__).resolve().parent.parent
 SPACE_RE = re.compile(r"[ \t   ]+")
 PAGE_NUMBER_RE = re.compile(r"^(-\s*\d{1,3}\s*-|Page\s+\d{1,3}(\s+of\s+\d{1,3})?|\d{1,3}|[A-Z]-\d{1,3})$", re.IGNORECASE)
 HYPHEN_RE = re.compile(r"([a-z]{2,})-\n([a-z]{2,})")
+# Warnings that make a file "extracted_with_problems" and put it in the failure report
+PROBLEM_WARNINGS = ("file was damaged", "no extractable text", "no text found", "low OCR confidence",
+                    "OCR words with digits", "scanned page(s) without text layer")
 
 
 def repair_hyphens(text, doc_lower):
@@ -147,6 +155,52 @@ def find_repeated_edges(pages):
     return {sig for sig, c in counts.items() if c >= max(3, 0.5 * n) and len(sig) < 120}
 
 
+def find_files(folder, suffix):
+    """All files with this extension in any letter case (".pdf" and ".PDF"): Windows matches
+    case-insensitively, Linux and macOS do not, and CUAD has both."""
+    return [p for p in Path(folder).rglob("*") if p.is_file() and p.suffix.lower() == suffix]
+
+
+def sort_key(path, folder):
+    """Order files the same way on every operating system: the relative path written with
+    Windows separators and lower-cased (the order used when the v0.2 IDs were assigned)."""
+    return str(PureWindowsPath(path.relative_to(folder))).lower()
+
+
+BARE_NUMBER_RE = re.compile(r"^\d{1,3}$")
+
+
+def bare_page_numbers_used(pages):
+    """Decide which lone numbers ("7") at the top or bottom of a page are page numbers.
+    Returns True (all of them), or a set of (page, number) pairs, or an empty set (none).
+    - True when lone numbers appear on at least half of the pages (and at least 2).
+    - Otherwise, numbers that follow the page count (number - page = the same offset on at
+      least 3 pages, e.g. pages 2-14 numbered 2-14 before unnumbered exhibits).
+    Any other lone number may be a clause number set as its own block and is kept."""
+    n = len([p for p in pages if p["texts"]])
+    found = []
+    for pno, p in enumerate(pages, 1):
+        for t in p["texts"][:EDGE_BLOCKS] + p["texts"][-EDGE_BLOCKS:]:
+            if BARE_NUMBER_RE.match(norm(t)):
+                found.append((pno, int(norm(t))))
+    if len({pno for pno, _ in found}) >= max(2, 0.5 * n):
+        return True
+    offsets = Counter(num - pno for pno, num in set(found))
+    if offsets:
+        offset, count = offsets.most_common(1)[0]
+        if count >= 3:
+            return {(pno, num) for pno, num in found if num - pno == offset}
+    return set()
+
+
+def is_page_number(text, bare_numbers_ok, pno):
+    if not PAGE_NUMBER_RE.match(text):
+        return False
+    if not BARE_NUMBER_RE.match(text):
+        return True
+    return bare_numbers_ok is True or (pno, int(text)) in bare_numbers_ok
+
+
 def build_record(pdf_path, doc_id, source_id, version, ocr=None):
     warnings = []
     data = pdf_path.read_bytes()
@@ -165,6 +219,7 @@ def build_record(pdf_path, doc_id, source_id, version, ocr=None):
     if empty_pages:
         warnings.append(f"empty page(s) with no text or image: {empty_pages}")
     repeated = find_repeated_edges(pages)
+    bare_numbers_ok = bare_page_numbers_used(pages)
     raw_text = "\n".join("\n".join(p["texts"]) for p in pages)
 
     clean_parts, paragraphs, page_spans = [], [], []
@@ -184,7 +239,7 @@ def build_record(pdf_path, doc_id, source_id, version, ocr=None):
             if at_edge and signature(text) in repeated:
                 removed_edges += 1
                 continue
-            if at_edge and PAGE_NUMBER_RE.match(norm(text)):
+            if at_edge and is_page_number(norm(text), bare_numbers_ok, pno):
                 removed_numbers += 1
                 continue
             fixed, n, k = repair_hyphens(text, doc_lower)
@@ -247,7 +302,7 @@ def build_record(pdf_path, doc_id, source_id, version, ocr=None):
     warnings.append("clauses detected by heading pattern; check boundaries" if clauses else "no top-level clauses detected")
     schedules, s_warn = detect_schedules(clean_parts, [p["start_char"] for p in paragraphs], len(clean_text))
     warnings.extend(s_warn)
-    end_clauses_at_schedules(clauses, schedules)
+    warnings.extend(tidy_clauses(clauses, schedules, len(clean_text)))
 
     all_scanned = len(scanned_pages) == len(pages) and pages
     record = {
@@ -268,7 +323,7 @@ def pick_files(folder, limit):
     """Return (all_files, picked). IDs come from the position in all_files, so a document keeps
     the same document_id whether 10 or all PDFs are processed. The sample takes one PDF per
     sub-folder in turn until the limit is reached."""
-    files = sorted(Path(folder).rglob("*.pdf"), key=lambda p: str(p.relative_to(folder)).lower())
+    files = sorted(find_files(folder, ".pdf"), key=lambda p: sort_key(p, folder))
     if not limit:
         return files, files
     groups = defaultdict(list)
@@ -276,7 +331,7 @@ def pick_files(folder, limit):
         groups[f.parent].append(f)
     picked, round_no = [], 0
     while len(picked) < limit and any(len(g) > round_no for g in groups.values()):
-        for key in sorted(groups, key=lambda k: str(k).lower()):
+        for key in sorted(groups, key=lambda k: str(PureWindowsPath(k)).lower()):
             if round_no < len(groups[key]) and len(picked) < limit:
                 picked.append(groups[key][round_no])
         round_no += 1
@@ -339,7 +394,7 @@ def main():
             doc_id = f"{args.prefix}{position[path]:04d}"
             record, sha, error = build_record(path, doc_id, args.source_id, args.version, ocr)
             status = "failed" if error else "extracted"
-            if record and any(w.startswith(("file was damaged", "no extractable text", "no text found", "low OCR confidence", "OCR words with digits")) for w in record["processing_warnings"]):
+            if record and any(w.startswith(PROBLEM_WARNINGS) for w in record["processing_warnings"]):
                 status = "extracted_with_problems"
             if error:
                 failures.append((doc_id, path.name, error))
@@ -353,8 +408,7 @@ def main():
                          "processing_status": status, "duplicate_of": "", "template_family": "",
                          "processing_version": args.version,
                          "notes": error or "; ".join(w for w in record["processing_warnings"]
-                                                     if w.startswith(("file was damaged", "no extractable", "no text found",
-                                                                      "low OCR", "OCR words")))})
+                                                     if w.startswith(PROBLEM_WARNINGS))})
             print(f"{'OK  ' if not error else 'FAIL'} {doc_id} {path.name[:70]}" + (f"  ({error})" if error else ""))
     if not args.no_manifest:
         update_documents_csv(args.source_id, rows, args.prefix)

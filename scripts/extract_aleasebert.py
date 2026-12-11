@@ -28,7 +28,7 @@ import json
 import re
 from pathlib import Path
 
-from structure import detect_schedules, end_clauses_at_schedules
+from structure import detect_schedules, tidy_clauses
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_ID = "SRC-ALB"
@@ -158,7 +158,12 @@ def build_record(html_path, doc_id, version):
             warnings.append("clauses detected by heading pattern, not by source annotation; check boundaries")
         else:
             warnings.append("no top-level clauses detected")
-    clause_starts = sorted(set(clause_starts))
+    # One clause per start position: two clause_number annotations in the same paragraph would
+    # otherwise create a zero-length clause. The first number in that paragraph is kept.
+    first_at = {}
+    for start, number in clause_starts:
+        first_at.setdefault(start, number)
+    clause_starts = sorted(first_at.items())
     clauses = []
     for i, (start, number) in enumerate(clause_starts):
         end = clause_starts[i + 1][0] - 1 if i + 1 < len(clause_starts) else len(clean_text)
@@ -168,7 +173,7 @@ def build_record(html_path, doc_id, version):
     infos = list(para_info.values())
     schedules, s_warn = detect_schedules([i["text"] for i in infos], [i["start"] for i in infos], len(clean_text))
     warnings.extend(s_warn)
-    end_clauses_at_schedules(clauses, schedules)
+    warnings.extend(tidy_clauses(clauses, schedules, len(clean_text)))
 
     record = {
         "document_id": doc_id,
@@ -191,7 +196,7 @@ def build_record(html_path, doc_id, version):
         "processing_warnings": warnings,
         "processing_version": version,
     }
-    sha = hashlib.sha256(raw_html.encode("utf-8")).hexdigest()
+    sha = hashlib.sha256(html_path.read_bytes()).hexdigest()  # checksum of the file itself
     return record, source_anns, sha, ann_path.exists()
 
 
@@ -212,9 +217,12 @@ def main():
     ap.add_argument("--input", default=str(ROOT / "data" / "raw" / "aleasebert" / "pool"))
     ap.add_argument("--outdir", default=str(ROOT / "data" / "processed"))
     ap.add_argument("--version", default="v0.2")
+    ap.add_argument("--no-manifest", action="store_true", help="do not touch documents.csv (for tests)")
     args = ap.parse_args()
 
-    files = sorted(Path(args.input).glob("*.plain.html"))
+    # Case-insensitive name order, the same on Windows, macOS and Linux, so document IDs do not
+    # depend on the operating system (Windows sorts paths case-insensitively, Linux does not).
+    files = sorted(Path(args.input).glob("*.plain.html"), key=lambda p: (p.name.lower(), p.name))
     if not files:
         raise SystemExit(f"No .plain.html files found in {args.input}")
     outdir = Path(args.outdir)
@@ -240,7 +248,8 @@ def main():
                 "processing_version": args.version,
                 "notes": "annotated" if has_ann else "unannotated",
             })
-    update_documents_csv(csv_rows)
+    if not args.no_manifest:
+        update_documents_csv(csv_rows)
 
     print(f"Contracts processed:        {len(files)}")
     print(f"  with source annotations:  {n_ann}")
@@ -248,7 +257,8 @@ def main():
     print(f"  with unmapped spans:      {n_warn_map}")
     print(f"Wrote {doc_path}")
     print(f"Wrote {ann_path}")
-    print("Updated data/manifests/documents.csv")
+    if not args.no_manifest:
+        print("Updated data/manifests/documents.csv")
 
 
 if __name__ == "__main__":

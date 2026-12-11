@@ -84,3 +84,33 @@ def end_clauses_at_schedules(clauses, schedules):
             c["end_char"] = max(c["start_char"], first - 1)
             changed += 1
     return changed
+
+
+MIN_BODY_SHARE = 0.25  # schedules starting in the first quarter are not trusted for removing clauses
+
+
+def tidy_clauses(clauses, schedules, text_length):
+    """Fix clause lists against the detected schedules, in place, and return warnings.
+    - The clause just before the first schedule ends where the schedule starts.
+    - Numbered sections inside schedules/exhibits are not top-level clauses of the agreement:
+      they are removed from `clauses` (their text stays in clean_text and in `schedules`).
+      This is done only when the first schedule starts after the first quarter of the text and
+      after at least one clause, so a schedule placed at the front (common in Malaysian
+      tenancy agreements) or a wrongly detected heading cannot remove the body clauses.
+    - Clause IDs are renumbered C001, C002, ... afterwards."""
+    warnings = []
+    if not schedules or not clauses:
+        return warnings
+    first = min(s["start_char"] for s in schedules)
+    end_clauses_at_schedules(clauses, schedules)
+    inside = [c for c in clauses if c["start_char"] >= first]
+    body = [c for c in clauses if c["start_char"] < first]
+    if inside and body and first >= MIN_BODY_SHARE * text_length:
+        clauses[:] = body
+        warnings.append(f"removed {len(inside)} numbered section(s) inside schedules/exhibits from top-level clauses")
+    elif inside:
+        warnings.append(f"{len(inside)} clause(s) start after the first schedule heading; kept because the "
+                        "schedule is near the start of the document; check structure")
+    for i, c in enumerate(clauses, 1):
+        c["clause_id"] = f"C{i:03d}"
+    return warnings

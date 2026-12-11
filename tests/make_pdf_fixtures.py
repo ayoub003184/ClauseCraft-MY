@@ -6,6 +6,8 @@ Creates in tests/fixtures/pdf/:
                      compound split across lines (non-/exclusive),
                      amounts, dates, a percentage and negation
   02_scanned.pdf     1 page that is only an image (no text layer), clean 200 dpi scan
+  07_lone_number.pdf 3 pages, no page numbers; page 2 starts with a clause number "5" set as
+                     its own block, which must not be removed as a page number
   06_poor_scan.pdf   1 image-only page of poor quality (60 dpi, skewed, speckle noise) to test
                      that low OCR confidence is flagged
   03_rotated.pdf     1 page rotated 90 degrees
@@ -100,7 +102,20 @@ def main():
     page = poor.new_page(width=595, height=842)
     page.insert_image(page.rect, stream=buf.getvalue())
     poor.save(OUT / "06_poor_scan.pdf")
-    print(f"Created 6 fixtures in {OUT}")
+    # Lone clause number as its own block at the top of a page, no page numbers anywhere:
+    # it must be kept (only numbers that appear on most pages are page numbers).
+    lone = pymupdf.open()
+    for i, text in enumerate(["4. The Tenant shall keep the premises clean.",
+                              None,
+                              "6. The Landlord shall insure the building."], 1):
+        page = lone.new_page(width=595, height=842)
+        if text is None:
+            page.insert_text((72, 72), "5", fontsize=11)
+            page.insert_text((96, 110), "The Tenant shall pay all utility charges.", fontsize=11)
+        else:
+            page.insert_text((72, 72), text, fontsize=11)
+    lone.save(OUT / "07_lone_number.pdf")
+    print(f"Created 7 fixtures in {OUT}")
 
 
 if __name__ == "__main__":

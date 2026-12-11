@@ -22,6 +22,7 @@ Usage:
 import argparse
 import hashlib
 import shutil
+import urllib.error
 import sys
 import urllib.request
 import zipfile
@@ -39,7 +40,9 @@ SOURCES = {
         "zip": "annotated_dataset.zip",
         "sha256": "EEFD69346FDA26223ADE30C1D4EB2F8AD7088B03EA2660D56D6B6582DA909250",
         "target": RAW / "aleasebert",
-        "extras": [("https://ndownloader.figshare.com/files/35058112", "annotations-legend.json")],
+        # extra files: (url, name, MD5 published by the repository for that file)
+        "extras": [("https://ndownloader.figshare.com/files/35058112", "annotations-legend.json",
+                    "74de06dc9a2f9da64ee510355f97bf19")],
         "counts": [("pool", "*.plain.html", 335), ("pool", "*.ann.json", 179)],
     },
     "SRC-CUAD": {
@@ -55,7 +58,14 @@ SOURCES = {
 
 
 def sha256(path):
-    h = hashlib.sha256()
+    return file_hash(path, hashlib.sha256())
+
+
+def md5(path):
+    return file_hash(path, hashlib.md5()).lower()
+
+
+def file_hash(path, h):
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
@@ -102,7 +112,8 @@ def safe_extract(zip_path, target):
 def check_counts(src):
     ok = True
     for folder, pattern, expected in src["counts"]:
-        found = len(list((src["target"] / folder).rglob(pattern)))  # CUAD PDFs sit in sub-folders
+        # any letter case (CUAD has ".pdf" and ".PDF"); CUAD PDFs sit in sub-folders
+        found = sum(1 for p in (src["target"] / folder).rglob("*") if p.is_file() and p.name.lower().endswith(pattern[1:]))
         good = found == expected
         ok &= good
         print(f"  {'OK  ' if good else 'FAIL'} {folder}/{pattern}: {found} (expected {expected})")
@@ -125,6 +136,7 @@ def process(source_id, src, verify_only, force):
     if digest != src["sha256"]:
         print(f"  FAIL checksum\n    expected {src['sha256']}\n    got      {digest}")
         print("  The file is incomplete, corrupted or a different version. It was not unzipped.")
+        print(f"  Delete {zip_path.relative_to(ROOT)} and run the script again to download it afresh.")
         return False
     print("  OK   checksum matches")
     if verify_only:
@@ -136,12 +148,16 @@ def process(source_id, src, verify_only, force):
     else:
         n = safe_extract(zip_path, src["target"])
         print(f"  unzipped {n} files into {src['target'].relative_to(ROOT)}")
-    for url, name in src["extras"]:
+    ok = True
+    for url, name, expected_md5 in src["extras"]:
         dest = src["target"] / name
         if not dest.exists():
             download(url, dest)
-        print(f"  {name}: SHA-256 {sha256(dest)}")
-    return check_counts(src)
+        good = md5(dest) == expected_md5
+        ok &= good
+        print(f"  {'OK  ' if good else 'FAIL'} {name} checksum (MD5 published by the repository)"
+              + ("" if good else f"; delete {dest.relative_to(ROOT)} and run again"))
+    return check_counts(src) and ok
 
 
 def main():
@@ -151,7 +167,13 @@ def main():
     ap.add_argument("--force", action="store_true", help="unzip again even if the folder already exists")
     args = ap.parse_args()
     chosen = {args.source: SOURCES[args.source]} if args.source else SOURCES
-    results = {sid: process(sid, src, args.verify_only, args.force) for sid, src in chosen.items()}
+    results = {}
+    for sid, src in chosen.items():
+        try:
+            results[sid] = process(sid, src, args.verify_only, args.force)
+        except (urllib.error.URLError, OSError) as exc:  # network or disk problem: go on with the next source
+            print(f"  FAIL could not download: {exc}")
+            results[sid] = False
     print()
     for sid, ok in results.items():
         print(f"{'OK  ' if ok else 'FAIL'} {sid}")

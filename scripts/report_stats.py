@@ -28,11 +28,6 @@ def tokens(text):
     return nums, words
 
 
-def raw_without_page_numbers(raw):
-    lines = [l for l in raw.split("\n") if not PAGE_NUMBER_RE.match(" ".join(l.split()))]
-    return "\n".join(lines)
-
-
 def main(path):
     path = Path(path)
     recs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]

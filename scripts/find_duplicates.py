@@ -6,7 +6,7 @@ Method
      replacing every number with '#', so the same template filled with different names, amounts
      or dates still matches. Similarity is the Jaccard index estimated with a bottom-k sketch.
   3. Near duplicate: similarity >= --dup-threshold (default 0.90).
-     Template family: documents linked by similarity >= --family-threshold (default 0.50).
+     Template family: documents linked by similarity >= --family-threshold (default 0.30).
      Every document gets a template_family ID; a document with no close match is a family of one.
   4. duplicate_of points to the smallest document_id in its near-duplicate group.
      Nothing is deleted.

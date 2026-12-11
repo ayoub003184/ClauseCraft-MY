@@ -4,8 +4,10 @@ All text is invented for testing; it is not a real agreement.
 Creates in tests/fixtures/docx/:
   01_tenancy.docx     title, contents list, automatic Word numbering on three levels (1. / 1.1 / (a)),
                       a heading, a table with a merged cell, amounts, dates, negation,
-                      and two schedules at the end
+                      a content control (w:sdt),
+                      and two schedules at the end (the second with a numbered line)
   02_corrupted.docx   a file with a .docx name that is not a Word file
+  03_numbering.docx   lists sharing one numbering definition (count continues) and a restarted list
 Usage:
   python tests/make_docx_fixtures.py
 """
@@ -64,6 +66,12 @@ def main():
     numbered(d, "The deposits shall not be treated as payment of rent.", 1)
     numbered(d, "TERMINATION", 0)
     numbered(d, "Either party may terminate this Agreement by giving not less than sixty (60) days' written notice.", 1)
+    # A content control (w:sdt), as used by many Word templates for fill-in fields
+    sdt = parse_xml(
+        f'<w:sdt {nsdecls("w")}><w:sdtPr><w:alias w:val="Special conditions"/></w:sdtPr><w:sdtContent>'
+        '<w:p><w:r><w:t>Special condition: no smoking is allowed in the premises.</w:t></w:r></w:p>'
+        '</w:sdtContent></w:sdt>')
+    d.element.body.insert(d.element.body.index(d.paragraphs[-1]._p) + 1, sdt)
     d.add_heading("Execution", level=1)
     d.add_paragraph("IN WITNESS WHEREOF the parties have signed this Agreement.")
 
@@ -78,10 +86,28 @@ def main():
     merged.text = "Security deposit RM3,600.00 and utility deposit RM900.00"
     d.add_paragraph("SCHEDULE 2")
     d.add_paragraph("Inventory: one (1) refrigerator, two (2) air-conditioners.")
+    d.add_paragraph("1. The Tenant shall return all inventory items in good condition.")
     d.save(OUT / "01_tenancy.docx")
 
     (OUT / "02_corrupted.docx").write_bytes(b"This is not a Word file.")
-    print(f"Created 2 fixtures in {OUT}")
+
+    # Numbering: list B continues list A (same abstract definition), list C restarts at 1.
+    n = docx.Document()
+    n.core_properties.created = fixed
+    n.core_properties.modified = fixed
+    add_multilevel_list(n)
+    numbering = n.part.numbering_part.element
+    numbering.append(parse_xml(f'<w:num {nsdecls("w")} w:numId="91"><w:abstractNumId w:val="{NUM_ID}"/></w:num>'))
+    numbering.append(parse_xml(
+        f'<w:num {nsdecls("w")} w:numId="92"><w:abstractNumId w:val="{NUM_ID}"/>'
+        '<w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>'))
+    for text, num in [("List A first", NUM_ID), ("List A second", NUM_ID), ("List B continues", 91),
+                      ("List C restarts", 92)]:
+        p = n.add_paragraph(text)
+        p._p.get_or_add_pPr().append(parse_xml(
+            f'<w:numPr {nsdecls("w")}><w:ilvl w:val="0"/><w:numId w:val="{num}"/></w:numPr>'))
+    n.save(OUT / "03_numbering.docx")
+    print(f"Created 3 fixtures in {OUT}")
 
 
 if __name__ == "__main__":

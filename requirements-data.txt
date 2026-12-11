@@ -1,7 +1,11 @@
 # Data collection and preprocessing (Team 1)
 # Install: pip install -r requirements-data.txt
-pymupdf          # PDF text extraction
-pytesseract      # OCR for scanned PDF pages (needs the Tesseract program installed separately)
-python-docx      # DOCX extraction
-Pillow           # images for OCR and test fixtures
-jsonschema       # validate_documents.py
+# Versions are pinned because PDF text output can change between PyMuPDF versions,
+# and clean_text and all offsets are frozen per processing version.
+# Built and tested with Python 3.10 (Windows) and Tesseract OCR 5.5.3 (installed separately:
+# https://github.com/UB-Mannheim/tesseract/wiki on Windows).
+pymupdf==1.28.2        # PDF text extraction
+pytesseract==0.3.13    # OCR for scanned PDF pages (calls the Tesseract program)
+python-docx==1.2.0     # DOCX extraction
+Pillow==12.2.0         # images for OCR and test fixtures
+jsonschema==4.26.0     # validate_documents.py
