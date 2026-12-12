@@ -86,4 +86,3 @@ def test_source_conversion_preserves_offsets_and_validates_schema() -> None:
     assert annotation["entities"][0]["label"] == "LANDLORD"
     assert annotation["clause_labels"] == {"C001": ["RENT"]}
     assert annotation["document_statuses"]["TENANT"] == "not_annotated"
-

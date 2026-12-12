@@ -1,6 +1,6 @@
 # Annotation Quality Report
 
-Release: **v1.0-source-gold**  
+Release: **v1.0-source-gold**
 Schema and handbook: **1.0**
 
 ## Automated validation
@@ -45,4 +45,3 @@ agreement or adjudicated Malaysian tenancy findings. The required procedure is d
 - ALeaseBERT red-flag categories are not equivalent to legal risk judgements for Malaysian
   residential tenancies.
 - Absence of a source annotation is not evidence that a contractual topic is missing.
-

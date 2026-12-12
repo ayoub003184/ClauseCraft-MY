@@ -1,7 +1,7 @@
 # ClauseCraft-MY Annotation Handbook
 
-Version: **1.0**  
-Schema: `schemas/annotation.schema.json`  
+Version: **1.0**
+Schema: `schemas/annotation.schema.json`
 Frozen text: processing version **v1.0**
 
 ## Purpose and safety boundary
@@ -129,4 +129,3 @@ and defined-term context do not establish one; use `unknown` and adjudicate.
 Source-imported annotations use annotator ID `ALeaseBERT-source` and status `source_gold`.
 They measure reproducible source-label conversion, not inter-annotator agreement by the
 ClauseCraft-MY team.
-

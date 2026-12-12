@@ -72,4 +72,3 @@ python scripts/build_dataset_release.py --include-test-gold
 
 The committed train/validation annotations can be rebuilt without accessing the protected
 test labels by omitting `--include-test-gold`.
-

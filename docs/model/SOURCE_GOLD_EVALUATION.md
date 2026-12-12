@@ -1,7 +1,7 @@
 # Source-Gold Model Evaluation
 
-Dataset: **v1.0-source-gold**  
-Processing: **v1.0**  
+Dataset: **v1.0-source-gold**
+Processing: **v1.0**
 Split: template-family safe, seed 42
 
 This evaluation replaces synthetic-only model claims with a reproducible public-source
@@ -103,4 +103,3 @@ python experiments/run_all_experiments.py `
 
 The final test additionally requires the ignored private test annotations generated with
 `scripts/build_dataset_release.py --include-test-gold`.
-
