@@ -1,0 +1,109 @@
+{
+  "dataset_version": "v1.0-source-gold",
+  "clause_library_version": "1.0.0",
+  "three_way_comparison": [
+    {
+      "system": "fixed_template_baseline",
+      "num_cases": 8,
+      "requested_term_inclusion_accuracy": 0.8632,
+      "value_match_accuracy": 0.8632,
+      "incorrect_value_rate": 0.0,
+      "missing_clause_rate": 1.0,
+      "contradiction_rate": 0.0,
+      "unresolved_placeholder_rate": 0.0,
+      "missing_schedule_rate": 0.0,
+      "approved_clause_traceability": 0.0,
+      "verification_pass_rate": 0.0
+    },
+    {
+      "system": "prompt_only_llm_baseline",
+      "num_cases": 8,
+      "requested_term_inclusion_accuracy": 0.9495,
+      "value_match_accuracy": 0.9495,
+      "incorrect_value_rate": 0.0,
+      "missing_clause_rate": 1.0,
+      "contradiction_rate": 0.125,
+      "unresolved_placeholder_rate": 0.25,
+      "missing_schedule_rate": 0.5,
+      "approved_clause_traceability": 0.0,
+      "verification_pass_rate": 0.0
+    },
+    {
+      "system": "clausecraft_my_hybrid_proposed",
+      "num_cases": 8,
+      "requested_term_inclusion_accuracy": 1.0,
+      "value_match_accuracy": 1.0,
+      "incorrect_value_rate": 0.0,
+      "missing_clause_rate": 0.0,
+      "contradiction_rate": 0.0,
+      "unresolved_placeholder_rate": 0.0,
+      "missing_schedule_rate": 0.0,
+      "approved_clause_traceability": 1.0,
+      "verification_pass_rate": 1.0
+    }
+  ],
+  "term_sheet_contradiction_rejection_rate": 1.0,
+  "constrained_editor_semantic_preservation": {
+    "benign_clauses_preserved_rate": 1.0,
+    "adversarial_meaning_drift_blocked": 6,
+    "adversarial_total": 6,
+    "adversarial_block_rate": 1.0
+  },
+  "injected_defect_detection": {
+    "detected": 10,
+    "total": 10,
+    "detection_rate": 1.0,
+    "by_defect": [
+      {
+        "defect_type": "changed_rent",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "changed_security_deposit",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "changed_start_date",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "changed_notice_period",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "changed_party_name",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "missing_deposit_return_clause",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "missing_referenced_schedule",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "contradictory_termination",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "unresolved_placeholder",
+        "detected_and_blocked": true,
+        "failures": 1
+      },
+      {
+        "defect_type": "unapproved_clause_id",
+        "detected_and_blocked": true,
+        "failures": 1
+      }
+    ]
+  }
+}

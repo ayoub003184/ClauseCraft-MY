@@ -93,11 +93,19 @@ def evaluate_entity_extraction(
                 partial_fn += 1
         partial_fp += len(pred_ents) - len(matched_pred_partial)
 
-        # Not-found accuracy across all 18 entity labels
+        # Not-found accuracy across assessed entity labels. Source-imported datasets may
+        # distinguish genuinely missing fields from fields that were never annotated;
+        # treating not_annotated as absent gold would inflate not-found scores.
         gold_present_labels = {g["label"] for g in gold_ents}
         pred_fields = pred.get("fields", {})
+        assessed_statuses = ann.get("document_statuses")
         for lbl in ENTITY_LABELS:
             if lbl not in gold_present_labels:
+                if assessed_statuses is not None and assessed_statuses.get(lbl) not in (
+                    "missing",
+                    "not_applicable",
+                ):
+                    continue
                 not_found_total += 1
                 if pred_fields.get(lbl, {}).get("status") == "not_found":
                     not_found_correct += 1
@@ -204,8 +212,12 @@ def evaluate_review_findings(
     evidence_valid = 0
     evidence_checked = 0
 
+    documents_evaluated = 0
     for ann in annotations:
         did = ann["document_id"]
+        if not ann.get("expected_findings"):
+            continue
+        documents_evaluated += 1
         exp = ann.get("expected_findings", {}).get(perspective, {})
         pred_list = findings_by_doc.get(did, [])
 
@@ -244,6 +256,7 @@ def evaluate_review_findings(
 
     metrics = _prf(tp, fp, fn)
     metrics["perspective"] = perspective
+    metrics["documents_evaluated"] = documents_evaluated
     metrics["false_reassurance_rate"] = round(false_reassurance / total_gold_risks, 4) if total_gold_risks else 0.0
     metrics["evidence_contract_compliance"] = round(evidence_valid / evidence_checked, 4) if evidence_checked else 1.0
     return metrics

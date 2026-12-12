@@ -1,0 +1,21 @@
+{
+  "annotation_schema_version": "1.0",
+  "dataset_version": "v1.0-source-gold",
+  "documents": {
+    "test": 22,
+    "train": 99,
+    "val": 21
+  },
+  "handbook_version": "1.0",
+  "limitations": [
+    "Mixed-jurisdiction commercial leases; not a Malaysian residential gold corpus.",
+    "Only direct source-label mappings are included.",
+    "Relations, missing-status labels and party-specific findings require manual annotation.",
+    "128 eligible agreements remain queued for manual annotation."
+  ],
+  "processing_version": "v1.0",
+  "source": "ALeaseBERT source annotations",
+  "source_licence": "CC BY-NC 4.0",
+  "split_version": "family-safe-v1.0-seed42",
+  "test_gold_committed": false
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clausecraft-my/annotation.schema.json",
+  "title": "ClauseCraft-MY gold annotation record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id",
+    "dataset_version",
+    "schema_version",
+    "handbook_version",
+    "split",
+    "provenance",
+    "entities",
+    "clause_labels",
+    "relations",
+    "document_statuses"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "pattern": "^[A-Z0-9]+-[A-Z0-9]+-[0-9]{4,}$" },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "schema_version": { "const": "1.0" },
+    "handbook_version": { "type": "string", "minLength": 1 },
+    "split": { "enum": ["train", "val", "test"] },
+    "template_family": { "type": ["string", "null"] },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "processing_version", "annotation_source", "adjudication_status"],
+      "properties": {
+        "source_id": { "type": "string" },
+        "processing_version": { "type": "string" },
+        "annotation_source": { "enum": ["source_import", "manual", "synthetic"] },
+        "source_dataset": { "type": ["string", "null"] },
+        "source_licence": { "type": ["string", "null"] },
+        "annotator_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "adjudication_status": { "enum": ["source_gold", "single_annotated", "double_annotated", "adjudicated"] },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["annotation_id", "label", "status", "source_text", "normalized_value", "unit_or_currency", "start_char", "end_char", "party", "source_class_id"],
+        "properties": {
+          "annotation_id": { "type": "string" },
+          "label": {
+            "enum": [
+              "AGREEMENT_TITLE", "LANDLORD", "TENANT", "PROPERTY", "EFFECTIVE_DATE",
+              "START_DATE", "END_DATE", "DURATION", "GOVERNING_LAW", "SIGNATURE",
+              "MONTHLY_RENT", "PAYMENT_DATE", "SECURITY_DEPOSIT", "UTILITY_DEPOSIT",
+              "OTHER_DEPOSIT", "LATE_PAYMENT", "RENT_REVIEW", "STAMP_DUTY"
+            ]
+          },
+          "status": { "const": "present" },
+          "source_text": { "type": "string", "minLength": 1 },
+          "normalized_value": {},
+          "unit_or_currency": { "type": ["string", "null"] },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 1 },
+          "party": { "enum": ["landlord", "tenant", "both", "neutral", "unknown"] },
+          "source_class_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "clause_labels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "uniqueItems": true,
+        "minItems": 1,
+        "items": {
+          "enum": [
+            "RENEWAL", "EARLY_TERMINATION", "NOTICE", "REPAIRS", "MAINTENANCE",
+            "UTILITIES", "DAMAGE", "ALTERATIONS", "SUBLETTING", "PETS", "OCCUPANCY",
+            "INSPECTION", "ENTRY_RIGHTS", "HANDOVER", "INVENTORY", "DISPUTE_RESOLUTION",
+            "LIABILITY", "INDEMNITY", "SCHEDULE_REFERENCE", "RENT", "DEPOSITS",
+            "STAMP_DUTY", "GOVERNING_LAW"
+          ]
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relation_id", "type", "party", "start_char", "end_char"],
+        "properties": {
+          "relation_id": { "type": "string" },
+          "type": { "enum": ["OBLIGATION", "PERMISSION", "PROHIBITION", "ENTITLEMENT", "EXCEPTION", "CONDITION"] },
+          "party": { "enum": ["landlord", "tenant", "both", "unknown"] },
+          "start_char": { "type": "integer", "minimum": 0 },
+          "end_char": { "type": "integer", "minimum": 1 },
+          "linked_annotation_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        }
+      }
+    },
+    "document_statuses": {
+      "type": "object",
+      "additionalProperties": { "enum": ["present", "missing", "ambiguous", "conflicting", "not_applicable", "not_annotated"] }
+    },
+    "expected_findings": {
+      "type": "object",
+      "properties": {
+        "tenant": { "$ref": "#/$defs/findingSet" },
+        "landlord": { "$ref": "#/$defs/findingSet" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "findingSet": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" },
+        "uniqueItems": true
+      }
+    }
+  }
+}

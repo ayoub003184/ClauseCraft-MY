@@ -12,6 +12,7 @@ Provides two compatible token-classification architectures:
 
 from __future__ import annotations
 
+import hashlib
 import re
 from typing import Any
 
@@ -188,9 +189,19 @@ class ContextualBIONERModel:
     model_name = "contextual_bio_ner_hybrid"
     model_version = "1.0.0"
 
-    def __init__(self, random_state: int = 42, use_hybrid_fallback: bool = True) -> None:
+    def __init__(
+        self,
+        random_state: int = 42,
+        use_hybrid_fallback: bool = True,
+        max_outside_ratio: int = 5,
+        max_outside_tokens_per_document: int = 2000,
+        entity_context_window: int = 2,
+    ) -> None:
         self.random_state = random_state
         self.use_hybrid_fallback = use_hybrid_fallback
+        self.max_outside_ratio = max_outside_ratio
+        self.max_outside_tokens_per_document = max_outside_tokens_per_document
+        self.entity_context_window = entity_context_window
         self.vectorizer = DictVectorizer(sparse=True)
         self.clf = LogisticRegression(
             max_iter=1000,
@@ -199,6 +210,7 @@ class ContextualBIONERModel:
         )
         self._regex_helper = RegexExtractionBaseline()
         self.is_fitted = False
+        self.training_stats: dict[str, int] = {}
 
     def fit(
         self,
@@ -209,6 +221,9 @@ class ContextualBIONERModel:
         ann_by_id = {a["document_id"]: a for a in annotations}
         X_dicts: list[dict[str, Any]] = []
         y_tags: list[str] = []
+        total_tokens = 0
+        retained_tokens = 0
+        positive_tokens = 0
 
         for doc in docs:
             ann = ann_by_id.get(doc["document_id"])
@@ -216,13 +231,55 @@ class ContextualBIONERModel:
                 continue
             tokens = tokenize_with_offsets(doc["clean_text"])
             tags = _align_gold_bio_tags(tokens, ann.get("entities", []))
-            for idx in range(len(tokens)):
+            total_tokens += len(tokens)
+
+            # Full agreements contain tens of thousands of easy outside (O) tokens for
+            # only a handful of entity spans. Keeping every O token wastes memory and
+            # overwhelms the minority BIO classes. Retain every positive token, its local
+            # context, and a deterministic sample of the remaining negatives.
+            positives = {idx for idx, tag in enumerate(tags) if tag != "O"}
+            positive_tokens += len(positives)
+            keep = set(positives)
+            for idx in positives:
+                for offset in range(-self.entity_context_window, self.entity_context_window + 1):
+                    candidate = idx + offset
+                    if 0 <= candidate < len(tokens):
+                        keep.add(candidate)
+
+            outside_candidates = [
+                idx for idx, tag in enumerate(tags) if tag == "O" and idx not in keep
+            ]
+            outside_budget = min(
+                self.max_outside_tokens_per_document,
+                max(200, len(positives) * self.max_outside_ratio),
+            )
+            if len(outside_candidates) > outside_budget:
+                document_id = doc["document_id"]
+                outside_candidates.sort(
+                    key=lambda idx: hashlib.sha256(
+                        f"{self.random_state}:{document_id}:{idx}".encode("utf-8")
+                    ).digest()
+                )
+                outside_candidates = outside_candidates[:outside_budget]
+            keep.update(outside_candidates)
+
+            for idx in sorted(keep):
                 X_dicts.append(_extract_token_features(tokens, idx, doc))
                 y_tags.append(tags[idx])
+            retained_tokens += len(keep)
+
+        if not X_dicts or len(set(y_tags)) < 2:
+            raise ValueError("NER training requires annotated documents with at least one entity class")
 
         X = self.vectorizer.fit_transform(X_dicts)
         self.clf.fit(X, y_tags)
         self.is_fitted = True
+        self.training_stats = {
+            "documents": len(docs),
+            "total_tokens": total_tokens,
+            "retained_tokens": retained_tokens,
+            "positive_tokens": positive_tokens,
+        }
         return self
 
     def extract_entities(self, doc: dict[str, Any]) -> list[dict[str, Any]]:

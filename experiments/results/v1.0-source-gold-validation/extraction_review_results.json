@@ -1,0 +1,1399 @@
+{
+  "dataset_version": "v1.0-source-gold",
+  "split": "val",
+  "train_documents": 99,
+  "val_documents": 21,
+  "training": {
+    "hybrid_ner_token_sampling": {
+      "documents": 99,
+      "total_tokens": 898628,
+      "retained_tokens": 75837,
+      "positive_tokens": 12097
+    },
+    "pure_ml_ner_token_sampling": {
+      "documents": 99,
+      "total_tokens": 898628,
+      "retained_tokens": 75837,
+      "positive_tokens": 12097
+    },
+    "train_template_families": 87,
+    "eval_template_families": 18,
+    "template_family_overlap": []
+  },
+  "extraction": {
+    "regex_baseline": {
+      "exact_span": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 55,
+        "fn": 209
+      },
+      "partial_span": {
+        "precision": 0.0727,
+        "recall": 0.0191,
+        "f1": 0.0303,
+        "tp": 4,
+        "fp": 51,
+        "fn": 205
+      },
+      "value_normalization_accuracy": 0.0,
+      "evidence_location_accuracy": 1.0,
+      "not_found_accuracy": 0.0,
+      "false_hallucination_on_missing_rate": 0.0,
+      "per_label_exact": {
+        "EFFECTIVE_DATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 13
+        },
+        "END_DATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 16
+        },
+        "LANDLORD": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 54
+        },
+        "PROPERTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 21,
+          "fn": 57
+        },
+        "RENT_REVIEW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12
+        },
+        "START_DATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 14
+        },
+        "TENANT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 21,
+          "fn": 43
+        }
+      },
+      "error_examples": [
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "TENANT",
+          "pred_text": "conditions."
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "PROPERTY",
+          "pred_text": "a period of one year beginning September 15, 2010"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Shanghai Caohejing Development Zone Hi-tech Park Development Co., Ltd."
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Address: No. 900, Yishan Road, Shanghai, China"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Legal representative: Chen Qingzhou"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Postal code: 200233"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Tel.: (86) (21) 64850000"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Fax: (86) (21) 64851906"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Business license: 3101121021072"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "TENANT",
+          "gold_text": "Shanghai Shengran Information Technology Co., Ltd."
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "TENANT",
+          "gold_text": "Address: Room 2201, Building No. 20, No. 487, Tianlin Road, Shanghai, China"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "TENANT",
+          "gold_text": "Legal representative: Zeng Liqing"
+        }
+      ]
+    },
+    "contextual_bio_ml_only": {
+      "exact_span": {
+        "precision": 0.0009,
+        "recall": 0.1053,
+        "f1": 0.0017,
+        "tp": 22,
+        "fp": 25444,
+        "fn": 187
+      },
+      "partial_span": {
+        "precision": 0.0076,
+        "recall": 0.9234,
+        "f1": 0.015,
+        "tp": 193,
+        "fp": 25273,
+        "fn": 16
+      },
+      "value_normalization_accuracy": 0.2228,
+      "evidence_location_accuracy": 1.0,
+      "not_found_accuracy": 0.0,
+      "false_hallucination_on_missing_rate": 0.0,
+      "per_label_exact": {
+        "EFFECTIVE_DATE": {
+          "precision": 0.0291,
+          "recall": 0.4615,
+          "f1": 0.0548,
+          "tp": 6,
+          "fp": 200,
+          "fn": 7
+        },
+        "END_DATE": {
+          "precision": 0.0014,
+          "recall": 0.375,
+          "f1": 0.0027,
+          "tp": 6,
+          "fp": 4363,
+          "fn": 10
+        },
+        "LANDLORD": {
+          "precision": 0.0031,
+          "recall": 0.1296,
+          "f1": 0.0061,
+          "tp": 7,
+          "fp": 2251,
+          "fn": 47
+        },
+        "PROPERTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 6520,
+          "fn": 57
+        },
+        "RENT_REVIEW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 5825,
+          "fn": 12
+        },
+        "START_DATE": {
+          "precision": 0.0008,
+          "recall": 0.2143,
+          "f1": 0.0016,
+          "tp": 3,
+          "fp": 3832,
+          "fn": 11
+        },
+        "TENANT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2453,
+          "fn": 43
+        }
+      },
+      "error_examples": [
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "LANDLORD",
+          "pred_text": "This Sublease"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "LANDLORD",
+          "pred_text": "Agreement (\u201c"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "TENANT",
+          "pred_text": "Agreement"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "LANDLORD",
+          "pred_text": "\u201d"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "EFFECTIVE_DATE",
+          "pred_text": "September 15, 2010"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "TENANT",
+          "pred_text": ", is"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "LANDLORD",
+          "pred_text": "made between"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "LANDLORD",
+          "pred_text": "Genesis Research LLC"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "TENANT",
+          "pred_text": "(\"Genesis\u201d)"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "PROPERTY",
+          "pred_text": ","
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "LANDLORD",
+          "pred_text": "50"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "TENANT",
+          "pred_text": "Harrison Street, Suite 315, Hoboken"
+        }
+      ]
+    },
+    "proposed_hybrid_ner": {
+      "exact_span": {
+        "precision": 0.0158,
+        "recall": 0.0766,
+        "f1": 0.0263,
+        "tp": 16,
+        "fp": 994,
+        "fn": 193
+      },
+      "partial_span": {
+        "precision": 0.0743,
+        "recall": 0.3589,
+        "f1": 0.1231,
+        "tp": 75,
+        "fp": 935,
+        "fn": 134
+      },
+      "value_normalization_accuracy": 0.3333,
+      "evidence_location_accuracy": 1.0,
+      "not_found_accuracy": 0.0,
+      "false_hallucination_on_missing_rate": 0.0,
+      "per_label_exact": {
+        "EFFECTIVE_DATE": {
+          "precision": 0.4286,
+          "recall": 0.4615,
+          "f1": 0.4444,
+          "tp": 6,
+          "fp": 8,
+          "fn": 7
+        },
+        "END_DATE": {
+          "precision": 0.1875,
+          "recall": 0.1875,
+          "f1": 0.1875,
+          "tp": 3,
+          "fp": 13,
+          "fn": 13
+        },
+        "LANDLORD": {
+          "precision": 0.025,
+          "recall": 0.0741,
+          "f1": 0.0374,
+          "tp": 4,
+          "fp": 156,
+          "fn": 50
+        },
+        "PROPERTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 262,
+          "fn": 57
+        },
+        "RENT_REVIEW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 372,
+          "fn": 12
+        },
+        "START_DATE": {
+          "precision": 0.1304,
+          "recall": 0.2143,
+          "f1": 0.1622,
+          "tp": 3,
+          "fp": 20,
+          "fn": 11
+        },
+        "TENANT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 163,
+          "fn": 43
+        }
+      },
+      "error_examples": [
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "EFFECTIVE_DATE",
+          "pred_text": "September 15, 2010"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "LANDLORD",
+          "pred_text": "Genesis Research LLC"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "PROPERTY",
+          "pred_text": "property"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "PROPERTY",
+          "pred_text": "desires"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "PROPERTY",
+          "pred_text": "certain"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "TENANT",
+          "pred_text": "conditions."
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "PROPERTY",
+          "pred_text": "a period of one year beginning September 15, 2010"
+        },
+        {
+          "document_id": "ALB-LEASE-0016",
+          "error_type": "exact_fp",
+          "label": "EFFECTIVE_DATE",
+          "pred_text": "September 20, 2010"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Shanghai Caohejing Development Zone Hi-tech Park Development Co., Ltd."
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Address: No. 900, Yishan Road, Shanghai, China"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Legal representative: Chen Qingzhou"
+        },
+        {
+          "document_id": "ALB-LEASE-0058",
+          "error_type": "exact_fn",
+          "label": "LANDLORD",
+          "gold_text": "Postal code: 200233"
+        }
+      ]
+    }
+  },
+  "clause_classification": {
+    "heading_dictionary_baseline": {
+      "micro": {
+        "precision": 0.2362,
+        "recall": 0.584,
+        "f1": 0.3364,
+        "tp": 73,
+        "fp": 236,
+        "fn": 52
+      },
+      "macro_f1": 0.4098,
+      "per_label": {
+        "RENEWAL": {
+          "precision": 0.6154,
+          "recall": 0.6154,
+          "f1": 0.6154,
+          "tp": 8,
+          "fp": 5,
+          "fn": 5
+        },
+        "EARLY_TERMINATION": {
+          "precision": 0.3158,
+          "recall": 0.6,
+          "f1": 0.4138,
+          "tp": 6,
+          "fp": 13,
+          "fn": 4
+        },
+        "NOTICE": {
+          "precision": 0.1667,
+          "recall": 0.8889,
+          "f1": 0.2807,
+          "tp": 8,
+          "fp": 40,
+          "fn": 1
+        },
+        "REPAIRS": {
+          "precision": 0.2632,
+          "recall": 0.7143,
+          "f1": 0.3846,
+          "tp": 5,
+          "fp": 14,
+          "fn": 2
+        },
+        "MAINTENANCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 16,
+          "fn": 0
+        },
+        "UTILITIES": {
+          "precision": 0.5,
+          "recall": 0.1429,
+          "f1": 0.2222,
+          "tp": 3,
+          "fp": 3,
+          "fn": 18
+        },
+        "DAMAGE": {
+          "precision": 0.2759,
+          "recall": 0.8,
+          "f1": 0.4103,
+          "tp": 8,
+          "fp": 21,
+          "fn": 2
+        },
+        "ALTERATIONS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 9,
+          "fn": 0
+        },
+        "SUBLETTING": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "tp": 6,
+          "fp": 0,
+          "fn": 6
+        },
+        "PETS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0
+        },
+        "OCCUPANCY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0
+        },
+        "INSPECTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 8,
+          "fn": 0
+        },
+        "ENTRY_RIGHTS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 12,
+          "fn": 0
+        },
+        "HANDOVER": {
+          "precision": 0.25,
+          "recall": 0.0714,
+          "f1": 0.1111,
+          "tp": 1,
+          "fp": 3,
+          "fn": 13
+        },
+        "INVENTORY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 14,
+          "fn": 0
+        },
+        "DISPUTE_RESOLUTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0
+        },
+        "LIABILITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0
+        },
+        "INDEMNITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0
+        },
+        "SCHEDULE_REFERENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "RENT": {
+          "precision": 0.4179,
+          "recall": 0.9655,
+          "f1": 0.5833,
+          "tp": 28,
+          "fp": 39,
+          "fn": 1
+        },
+        "DEPOSITS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 16,
+          "fn": 0
+        },
+        "STAMP_DUTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "GOVERNING_LAW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "repairs_vs_maintenance_analysis": {
+        "gold_REPAIRS_pred_MAINTENANCE": 0,
+        "gold_MAINTENANCE_pred_REPAIRS": 0,
+        "both_correct_REPAIRS": 5,
+        "both_correct_MAINTENANCE": 0
+      },
+      "top_confusion_pairs": [
+        {
+          "gold": "UTILITIES",
+          "predicted": "NOTICE",
+          "count": 8
+        },
+        {
+          "gold": "UTILITIES",
+          "predicted": "RENT",
+          "count": 7
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "EARLY_TERMINATION",
+          "count": 7
+        },
+        {
+          "gold": "UTILITIES",
+          "predicted": "DEPOSITS",
+          "count": 6
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "RENT",
+          "count": 6
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "INVENTORY",
+          "count": 6
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "DAMAGE",
+          "count": 6
+        },
+        {
+          "gold": "SUBLETTING",
+          "predicted": "RENT",
+          "count": 5
+        },
+        {
+          "gold": "EARLY_TERMINATION",
+          "predicted": "RENT",
+          "count": 4
+        },
+        {
+          "gold": "UTILITIES",
+          "predicted": "MAINTENANCE",
+          "count": 4
+        }
+      ]
+    },
+    "tfidf_logreg_baseline": {
+      "micro": {
+        "precision": 0.3938,
+        "recall": 0.92,
+        "f1": 0.5516,
+        "tp": 115,
+        "fp": 177,
+        "fn": 10
+      },
+      "macro_f1": 0.5379,
+      "per_label": {
+        "RENEWAL": {
+          "precision": 0.5714,
+          "recall": 0.9231,
+          "f1": 0.7059,
+          "tp": 12,
+          "fp": 9,
+          "fn": 1
+        },
+        "EARLY_TERMINATION": {
+          "precision": 0.2571,
+          "recall": 0.9,
+          "f1": 0.4,
+          "tp": 9,
+          "fp": 26,
+          "fn": 1
+        },
+        "NOTICE": {
+          "precision": 0.4444,
+          "recall": 0.4444,
+          "f1": 0.4444,
+          "tp": 4,
+          "fp": 5,
+          "fn": 5
+        },
+        "REPAIRS": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "tp": 7,
+          "fp": 14,
+          "fn": 0
+        },
+        "UTILITIES": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "tp": 21,
+          "fp": 42,
+          "fn": 0
+        },
+        "DAMAGE": {
+          "precision": 0.3333,
+          "recall": 0.7,
+          "f1": 0.4516,
+          "tp": 7,
+          "fp": 14,
+          "fn": 3
+        },
+        "SUBLETTING": {
+          "precision": 0.48,
+          "recall": 1.0,
+          "f1": 0.6486,
+          "tp": 12,
+          "fp": 13,
+          "fn": 0
+        },
+        "HANDOVER": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "tp": 14,
+          "fp": 28,
+          "fn": 0
+        },
+        "RENT": {
+          "precision": 0.5273,
+          "recall": 1.0,
+          "f1": 0.6905,
+          "tp": 29,
+          "fp": 26,
+          "fn": 0
+        }
+      },
+      "repairs_vs_maintenance_analysis": {
+        "gold_REPAIRS_pred_MAINTENANCE": 0,
+        "gold_MAINTENANCE_pred_REPAIRS": 0,
+        "both_correct_REPAIRS": 7,
+        "both_correct_MAINTENANCE": 0
+      },
+      "top_confusion_pairs": [
+        {
+          "gold": "DAMAGE",
+          "predicted": "UTILITIES",
+          "count": 3
+        },
+        {
+          "gold": "NOTICE",
+          "predicted": "EARLY_TERMINATION",
+          "count": 3
+        },
+        {
+          "gold": "DAMAGE",
+          "predicted": "SUBLETTING",
+          "count": 2
+        },
+        {
+          "gold": "DAMAGE",
+          "predicted": "HANDOVER",
+          "count": 2
+        },
+        {
+          "gold": "DAMAGE",
+          "predicted": "RENT",
+          "count": 2
+        },
+        {
+          "gold": "NOTICE",
+          "predicted": "HANDOVER",
+          "count": 2
+        },
+        {
+          "gold": "NOTICE",
+          "predicted": "UTILITIES",
+          "count": 2
+        },
+        {
+          "gold": "NOTICE",
+          "predicted": "REPAIRS",
+          "count": 2
+        },
+        {
+          "gold": "DAMAGE",
+          "predicted": "REPAIRS",
+          "count": 1
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "SUBLETTING",
+          "count": 1
+        }
+      ]
+    },
+    "tfidf_svm_baseline": {
+      "micro": {
+        "precision": 0.3559,
+        "recall": 0.968,
+        "f1": 0.5204,
+        "tp": 121,
+        "fp": 219,
+        "fn": 4
+      },
+      "macro_f1": 0.5142,
+      "per_label": {
+        "RENEWAL": {
+          "precision": 0.4444,
+          "recall": 0.9231,
+          "f1": 0.6,
+          "tp": 12,
+          "fp": 15,
+          "fn": 1
+        },
+        "EARLY_TERMINATION": {
+          "precision": 0.2273,
+          "recall": 1.0,
+          "f1": 0.3704,
+          "tp": 10,
+          "fp": 34,
+          "fn": 0
+        },
+        "NOTICE": {
+          "precision": 0.4375,
+          "recall": 0.7778,
+          "f1": 0.56,
+          "tp": 7,
+          "fp": 9,
+          "fn": 2
+        },
+        "REPAIRS": {
+          "precision": 0.2917,
+          "recall": 1.0,
+          "f1": 0.4516,
+          "tp": 7,
+          "fp": 17,
+          "fn": 0
+        },
+        "UTILITIES": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "tp": 21,
+          "fp": 42,
+          "fn": 0
+        },
+        "DAMAGE": {
+          "precision": 0.2903,
+          "recall": 0.9,
+          "f1": 0.439,
+          "tp": 9,
+          "fp": 22,
+          "fn": 1
+        },
+        "SUBLETTING": {
+          "precision": 0.4138,
+          "recall": 1.0,
+          "f1": 0.5854,
+          "tp": 12,
+          "fp": 17,
+          "fn": 0
+        },
+        "HANDOVER": {
+          "precision": 0.2745,
+          "recall": 1.0,
+          "f1": 0.4308,
+          "tp": 14,
+          "fp": 37,
+          "fn": 0
+        },
+        "RENT": {
+          "precision": 0.5273,
+          "recall": 1.0,
+          "f1": 0.6905,
+          "tp": 29,
+          "fp": 26,
+          "fn": 0
+        }
+      },
+      "repairs_vs_maintenance_analysis": {
+        "gold_REPAIRS_pred_MAINTENANCE": 0,
+        "gold_MAINTENANCE_pred_REPAIRS": 0,
+        "both_correct_REPAIRS": 7,
+        "both_correct_MAINTENANCE": 0
+      },
+      "top_confusion_pairs": [
+        {
+          "gold": "NOTICE",
+          "predicted": "EARLY_TERMINATION",
+          "count": 2
+        },
+        {
+          "gold": "NOTICE",
+          "predicted": "UTILITIES",
+          "count": 1
+        },
+        {
+          "gold": "NOTICE",
+          "predicted": "DAMAGE",
+          "count": 1
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "SUBLETTING",
+          "count": 1
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "UTILITIES",
+          "count": 1
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "DAMAGE",
+          "count": 1
+        },
+        {
+          "gold": "DAMAGE",
+          "predicted": "UTILITIES",
+          "count": 1
+        },
+        {
+          "gold": "DAMAGE",
+          "predicted": "RENT",
+          "count": 1
+        },
+        {
+          "gold": "DAMAGE",
+          "predicted": "SUBLETTING",
+          "count": 1
+        },
+        {
+          "gold": "DAMAGE",
+          "predicted": "HANDOVER",
+          "count": 1
+        }
+      ]
+    },
+    "proposed_hybrid_classifier": {
+      "micro": {
+        "precision": 0.3653,
+        "recall": 0.488,
+        "f1": 0.4178,
+        "tp": 61,
+        "fp": 106,
+        "fn": 64
+      },
+      "macro_f1": 0.4012,
+      "per_label": {
+        "RENEWAL": {
+          "precision": 0.5882,
+          "recall": 0.7692,
+          "f1": 0.6667,
+          "tp": 10,
+          "fp": 7,
+          "fn": 3
+        },
+        "EARLY_TERMINATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 10
+        },
+        "NOTICE": {
+          "precision": 0.5,
+          "recall": 0.1111,
+          "f1": 0.1818,
+          "tp": 1,
+          "fp": 1,
+          "fn": 8
+        },
+        "REPAIRS": {
+          "precision": 0.25,
+          "recall": 0.1429,
+          "f1": 0.1818,
+          "tp": 1,
+          "fp": 3,
+          "fn": 6
+        },
+        "UTILITIES": {
+          "precision": 0.68,
+          "recall": 0.8095,
+          "f1": 0.7391,
+          "tp": 17,
+          "fp": 8,
+          "fn": 4
+        },
+        "DAMAGE": {
+          "precision": 0.3333,
+          "recall": 0.7,
+          "f1": 0.4516,
+          "tp": 7,
+          "fp": 14,
+          "fn": 3
+        },
+        "ALTERATIONS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 9,
+          "fn": 0
+        },
+        "SUBLETTING": {
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273,
+          "tp": 8,
+          "fp": 2,
+          "fn": 4
+        },
+        "PETS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "OCCUPANCY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 0
+        },
+        "INSPECTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 8,
+          "fn": 0
+        },
+        "HANDOVER": {
+          "precision": 0.25,
+          "recall": 0.0714,
+          "f1": 0.1111,
+          "tp": 1,
+          "fp": 3,
+          "fn": 13
+        },
+        "INVENTORY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 6,
+          "fn": 0
+        },
+        "DISPUTE_RESOLUTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0
+        },
+        "LIABILITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 14,
+          "fn": 0
+        },
+        "INDEMNITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "RENT": {
+          "precision": 0.5517,
+          "recall": 0.5517,
+          "f1": 0.5517,
+          "tp": 16,
+          "fp": 13,
+          "fn": 13
+        },
+        "DEPOSITS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0
+        }
+      },
+      "repairs_vs_maintenance_analysis": {
+        "gold_REPAIRS_pred_MAINTENANCE": 0,
+        "gold_MAINTENANCE_pred_REPAIRS": 0,
+        "both_correct_REPAIRS": 1,
+        "both_correct_MAINTENANCE": 0
+      },
+      "top_confusion_pairs": [
+        {
+          "gold": "EARLY_TERMINATION",
+          "predicted": "RENT",
+          "count": 5
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "DAMAGE",
+          "count": 5
+        },
+        {
+          "gold": "REPAIRS",
+          "predicted": "DAMAGE",
+          "count": 4
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "INVENTORY",
+          "count": 3
+        },
+        {
+          "gold": "RENT",
+          "predicted": "RENEWAL",
+          "count": 3
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "INSPECTION",
+          "count": 2
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "RENEWAL",
+          "count": 2
+        },
+        {
+          "gold": "RENT",
+          "predicted": "DEPOSITS",
+          "count": 2
+        },
+        {
+          "gold": "SUBLETTING",
+          "predicted": "LIABILITY",
+          "count": 2
+        },
+        {
+          "gold": "SUBLETTING",
+          "predicted": "PETS",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "review_findings": {
+    "tenant_perspective": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "perspective": "tenant",
+      "documents_evaluated": 0,
+      "false_reassurance_rate": 0.0,
+      "evidence_contract_compliance": 1.0
+    },
+    "landlord_perspective": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "perspective": "landlord",
+      "documents_evaluated": 0,
+      "false_reassurance_rate": 0.0,
+      "evidence_contract_compliance": 1.0
+    }
+  },
+  "summarisation_comparison": [
+    {
+      "document_id": "ALB-LEASE-0016",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 10
+    },
+    {
+      "document_id": "ALB-LEASE-0058",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0063",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0097",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 7
+    },
+    {
+      "document_id": "ALB-LEASE-0106",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0109",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0110",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0125",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0143",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 7
+    },
+    {
+      "document_id": "ALB-LEASE-0145",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 10
+    },
+    {
+      "document_id": "ALB-LEASE-0158",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 9
+    },
+    {
+      "document_id": "ALB-LEASE-0164",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0192",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 8
+    },
+    {
+      "document_id": "ALB-LEASE-0194",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 9
+    },
+    {
+      "document_id": "ALB-LEASE-0206",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0207",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0209",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 7
+    },
+    {
+      "document_id": "ALB-LEASE-0246",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0253",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 4
+    },
+    {
+      "document_id": "ALB-LEASE-0254",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0317",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 8
+    }
+  ]
+}

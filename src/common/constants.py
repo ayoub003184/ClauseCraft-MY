@@ -9,7 +9,8 @@ CLAUSE_LIBRARY_DIR = REPO_ROOT / "clause_library"
 FIXTURES_DIR = REPO_ROOT / "tests" / "fixtures"
 
 DATASET_DEV_VERSION = "dev-synthetic-v0.1"
-PROCESSING_VERSION = "v0.2"
+DATASET_RELEASE_VERSION = "v1.0-source-gold"
+PROCESSING_VERSION = "v1.0"
 
 # 18 defined entity labels (aligned with Team 1 & AI_PROJECT_BRIEF.md Section 13)
 ENTITY_LABELS = [
