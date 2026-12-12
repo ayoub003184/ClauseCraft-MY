@@ -1,0 +1,56 @@
+document_id,source_id,decision,category,reason,reviewer,review_date,related_documents
+ALB-LEASE-0001,SRC-ALB,EXCLUDE,resource_lease,US federal geothermal resources lease (BLM form 3200-24),M1,2026-12-10,ALB-LEASE-0170
+ALB-LEASE-0020,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0135;ALB-LEASE-0233;ALB-LEASE-0265
+ALB-LEASE-0042,SRC-ALB,EXCLUDE,not_a_lease,Federal Reserve written agreement with a bank holding company,M1,2026-12-10,ALB-LEASE-0075
+ALB-LEASE-0063,SRC-ALB,KEEP,property_lease,Workshop (building) lease in Jinan China; flagged only because of the word charter,M1,2026-12-10,ALB-LEASE-0192
+ALB-LEASE-0075,SRC-ALB,EXCLUDE,not_a_lease,Federal Reserve written agreement with a bank holding company,M1,2026-12-10,ALB-LEASE-0042
+ALB-LEASE-0101,SRC-ALB,EXCLUDE,resource_lease,Utah state geothermal and mining lease,M1,2026-12-10,
+ALB-LEASE-0110,SRC-ALB,KEEP,property_lease,Office lease; flagged only because of the word charter,M1,2026-12-10,
+ALB-LEASE-0113,SRC-ALB,EXCLUDE,equipment_lease,Lease schedule for gaming equipment,M1,2026-12-10,ALB-LEASE-0273
+ALB-LEASE-0128,SRC-ALB,EXCLUDE,resource_lease,US federal geothermal resources lease (BLM form 3200-21),M1,2026-12-10,
+ALB-LEASE-0134,SRC-ALB,EXCLUDE,resource_lease,BLM geothermal lease stipulations,M1,2026-12-10,
+ALB-LEASE-0135,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0020;ALB-LEASE-0233;ALB-LEASE-0265
+ALB-LEASE-0141,SRC-ALB,KEEP,property_lease,Commercial lease of land and a former mine site for industrial (cladding and diamond) operations; fixed rent with CPI review; renewal; subletting; termination and surrender clauses,M1,2026-12-10,
+ALB-LEASE-0170,SRC-ALB,EXCLUDE,resource_lease,US federal geothermal resources lease (BLM form 3200-24),M1,2026-12-10,ALB-LEASE-0001
+ALB-LEASE-0192,SRC-ALB,KEEP,property_lease,Workshop (building) lease in Jinan China; flagged only because of the word charter,M1,2026-12-10,ALB-LEASE-0063
+ALB-LEASE-0197,SRC-ALB,EXCLUDE,not_a_lease,Airbus aircraft purchase agreement,M1,2026-12-10,ALB-LEASE-0211
+ALB-LEASE-0211,SRC-ALB,EXCLUDE,not_a_lease,Airbus aircraft purchase agreement,M1,2026-12-10,ALB-LEASE-0197
+ALB-LEASE-0215,SRC-ALB,EXCLUDE,equipment_lease,Rice bran stabilization equipment lease,M1,2026-12-10,
+ALB-LEASE-0228,SRC-ALB,EXCLUDE,resource_lease,Chilean mining claims and pit lease,M1,2026-12-10,
+ALB-LEASE-0233,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0020;ALB-LEASE-0135;ALB-LEASE-0265
+ALB-LEASE-0239,SRC-ALB,EXCLUDE,resource_lease,Addendum to hydrocarbon and mineral lease,M1,2026-12-10,
+ALB-LEASE-0257,SRC-ALB,EXCLUDE,resource_lease,Lease with option to purchase a silver mine,M1,2026-12-10,
+ALB-LEASE-0261,SRC-ALB,EXCLUDE,resource_lease,Assignment of a minerals lease (mining claims),M1,2026-12-10,
+ALB-LEASE-0265,SRC-ALB,EXCLUDE,resource_lease,Oil gas and mineral lease,M1,2026-12-10,ALB-LEASE-0020;ALB-LEASE-0135;ALB-LEASE-0233
+ALB-LEASE-0267,SRC-ALB,EXCLUDE,resource_lease,Lease of mining properties with option to purchase,M1,2026-12-10,
+ALB-LEASE-0273,SRC-ALB,EXCLUDE,equipment_lease,Equipment lease schedule,M1,2026-12-10,ALB-LEASE-0113
+ALB-LEASE-0301,SRC-ALB,EXCLUDE,resource_lease,BLM transfer of operating rights in an oil gas or geothermal lease,M1,2026-12-10,
+ALB-LEASE-0030,SRC-ALB,KEEP,property_lease,Office lease in Korea Design Center between KIDP and Leadis Technology Korea (2006),M1,2026-12-11,ALB-LEASE-0099;ALB-LEASE-0198
+ALB-LEASE-0099,SRC-ALB,KEEP,property_lease,Notarised office lease between KIDP and Leadis Technology Korea (2004),M1,2026-12-11,ALB-LEASE-0030;ALB-LEASE-0198
+ALB-LEASE-0198,SRC-ALB,KEEP,property_lease,Notarised office lease between KIDP and Leadis Technology Korea (2003),M1,2026-12-11,ALB-LEASE-0030;ALB-LEASE-0099
+ALB-LEASE-0207,SRC-ALB,KEEP,property_lease,House ownership certificate followed by a workshop lease at No. 80 Jiangjun Road Jinan; same property as 0063 and 0192,M1,2026-12-11,ALB-LEASE-0299;ALB-LEASE-0063;ALB-LEASE-0192
+ALB-LEASE-0299,SRC-ALB,KEEP,property_lease,House ownership certificate followed by a workshop lease at No. 80 Jiangjun Road Jinan; same property as 0063 and 0192,M1,2026-12-11,ALB-LEASE-0207;ALB-LEASE-0063;ALB-LEASE-0192
+ALB-LEASE-0047,SRC-ALB,EXCLUDE,not_a_lease,Supply agreement with an incidental lease of manufacturing assets,M1,2026-12-11,ALB-LEASE-0127
+ALB-LEASE-0127,SRC-ALB,EXCLUDE,not_a_lease,Supply agreement with an incidental lease of manufacturing assets,M1,2026-12-11,ALB-LEASE-0047
+ALB-LEASE-0059,SRC-ALB,EXCLUDE,equipment_lease,Financial sale-and-leaseback of automobile manufacturing equipment,M1,2026-12-11,ALB-LEASE-0235
+ALB-LEASE-0235,SRC-ALB,EXCLUDE,equipment_lease,Financial sale-and-leaseback of automobile manufacturing equipment,M1,2026-12-11,ALB-LEASE-0059
+ALB-LEASE-0091,SRC-ALB,EXCLUDE,not_a_lease,Letter agreement to purchase and lease back assisted living facilities; not the lease itself,M1,2026-12-11,ALB-LEASE-0326
+ALB-LEASE-0326,SRC-ALB,EXCLUDE,not_a_lease,Letter agreement to purchase and lease back assisted living facilities; not the lease itself,M1,2026-12-11,ALB-LEASE-0091
+ALB-LEASE-0094,SRC-ALB,EXCLUDE,equipment_lease,Basic lease contract for flash memory manufacturing equipment (signature copy),M1,2026-12-11,ALB-LEASE-0335
+ALB-LEASE-0335,SRC-ALB,EXCLUDE,equipment_lease,Basic lease contract for flash memory manufacturing equipment (execution version),M1,2026-12-11,ALB-LEASE-0094
+ALB-LEASE-0270,SRC-ALB,EXCLUDE,not_a_lease,Russian telecommunications operating licence,M1,2026-12-11,ALB-LEASE-0282
+ALB-LEASE-0282,SRC-ALB,EXCLUDE,not_a_lease,Russian telecommunications operating licence,M1,2026-12-11,ALB-LEASE-0270
+ALB-LEASE-0318,SRC-ALB,EXCLUDE,equipment_lease,Synthetic lease financing letter for gas compression equipment,M1,2026-12-11,ALB-LEASE-0327
+ALB-LEASE-0327,SRC-ALB,EXCLUDE,equipment_lease,Near duplicate of 0318: synthetic lease financing letter for gas compression equipment,M1,2026-12-11,ALB-LEASE-0318
+ALB-LEASE-0026,SRC-ALB,EXCLUDE,not_a_lease,Series G share subscription agreement of Uxin Limited (title verified in full text),M1,2026-12-11,ALB-LEASE-0053;ALB-LEASE-0060;ALB-LEASE-0068;ALB-LEASE-0069;ALB-LEASE-0237;ALB-LEASE-0308
+ALB-LEASE-0053,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0060,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0068,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0069,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0237,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0308,SRC-ALB,EXCLUDE,not_a_lease,Uxin Limited share subscription agreement; same party list as 0026 (similarity 0.76 or higher); title not opened,M1,2026-12-11,ALB-LEASE-0026
+ALB-LEASE-0016,SRC-ALB,KEEP,property_lease,Short office sublease (Hoboken NJ) with rent deposit and term; complete agreement,M1,2026-12-11,
+ALB-LEASE-0024,SRC-ALB,EXCLUDE,not_a_lease,Executive compensation table of Capital Lease Funding; included only because of the company name,M1,2026-12-11,
+ALB-LEASE-0137,SRC-ALB,KEEP,property_lease,Renewal of an office lease (Austin TX); amendment with rent and term,M1,2026-12-11,
+ALB-LEASE-0147,SRC-ALB,KEEP,property_lease,Allonge (amendment) to a commercial property lease (Culemborg NL); English translation with term and rent,M1,2026-12-11,
+ALB-LEASE-0292,SRC-ALB,EXCLUDE,not_a_lease,Summary of a lease and its 17 supplemental agreements (lease abstract); not the agreement text,M1,2026-12-11,
