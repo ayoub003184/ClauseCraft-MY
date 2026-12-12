@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1628" />
   <title>ClauseCraft-MY — Malaysian Residential Tenancy Generation & Review</title>
   <style>
     :root {
@@ -61,24 +62,314 @@
     .draft-view { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; max-height: 360px; overflow: auto; }
     mark.hl { background: #fde047; padding: 1px 2px; border-radius: 3px; }
     .hidden { display: none; }
+
+    /* BIM-style workspace shell: compact rail, document canvas, strong status hierarchy. */
+    :root {
+      --bg: #f2f5f7;
+      --card: #ffffff;
+      --text: #17202e;
+      --muted: #687385;
+      --border: #e3e8ed;
+      --primary: #0d6f62;
+      --primary-hover: #09594f;
+      --nav: #0b1628;
+      --nav-soft: #13233a;
+      --accent: #d4a84f;
+      --shadow: 0 14px 34px rgba(21, 36, 54, .07);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% -10%, rgba(13,111,98,.09), transparent 28rem),
+        var(--bg);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.45;
+    }
+    header {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 20;
+      width: 264px;
+      padding: 28px 20px 22px;
+      background:
+        linear-gradient(160deg, rgba(19,35,58,.95), rgba(11,22,40,.98)),
+        var(--nav);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      box-shadow: 12px 0 35px rgba(10, 21, 38, .10);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #0b1628;
+      background: linear-gradient(145deg, #f5d995, var(--accent));
+      font: 800 13px/1 "Segoe UI", sans-serif;
+      letter-spacing: -.3px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 18px rgba(212,168,79,.16);
+    }
+    header h1 { font-size: 18px; letter-spacing: -.25px; }
+    header .sub { color: #91a0b5; font-size: 11px; margin-top: 2px; }
+    .rail-meta {
+      margin-top: auto;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 13px;
+      background: rgba(255,255,255,.035);
+      color: #a8b4c5;
+      font-size: 11px;
+    }
+    .rail-meta strong { display: block; color: #e9eef5; font-size: 12px; margin-bottom: 4px; }
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 6px;
+      border-radius: 99px;
+      background: #58d8a9;
+      box-shadow: 0 0 0 4px rgba(88,216,169,.1);
+    }
+    .status-dot.offline { background: #ef756f; box-shadow: 0 0 0 4px rgba(239,117,111,.1); }
+    .docs-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      color: #dbe7f5;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .disclaimer {
+      margin-left: 264px;
+      padding: 10px 32px;
+      border: 0;
+      border-bottom: 1px solid #e7ddbd;
+      background: #fffaf0;
+      color: #6f5725;
+      font-size: 12px;
+    }
+    .container {
+      max-width: 1540px;
+      margin: 0 0 0 264px;
+      padding: 30px 34px 70px;
+    }
+    .tabs {
+      position: fixed;
+      z-index: 25;
+      left: 20px;
+      top: 112px;
+      width: 224px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 0;
+    }
+    .tab {
+      position: relative;
+      width: 100%;
+      padding: 11px 13px 11px 42px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: #aeb9c9;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .tab::before {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: rgba(255,255,255,.07);
+      color: #d6dfeb;
+      font-size: 11px;
+    }
+    #tabGen::before { content: "＋"; }
+    #tabRev::before { content: "✓"; }
+    .tab:hover { background: rgba(255,255,255,.055); color: #fff; transform: translateX(2px); }
+    .tab.active {
+      border-color: rgba(255,255,255,.06);
+      background: linear-gradient(90deg, rgba(13,111,98,.95), rgba(13,111,98,.72));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,.16);
+    }
+    .tab.active::before { background: rgba(255,255,255,.15); color: #fff; }
+    .page-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .page-intro h2 { margin: 5px 0 4px; font-size: 27px; letter-spacing: -.65px; }
+    .page-intro p { margin: 0; color: var(--muted); font-size: 13px; }
+    .system-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid #d9e7e4;
+      border-radius: 99px;
+      background: #f7fcfb;
+      color: #38645d;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .grid { grid-template-columns: minmax(390px, .88fr) minmax(520px, 1.32fr); gap: 22px; }
+    .card {
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(218,225,231,.9);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card > h2 {
+      padding-bottom: 13px;
+      margin-bottom: 17px;
+      border-bottom: 1px solid #edf0f3;
+      font-size: 14px;
+      letter-spacing: -.1px;
+    }
+    h3 { color: #526071; font-size: 12px; }
+    .form-grid { gap: 12px; }
+    label { margin-bottom: 5px; color: #697487; font-size: 10px; font-weight: 750; letter-spacing: .28px; text-transform: uppercase; }
+    input, select, textarea {
+      padding: 10px 11px;
+      border-color: #dbe1e6;
+      border-radius: 9px;
+      background: #fbfcfd;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    input:hover, select:hover, textarea:hover { border-color: #c8d1d9; background: #fff; }
+    input:focus, select:focus, textarea:focus {
+      border-color: #69a99f;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(13,111,98,.10);
+    }
+    textarea { min-height: 390px; line-height: 1.65; resize: vertical; }
+    .btn {
+      min-height: 38px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      background: var(--primary);
+      box-shadow: 0 6px 14px rgba(13,111,98,.13);
+      font-size: 11px;
+      letter-spacing: .1px;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 9px 18px rgba(13,111,98,.18); }
+    .btn.secondary { background: #f8fafb; border-color: #d8e0e6; color: #354256; box-shadow: none; }
+    .btn.success { background: #247b58; }
+    .btn-row { gap: 9px; margin-top: 15px; }
+    .badge { padding: 3px 7px; font-size: 9px; letter-spacing: .35px; }
+    .finding {
+      padding: 13px 14px;
+      border-color: #e7ebef;
+      border-radius: 11px;
+      background: #fdfefe;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .finding:hover { border-color: #ccd9dd; box-shadow: 0 8px 18px rgba(29,44,61,.05); }
+    .finding .meta { color: #7b8593; font-size: 10px; line-height: 1.55; }
+    .evidence-box {
+      border-left-color: var(--primary);
+      border-radius: 0 7px 7px 0;
+      background: #f4f8f8;
+      color: #44505f;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 10px;
+    }
+    .draft-view {
+      padding: 16px;
+      border-color: #e0e5e9;
+      border-radius: 11px;
+      background: #f8fafb;
+      color: #344153;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 10.5px;
+      line-height: 1.65;
+    }
+    table { font-size: 10.5px; }
+    th, td { padding: 9px 8px; }
+    th { background: #f6f8fa; color: #657286; font-size: 9px; letter-spacing: .4px; text-transform: uppercase; }
+    #validationBox ul { padding-left: 18px; color: #586576; font-size: 11px; }
+    #genStatus pre { overflow: auto; padding: 12px; border-radius: 8px; background: #f6f8fa; font-size: 10px; }
+    ::selection { background: rgba(13,111,98,.18); }
+    @media (max-width: 1180px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      header { position: relative; width: 100%; padding: 18px 20px; }
+      .rail-meta { display: none; }
+      .disclaimer { margin-left: 0; padding: 10px 18px; }
+      .container { margin-left: 0; padding: 20px 16px 50px; }
+      .tabs { position: static; width: 100%; margin-bottom: 18px; flex-direction: row; }
+      .tab { padding-left: 40px; color: #536175; background: #fff; border-color: var(--border); }
+      .tab.active { border-color: transparent; }
+      .page-intro { align-items: flex-start; flex-direction: column; }
+      .page-intro h2 { font-size: 23px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid > div[style*="grid-column"] { grid-column: auto !important; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>ClauseCraft-MY</h1>
-      <div class="sub">Controlled Malaysian Residential Tenancy Generation, Closed-Loop Verification &amp; Evidence-Linked Review</div>
+    <div class="brand">
+      <div class="brand-mark">CC</div>
+      <div>
+        <h1>ClauseCraft</h1>
+        <div class="sub">Malaysia legal workspace</div>
+      </div>
     </div>
-    <div><a href="/docs" style="color:#93c5fd; font-size:13px; text-decoration:none; font-weight:600;">OpenAPI Docs →</a></div>
+    <div class="rail-meta">
+      <strong id="systemState"><span class="status-dot"></span>Checking system</strong>
+      Approved clause library and party-specific playbooks are loaded.
+      <a href="/docs" class="docs-link"><span>OpenAPI documentation</span><span>↗</span></a>
+    </div>
   </header>
   <div class="disclaimer">
-    <strong>Draft &amp; Decision-Support Notice:</strong> ClauseCraft-MY highlights discussion points and provenance from configured playbooks and approved clauses. It does not determine legal validity, enforceability, or provide legal advice. Human review and approval are mandatory before export or signing handoff.
+    <strong>Decision-support workspace:</strong> Findings are discussion points, not legal advice. A qualified human must review every agreement before signing.
   </div>
 
   <div class="container">
     <div class="tabs">
-      <button class="tab active" id="tabGen" onclick="switchTab('gen')">1. Generate Tenancy Draft</button>
-      <button class="tab" id="tabRev" onclick="switchTab('rev')">2. Review Existing Agreement</button>
+      <button class="tab active" id="tabGen" onclick="switchTab('gen')">Generate agreement</button>
+      <button class="tab" id="tabRev" onclick="switchTab('rev')">Review agreement</button>
+    </div>
+
+    <div class="page-intro">
+      <div>
+        <div class="eyebrow">Residential tenancy · Malaysia</div>
+        <h2 id="workspaceTitle">Generate an agreement</h2>
+        <p id="workspaceSubtitle">Turn agreed terms into a traceable draft built from approved clauses.</p>
+      </div>
+      <div class="system-pill" id="systemPill"><span class="status-dot"></span> Checking verification service</div>
     </div>
 
     <!-- GENERATION WORKSPACE -->
@@ -107,8 +398,8 @@
           <div><label>Pets Allowed</label><select id="ts_pets"><option value="false">No</option><option value="true">Yes (indoor)</option></select></div>
         </div>
         <div class="btn-row">
-          <button class="btn secondary" onclick="validateSheet()">Validate &amp; Follow-up Questions</button>
-          <button class="btn" onclick="generateContract()">Generate, Verify &amp; Review Draft</button>
+          <button class="btn secondary" id="btnValidate" onclick="validateSheet()">Validate terms</button>
+          <button class="btn" id="btnGenerate" onclick="generateContract()">Generate verified draft</button>
         </div>
         <div id="validationBox" style="margin-top:12px;"></div>
       </div>
@@ -181,7 +472,7 @@ Made on 2026-11-20 between LANDLORD_10 (the "Landlord") and TENANT_10 (the "Tena
 5. GOVERNING LAW
 5.1 Governed by the laws of Malaysia.</textarea>
         <div class="btn-row">
-          <button class="btn" onclick="analyzeAgreement()">Extract &amp; Review Agreement</button>
+          <button class="btn" id="btnAnalyze" onclick="analyzeAgreement()">Analyse agreement</button>
         </div>
       </div>
 
@@ -211,6 +502,25 @@ Made on 2026-11-20 between LANDLORD_10 (the "Landlord") and TENANT_10 (the "Tena
       document.getElementById("tabRev").classList.toggle("active", which === "rev");
       document.getElementById("panelGen").classList.toggle("hidden", which !== "gen");
       document.getElementById("panelRev").classList.toggle("hidden", which !== "rev");
+      document.getElementById("workspaceTitle").textContent = which === "gen" ? "Generate an agreement" : "Review an agreement";
+      document.getElementById("workspaceSubtitle").textContent = which === "gen"
+        ? "Turn agreed terms into a traceable draft built from approved clauses."
+        : "Extract key terms, flag discussion points, and highlight helpful protections.";
+    }
+
+    async function checkHealth() {
+      const state = document.getElementById("systemState");
+      const pill = document.getElementById("systemPill");
+      try {
+        const response = await fetch("/health");
+        if (!response.ok) throw new Error("Health check failed");
+        const health = await response.json();
+        state.innerHTML = `<span class="status-dot"></span>System ready`;
+        pill.innerHTML = `<span class="status-dot"></span> Library ${escapeHtml(String(health.library_version))} · Playbook ${escapeHtml(String(health.playbook_version))}`;
+      } catch (error) {
+        state.innerHTML = `<span class="status-dot offline"></span>Service unavailable`;
+        pill.innerHTML = `<span class="status-dot offline"></span> Reconnect to continue`;
+      }
     }
 
     function collectTermSheet() {
@@ -275,7 +585,7 @@ Made on 2026-11-20 between LANDLORD_10 (the "Landlord") and TENANT_10 (the "Tena
         <div><strong>Contract ID:</strong> ${data.contract_id} &nbsp;
         <span class="badge ${v.passed ? 'green' : 'red'}">${v.passed ? 'VERIFICATION PASSED' : 'VERIFICATION BLOCKED'}</span></div>
         <div style="font-size:12px; color:var(--muted); margin-top:6px;">
-          Library: ${data.library_id} v${data.library_version} | Playbook: v${data.playbook_version} |
+          Library: ${data.library_id} v${data.library_version} | Playbook: ${data.playbook_version} |
           Term Match: ${(v.summary_metrics.value_match_rate*100).toFixed(1)}% |
           Traceability: ${(v.summary_metrics.approved_clause_traceability_rate*100).toFixed(1)}%
         </div>
@@ -402,6 +712,8 @@ Made on 2026-11-20 between LANDLORD_10 (the "Landlord") and TENANT_10 (the "Tena
     function escapeHtml(s) {
       return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
+
+    checkHealth();
   </script>
 </body>
 </html>
