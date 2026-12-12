@@ -1,0 +1,35 @@
+{
+  "experiment_id": "EXP-SOURCE-GOLD-V1-001",
+  "dataset_version": "v1.0-source-gold",
+  "processing_version": "v1.0",
+  "annotation_schema_version": "1.0",
+  "split_version": "family-safe-v1.0-seed42",
+  "seed": 42,
+  "validation": {
+    "train_splits": ["train"],
+    "eval_split": "val",
+    "train_documents": 99,
+    "eval_documents": 21,
+    "results_directory": "experiments/results/v1.0-source-gold-validation"
+  },
+  "final_test": {
+    "train_splits": ["train", "val"],
+    "eval_split": "test",
+    "train_documents": 120,
+    "eval_documents": 22,
+    "results_directory": "experiments/results/v1.0-source-gold-test",
+    "test_gold_committed": false,
+    "error_examples_withheld": true
+  },
+  "models": {
+    "extraction_baseline": "regex_extraction_baseline@1.0.0",
+    "extraction_proposed": "contextual_bio_ner_hybrid@1.0.0",
+    "classification_baselines": [
+      "heading_dictionary_baseline@1.0.0",
+      "tfidf_logreg_baseline@1.0.0",
+      "tfidf_svm_baseline@1.0.0"
+    ],
+    "classification_proposed": "proposed_hybrid_clause_classifier@1.0.0"
+  },
+  "disclosure": "Source-gold covers only direct ALeaseBERT mappings. It contains no gold party-specific findings, missing-term judgements or relations."
+}

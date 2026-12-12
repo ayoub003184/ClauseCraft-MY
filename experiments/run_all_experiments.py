@@ -11,8 +11,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.classification.clause_classifier import ProposedClauseClassifier
 from src.classification.tfidf_baseline import TfidfClauseClassifierBaseline
@@ -145,13 +150,17 @@ def build_generation_dev_cases() -> list[dict[str, Any]]:
 
 
 def run_extraction_and_review_experiments(
-    docs_path: Path, ann_path: Path, dataset_version: str
+    docs_path: Path,
+    ann_path: Path,
+    dataset_version: str,
+    eval_split: str = "val",
+    train_splits: tuple[str, ...] = ("train",),
 ) -> dict[str, Any]:
     all_docs = load_jsonl(docs_path)
     all_anns = load_jsonl(ann_path)
 
-    train_ids = {a["document_id"] for a in all_anns if a["split"] == "train"}
-    val_ids = {a["document_id"] for a in all_anns if a["split"] == "val"}
+    train_ids = {a["document_id"] for a in all_anns if a["split"] in train_splits}
+    val_ids = {a["document_id"] for a in all_anns if a["split"] == eval_split}
     train_docs = [d for d in all_docs if d["document_id"] in train_ids]
     train_anns = [a for a in all_anns if a["document_id"] in train_ids]
     val_docs = [d for d in all_docs if d["document_id"] in val_ids]
@@ -214,16 +223,34 @@ def run_extraction_and_review_experiments(
             }
         )
 
+    extraction_results = {
+        "regex_baseline": evaluate_entity_extraction(val_docs, val_anns, base_ext_preds),
+        "contextual_bio_ml_only": evaluate_entity_extraction(val_docs, val_anns, pure_ml_preds),
+        "proposed_hybrid_ner": evaluate_entity_extraction(val_docs, val_anns, prop_ext_preds),
+    }
+    if eval_split == "test":
+        for metrics in extraction_results.values():
+            metrics["error_examples"] = []
+            metrics["error_examples_withheld"] = True
+
     return {
         "dataset_version": dataset_version,
-        "split": "val",
+        "split": eval_split,
+        "train_splits": list(train_splits),
         "train_documents": len(train_docs),
         "val_documents": len(val_docs),
-        "extraction": {
-            "regex_baseline": evaluate_entity_extraction(val_docs, val_anns, base_ext_preds),
-            "contextual_bio_ml_only": evaluate_entity_extraction(val_docs, val_anns, pure_ml_preds),
-            "proposed_hybrid_ner": evaluate_entity_extraction(val_docs, val_anns, prop_ext_preds),
+        "eval_documents": len(val_docs),
+        "training": {
+            "hybrid_ner_token_sampling": pipeline.ner_model.training_stats,
+            "pure_ml_ner_token_sampling": pure_ml_ner.training_stats,
+            "train_template_families": len({a.get("template_family") for a in train_anns}),
+            "eval_template_families": len({a.get("template_family") for a in val_anns}),
+            "template_family_overlap": sorted(
+                {a.get("template_family") for a in train_anns}
+                & {a.get("template_family") for a in val_anns}
+            ),
         },
+        "extraction": extraction_results,
         "clause_classification": {
             "heading_dictionary_baseline": evaluate_clause_classification(val_anns, heading_cls_preds),
             "tfidf_logreg_baseline": evaluate_clause_classification(val_anns, _cls_wrap(tfidf_lr)),
@@ -375,11 +402,25 @@ def main() -> None:
     parser.add_argument("--docs", type=Path, default=FIXTURES_DIR / "team2" / "dev_documents.jsonl")
     parser.add_argument("--annotations", type=Path, default=FIXTURES_DIR / "team2" / "dev_annotations.jsonl")
     parser.add_argument("--dataset-version", type=str, default=DATASET_DEV_VERSION)
+    parser.add_argument("--eval-split", choices=("val", "test"), default="val")
+    parser.add_argument(
+        "--train-splits",
+        nargs="+",
+        choices=("train", "val"),
+        default=["train"],
+        help="splits used for fitting; use 'train val' only for the one-shot final test",
+    )
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "experiments" / "results")
     args = parser.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    ext_res = run_extraction_and_review_experiments(args.docs, args.annotations, args.dataset_version)
+    ext_res = run_extraction_and_review_experiments(
+        args.docs,
+        args.annotations,
+        args.dataset_version,
+        eval_split=args.eval_split,
+        train_splits=tuple(args.train_splits),
+    )
     gen_res = run_generation_and_verification_experiments(args.dataset_version)
 
     ext_out = args.out_dir / "extraction_review_results.json"

@@ -1,0 +1,1175 @@
+{
+  "dataset_version": "v1.0-source-gold",
+  "split": "test",
+  "train_splits": [
+    "train",
+    "val"
+  ],
+  "train_documents": 120,
+  "val_documents": 22,
+  "training": {
+    "hybrid_ner_token_sampling": {
+      "documents": 120,
+      "total_tokens": 1084591,
+      "retained_tokens": 97457,
+      "positive_tokens": 15498
+    },
+    "pure_ml_ner_token_sampling": {
+      "documents": 120,
+      "total_tokens": 1084591,
+      "retained_tokens": 97457,
+      "positive_tokens": 15498
+    },
+    "train_template_families": 105,
+    "eval_template_families": 19,
+    "template_family_overlap": []
+  },
+  "extraction": {
+    "regex_baseline": {
+      "exact_span": {
+        "precision": 0.0172,
+        "recall": 0.0065,
+        "f1": 0.0095,
+        "tp": 1,
+        "fp": 57,
+        "fn": 152
+      },
+      "partial_span": {
+        "precision": 0.0172,
+        "recall": 0.0065,
+        "f1": 0.0095,
+        "tp": 1,
+        "fp": 57,
+        "fn": 152
+      },
+      "value_normalization_accuracy": 1.0,
+      "evidence_location_accuracy": 1.0,
+      "not_found_accuracy": 0.0,
+      "false_hallucination_on_missing_rate": 0.0,
+      "per_label_exact": {
+        "DURATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "EFFECTIVE_DATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 15
+        },
+        "END_DATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 18
+        },
+        "LANDLORD": {
+          "precision": 0.1,
+          "recall": 0.0263,
+          "f1": 0.0417,
+          "tp": 1,
+          "fp": 9,
+          "fn": 37
+        },
+        "PROPERTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 22,
+          "fn": 20
+        },
+        "RENT_REVIEW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9
+        },
+        "START_DATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 15
+        },
+        "TENANT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 22,
+          "fn": 38
+        }
+      },
+      "error_examples": [],
+      "error_examples_withheld": true
+    },
+    "contextual_bio_ml_only": {
+      "exact_span": {
+        "precision": 0.0008,
+        "recall": 0.1634,
+        "f1": 0.0017,
+        "tp": 25,
+        "fp": 29434,
+        "fn": 128
+      },
+      "partial_span": {
+        "precision": 0.0046,
+        "recall": 0.8824,
+        "f1": 0.0091,
+        "tp": 135,
+        "fp": 29324,
+        "fn": 18
+      },
+      "value_normalization_accuracy": 0.3333,
+      "evidence_location_accuracy": 1.0,
+      "not_found_accuracy": 0.0,
+      "false_hallucination_on_missing_rate": 0.0,
+      "per_label_exact": {
+        "EFFECTIVE_DATE": {
+          "precision": 0.0352,
+          "recall": 0.8,
+          "f1": 0.0674,
+          "tp": 12,
+          "fp": 329,
+          "fn": 3
+        },
+        "END_DATE": {
+          "precision": 0.0006,
+          "recall": 0.1667,
+          "f1": 0.0012,
+          "tp": 3,
+          "fp": 5172,
+          "fn": 15
+        },
+        "LANDLORD": {
+          "precision": 0.0014,
+          "recall": 0.0789,
+          "f1": 0.0028,
+          "tp": 3,
+          "fp": 2074,
+          "fn": 35
+        },
+        "PROPERTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 7577,
+          "fn": 20
+        },
+        "RENT_REVIEW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 7371,
+          "fn": 9
+        },
+        "START_DATE": {
+          "precision": 0.0009,
+          "recall": 0.2667,
+          "f1": 0.0017,
+          "tp": 4,
+          "fp": 4677,
+          "fn": 11
+        },
+        "TENANT": {
+          "precision": 0.0013,
+          "recall": 0.0789,
+          "f1": 0.0026,
+          "tp": 3,
+          "fp": 2234,
+          "fn": 35
+        }
+      },
+      "error_examples": [],
+      "error_examples_withheld": true
+    },
+    "proposed_hybrid_ner": {
+      "exact_span": {
+        "precision": 0.015,
+        "recall": 0.1307,
+        "f1": 0.027,
+        "tp": 20,
+        "fp": 1311,
+        "fn": 133
+      },
+      "partial_span": {
+        "precision": 0.0421,
+        "recall": 0.366,
+        "f1": 0.0755,
+        "tp": 56,
+        "fp": 1275,
+        "fn": 97
+      },
+      "value_normalization_accuracy": 0.4821,
+      "evidence_location_accuracy": 1.0,
+      "not_found_accuracy": 0.0,
+      "false_hallucination_on_missing_rate": 0.0,
+      "per_label_exact": {
+        "DURATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "EFFECTIVE_DATE": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.6154,
+          "tp": 12,
+          "fp": 12,
+          "fn": 3
+        },
+        "END_DATE": {
+          "precision": 0.12,
+          "recall": 0.1667,
+          "f1": 0.1395,
+          "tp": 3,
+          "fp": 22,
+          "fn": 15
+        },
+        "LANDLORD": {
+          "precision": 0.0077,
+          "recall": 0.0263,
+          "f1": 0.0119,
+          "tp": 1,
+          "fp": 129,
+          "fn": 37
+        },
+        "PROPERTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 410,
+          "fn": 20
+        },
+        "RENT_REVIEW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 549,
+          "fn": 9
+        },
+        "START_DATE": {
+          "precision": 0.1143,
+          "recall": 0.2667,
+          "f1": 0.16,
+          "tp": 4,
+          "fp": 31,
+          "fn": 11
+        },
+        "TENANT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 157,
+          "fn": 38
+        }
+      },
+      "error_examples": [],
+      "error_examples_withheld": true
+    }
+  },
+  "clause_classification": {
+    "heading_dictionary_baseline": {
+      "micro": {
+        "precision": 0.1703,
+        "recall": 0.6548,
+        "f1": 0.2703,
+        "tp": 55,
+        "fp": 268,
+        "fn": 29
+      },
+      "macro_f1": 0.367,
+      "per_label": {
+        "RENEWAL": {
+          "precision": 0.3684,
+          "recall": 0.6364,
+          "f1": 0.4667,
+          "tp": 7,
+          "fp": 12,
+          "fn": 4
+        },
+        "EARLY_TERMINATION": {
+          "precision": 0.0417,
+          "recall": 0.1667,
+          "f1": 0.0667,
+          "tp": 1,
+          "fp": 23,
+          "fn": 5
+        },
+        "NOTICE": {
+          "precision": 0.1379,
+          "recall": 1.0,
+          "f1": 0.2424,
+          "tp": 4,
+          "fp": 25,
+          "fn": 0
+        },
+        "REPAIRS": {
+          "precision": 0.45,
+          "recall": 1.0,
+          "f1": 0.6207,
+          "tp": 9,
+          "fp": 11,
+          "fn": 0
+        },
+        "MAINTENANCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 18,
+          "fn": 0
+        },
+        "UTILITIES": {
+          "precision": 0.5263,
+          "recall": 0.7143,
+          "f1": 0.6061,
+          "tp": 10,
+          "fp": 9,
+          "fn": 4
+        },
+        "DAMAGE": {
+          "precision": 0.1481,
+          "recall": 1.0,
+          "f1": 0.2581,
+          "tp": 4,
+          "fp": 23,
+          "fn": 0
+        },
+        "ALTERATIONS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 13,
+          "fn": 0
+        },
+        "SUBLETTING": {
+          "precision": 0.8,
+          "recall": 0.4444,
+          "f1": 0.5714,
+          "tp": 4,
+          "fp": 1,
+          "fn": 5
+        },
+        "PETS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0
+        },
+        "OCCUPANCY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 0
+        },
+        "INSPECTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 0
+        },
+        "ENTRY_RIGHTS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 0
+        },
+        "HANDOVER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9
+        },
+        "INVENTORY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 23,
+          "fn": 0
+        },
+        "DISPUTE_RESOLUTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 6,
+          "fn": 0
+        },
+        "LIABILITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 12,
+          "fn": 0
+        },
+        "INDEMNITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "SCHEDULE_REFERENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 0
+        },
+        "RENT": {
+          "precision": 0.32,
+          "recall": 0.8889,
+          "f1": 0.4706,
+          "tp": 16,
+          "fp": 34,
+          "fn": 2
+        },
+        "DEPOSITS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 13,
+          "fn": 0
+        },
+        "STAMP_DUTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "GOVERNING_LAW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0
+        }
+      },
+      "repairs_vs_maintenance_analysis": {
+        "gold_REPAIRS_pred_MAINTENANCE": 0,
+        "gold_MAINTENANCE_pred_REPAIRS": 0,
+        "both_correct_REPAIRS": 9,
+        "both_correct_MAINTENANCE": 0
+      },
+      "top_confusion_pairs": [
+        {
+          "gold": "HANDOVER",
+          "predicted": "INVENTORY",
+          "count": 6
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "DAMAGE",
+          "count": 5
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "RENT",
+          "count": 5
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "EARLY_TERMINATION",
+          "count": 5
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "ALTERATIONS",
+          "count": 4
+        },
+        {
+          "gold": "EARLY_TERMINATION",
+          "predicted": "DAMAGE",
+          "count": 4
+        },
+        {
+          "gold": "EARLY_TERMINATION",
+          "predicted": "RENT",
+          "count": 4
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "RENT",
+          "count": 3
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "LIABILITY",
+          "count": 3
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "REPAIRS",
+          "count": 3
+        }
+      ]
+    },
+    "tfidf_logreg_baseline": {
+      "micro": {
+        "precision": 0.3636,
+        "recall": 0.9524,
+        "f1": 0.5263,
+        "tp": 80,
+        "fp": 140,
+        "fn": 4
+      },
+      "macro_f1": 0.5181,
+      "per_label": {
+        "RENEWAL": {
+          "precision": 0.6923,
+          "recall": 0.8182,
+          "f1": 0.75,
+          "tp": 9,
+          "fp": 4,
+          "fn": 2
+        },
+        "EARLY_TERMINATION": {
+          "precision": 0.3158,
+          "recall": 1.0,
+          "f1": 0.48,
+          "tp": 6,
+          "fp": 13,
+          "fn": 0
+        },
+        "NOTICE": {
+          "precision": 0.2857,
+          "recall": 1.0,
+          "f1": 0.4444,
+          "tp": 4,
+          "fp": 10,
+          "fn": 0
+        },
+        "REPAIRS": {
+          "precision": 0.45,
+          "recall": 1.0,
+          "f1": 0.6207,
+          "tp": 9,
+          "fp": 11,
+          "fn": 0
+        },
+        "UTILITIES": {
+          "precision": 0.359,
+          "recall": 1.0,
+          "f1": 0.5283,
+          "tp": 14,
+          "fp": 25,
+          "fn": 0
+        },
+        "DAMAGE": {
+          "precision": 0.1739,
+          "recall": 1.0,
+          "f1": 0.2963,
+          "tp": 4,
+          "fp": 19,
+          "fn": 0
+        },
+        "SUBLETTING": {
+          "precision": 0.35,
+          "recall": 0.7778,
+          "f1": 0.4828,
+          "tp": 7,
+          "fp": 13,
+          "fn": 2
+        },
+        "HANDOVER": {
+          "precision": 0.2903,
+          "recall": 1.0,
+          "f1": 0.45,
+          "tp": 9,
+          "fp": 22,
+          "fn": 0
+        },
+        "RENT": {
+          "precision": 0.439,
+          "recall": 1.0,
+          "f1": 0.6102,
+          "tp": 18,
+          "fp": 23,
+          "fn": 0
+        }
+      },
+      "repairs_vs_maintenance_analysis": {
+        "gold_REPAIRS_pred_MAINTENANCE": 0,
+        "gold_MAINTENANCE_pred_REPAIRS": 0,
+        "both_correct_REPAIRS": 9,
+        "both_correct_MAINTENANCE": 0
+      },
+      "top_confusion_pairs": [
+        {
+          "gold": "SUBLETTING",
+          "predicted": "EARLY_TERMINATION",
+          "count": 2
+        },
+        {
+          "gold": "SUBLETTING",
+          "predicted": "HANDOVER",
+          "count": 2
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "UTILITIES",
+          "count": 2
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "NOTICE",
+          "count": 2
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "SUBLETTING",
+          "count": 2
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "HANDOVER",
+          "count": 1
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "DAMAGE",
+          "count": 1
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "REPAIRS",
+          "count": 1
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "RENT",
+          "count": 1
+        },
+        {
+          "gold": "RENEWAL",
+          "predicted": "EARLY_TERMINATION",
+          "count": 1
+        }
+      ]
+    },
+    "tfidf_svm_baseline": {
+      "micro": {
+        "precision": 0.3158,
+        "recall": 1.0,
+        "f1": 0.48,
+        "tp": 84,
+        "fp": 182,
+        "fn": 0
+      },
+      "macro_f1": 0.4644,
+      "per_label": {
+        "RENEWAL": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "tp": 11,
+          "fp": 11,
+          "fn": 0
+        },
+        "EARLY_TERMINATION": {
+          "precision": 0.2143,
+          "recall": 1.0,
+          "f1": 0.3529,
+          "tp": 6,
+          "fp": 22,
+          "fn": 0
+        },
+        "NOTICE": {
+          "precision": 0.2222,
+          "recall": 1.0,
+          "f1": 0.3636,
+          "tp": 4,
+          "fp": 14,
+          "fn": 0
+        },
+        "REPAIRS": {
+          "precision": 0.3214,
+          "recall": 1.0,
+          "f1": 0.4865,
+          "tp": 9,
+          "fp": 19,
+          "fn": 0
+        },
+        "UTILITIES": {
+          "precision": 0.35,
+          "recall": 1.0,
+          "f1": 0.5185,
+          "tp": 14,
+          "fp": 26,
+          "fn": 0
+        },
+        "DAMAGE": {
+          "precision": 0.1538,
+          "recall": 1.0,
+          "f1": 0.2667,
+          "tp": 4,
+          "fp": 22,
+          "fn": 0
+        },
+        "SUBLETTING": {
+          "precision": 0.36,
+          "recall": 1.0,
+          "f1": 0.5294,
+          "tp": 9,
+          "fp": 16,
+          "fn": 0
+        },
+        "HANDOVER": {
+          "precision": 0.2903,
+          "recall": 1.0,
+          "f1": 0.45,
+          "tp": 9,
+          "fp": 22,
+          "fn": 0
+        },
+        "RENT": {
+          "precision": 0.375,
+          "recall": 1.0,
+          "f1": 0.5455,
+          "tp": 18,
+          "fp": 30,
+          "fn": 0
+        }
+      },
+      "repairs_vs_maintenance_analysis": {
+        "gold_REPAIRS_pred_MAINTENANCE": 0,
+        "gold_MAINTENANCE_pred_REPAIRS": 0,
+        "both_correct_REPAIRS": 9,
+        "both_correct_MAINTENANCE": 0
+      },
+      "top_confusion_pairs": []
+    },
+    "proposed_hybrid_classifier": {
+      "micro": {
+        "precision": 0.2754,
+        "recall": 0.5476,
+        "f1": 0.3665,
+        "tp": 46,
+        "fp": 121,
+        "fn": 38
+      },
+      "macro_f1": 0.477,
+      "per_label": {
+        "RENEWAL": {
+          "precision": 0.6154,
+          "recall": 0.7273,
+          "f1": 0.6667,
+          "tp": 8,
+          "fp": 5,
+          "fn": 3
+        },
+        "EARLY_TERMINATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 6
+        },
+        "NOTICE": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1
+        },
+        "REPAIRS": {
+          "precision": 0.25,
+          "recall": 0.1111,
+          "f1": 0.1538,
+          "tp": 1,
+          "fp": 3,
+          "fn": 8
+        },
+        "UTILITIES": {
+          "precision": 0.7059,
+          "recall": 0.8571,
+          "f1": 0.7742,
+          "tp": 12,
+          "fp": 5,
+          "fn": 2
+        },
+        "DAMAGE": {
+          "precision": 0.1905,
+          "recall": 1.0,
+          "f1": 0.32,
+          "tp": 4,
+          "fp": 17,
+          "fn": 0
+        },
+        "ALTERATIONS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 14,
+          "fn": 0
+        },
+        "SUBLETTING": {
+          "precision": 0.6667,
+          "recall": 0.4444,
+          "f1": 0.5333,
+          "tp": 4,
+          "fp": 2,
+          "fn": 5
+        },
+        "PETS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "OCCUPANCY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 0
+        },
+        "INSPECTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 8,
+          "fn": 0
+        },
+        "HANDOVER": {
+          "precision": 1.0,
+          "recall": 0.1111,
+          "f1": 0.2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 8
+        },
+        "INVENTORY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 0
+        },
+        "DISPUTE_RESOLUTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0
+        },
+        "LIABILITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 20,
+          "fn": 0
+        },
+        "INDEMNITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 9,
+          "fn": 0
+        },
+        "SCHEDULE_REFERENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 6,
+          "fn": 0
+        },
+        "RENT": {
+          "precision": 0.8667,
+          "recall": 0.7222,
+          "f1": 0.7879,
+          "tp": 13,
+          "fp": 2,
+          "fn": 5
+        },
+        "DEPOSITS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "STAMP_DUTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "repairs_vs_maintenance_analysis": {
+        "gold_REPAIRS_pred_MAINTENANCE": 0,
+        "gold_MAINTENANCE_pred_REPAIRS": 0,
+        "both_correct_REPAIRS": 1,
+        "both_correct_MAINTENANCE": 0
+      },
+      "top_confusion_pairs": [
+        {
+          "gold": "REPAIRS",
+          "predicted": "DAMAGE",
+          "count": 5
+        },
+        {
+          "gold": "REPAIRS",
+          "predicted": "LIABILITY",
+          "count": 5
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "ALTERATIONS",
+          "count": 4
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "INVENTORY",
+          "count": 4
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "LIABILITY",
+          "count": 4
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "DAMAGE",
+          "count": 4
+        },
+        {
+          "gold": "HANDOVER",
+          "predicted": "INDEMNITY",
+          "count": 4
+        },
+        {
+          "gold": "EARLY_TERMINATION",
+          "predicted": "LIABILITY",
+          "count": 4
+        },
+        {
+          "gold": "REPAIRS",
+          "predicted": "ALTERATIONS",
+          "count": 3
+        },
+        {
+          "gold": "REPAIRS",
+          "predicted": "OCCUPANCY",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "review_findings": {
+    "tenant_perspective": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "perspective": "tenant",
+      "documents_evaluated": 0,
+      "false_reassurance_rate": 0.0,
+      "evidence_contract_compliance": 1.0
+    },
+    "landlord_perspective": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "perspective": "landlord",
+      "documents_evaluated": 0,
+      "false_reassurance_rate": 0.0,
+      "evidence_contract_compliance": 1.0
+    }
+  },
+  "summarisation_comparison": [
+    {
+      "document_id": "ALB-LEASE-0002",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0025",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0034",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 7
+    },
+    {
+      "document_id": "ALB-LEASE-0040",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 4
+    },
+    {
+      "document_id": "ALB-LEASE-0061",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0085",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 10
+    },
+    {
+      "document_id": "ALB-LEASE-0104",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 8
+    },
+    {
+      "document_id": "ALB-LEASE-0148",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0153",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0154",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0155",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0160",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0214",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 7
+    },
+    {
+      "document_id": "ALB-LEASE-0220",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 10
+    },
+    {
+      "document_id": "ALB-LEASE-0222",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0250",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 4
+    },
+    {
+      "document_id": "ALB-LEASE-0252",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 4
+    },
+    {
+      "document_id": "ALB-LEASE-0264",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    },
+    {
+      "document_id": "ALB-LEASE-0275",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 9
+    },
+    {
+      "document_id": "ALB-LEASE-0298",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 6
+    },
+    {
+      "document_id": "ALB-LEASE-0312",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 10
+    },
+    {
+      "document_id": "ALB-LEASE-0329",
+      "generic_sentences": 5,
+      "structured_sections": 10,
+      "explicit_not_found_slots": 5
+    }
+  ],
+  "eval_documents": 22
+}

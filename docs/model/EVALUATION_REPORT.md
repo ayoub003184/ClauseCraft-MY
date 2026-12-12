@@ -1,5 +1,10 @@
 # ClauseCraft-MY — Team 2 Evaluation Report (Development Split)
 
+For evaluation on the real public source-gold release, see
+[SOURCE_GOLD_EVALUATION.md](SOURCE_GOLD_EVALUATION.md). The source-gold results expose
+substantial cross-domain difficulty and must be reported alongside, not replaced by, the
+high synthetic development scores below.
+
 > **Important Scope & Dataset Disclosure:** All numbers below were produced reproducibly on Team 2's synthetic development validation split (`dataset_version: dev-synthetic-v0.1`, 4 held-out agreements from unseen template families `FAM-DEV-05` and `FAM-DEV-06`, trained only on `FAM-DEV-01..04`) and 8 synthetic Malaysian tenancy generation cases. **These are development benchmark results prior to Team 1's frozen dataset release and must not be presented as final hidden-test evaluation scores.**
 
 Configs: [extraction_review_config.json](../../experiments/configs/extraction_review_config.json), [generation_verification_config.json](../../experiments/configs/generation_verification_config.json)  
@@ -85,7 +90,7 @@ Raw results: [extraction_review_results.json](../../experiments/results/extracti
 ## 6. Known Limitations & Next Steps
 
 1. **Synthetic Dev Data Bias:** High F1 scores reflect clean synthetic English tenancy agreements; real Malaysian PDFs and OCR scans from Team 1 will introduce layout noise, tables, schedules, and phrasing diversity.
-2. **Transformer Fine-Tuning Pending Frozen Release:** `LegalBertNERModel` and `LegalBertClauseClassifier` are configured and interface-ready, awaiting Team 1's frozen train/validation split for GPU fine-tuning.
+2. **Transformer Fine-Tuning Requires Compute and Better Gold:** The frozen source-gold split now exists, but the optional Legal-BERT wrappers still require PyTorch/Transformers, suitable compute, and manually adjudicated Malaysian labels before transformer results would answer the project research question.
 3. **Offline Prompt-Only Simulation:** The prompt-only LLM baseline defaults to deterministic offline simulation so CI runs without API keys; live external LLM evaluation is supported via `CLAUSECRAFT_ALLOW_EXTERNAL_LLM=1` and `CLAUSECRAFT_LLM_API_KEY`.
 4. **Human Evaluation Pending:** Use `experiments/human_eval_rubric.json` to collect reviewer ratings (completeness, consistency, readability, usefulness, traceability) during the user-study phase.
 5. **Legal Boundary:** Even a 100% verified, all-green draft remains a decision-support draft requiring qualified legal review before binding execution.

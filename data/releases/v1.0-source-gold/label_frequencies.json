@@ -1,0 +1,99 @@
+{
+  "all": {
+    "clause_labels": {
+      "DAMAGE": 48,
+      "EARLY_TERMINATION": 65,
+      "HANDOVER": 75,
+      "NOTICE": 38,
+      "RENEWAL": 60,
+      "RENT": 145,
+      "REPAIRS": 60,
+      "SUBLETTING": 72,
+      "UTILITIES": 113
+    },
+    "documents": 142,
+    "entities": {
+      "EFFECTIVE_DATE": 98,
+      "END_DATE": 126,
+      "LANDLORD": 291,
+      "PROPERTY": 177,
+      "RENT_REVIEW": 64,
+      "START_DATE": 95,
+      "TENANT": 256
+    }
+  },
+  "by_split": {
+    "test": {
+      "clause_labels": {
+        "DAMAGE": 4,
+        "EARLY_TERMINATION": 6,
+        "HANDOVER": 9,
+        "NOTICE": 4,
+        "RENEWAL": 11,
+        "RENT": 18,
+        "REPAIRS": 9,
+        "SUBLETTING": 9,
+        "UTILITIES": 14
+      },
+      "documents": 22,
+      "entities": {
+        "EFFECTIVE_DATE": 15,
+        "END_DATE": 18,
+        "LANDLORD": 38,
+        "PROPERTY": 20,
+        "RENT_REVIEW": 9,
+        "START_DATE": 15,
+        "TENANT": 38
+      }
+    },
+    "train": {
+      "clause_labels": {
+        "DAMAGE": 34,
+        "EARLY_TERMINATION": 49,
+        "HANDOVER": 52,
+        "NOTICE": 25,
+        "RENEWAL": 36,
+        "RENT": 98,
+        "REPAIRS": 44,
+        "SUBLETTING": 51,
+        "UTILITIES": 78
+      },
+      "documents": 99,
+      "entities": {
+        "EFFECTIVE_DATE": 70,
+        "END_DATE": 92,
+        "LANDLORD": 199,
+        "PROPERTY": 100,
+        "RENT_REVIEW": 43,
+        "START_DATE": 66,
+        "TENANT": 175
+      }
+    },
+    "val": {
+      "clause_labels": {
+        "DAMAGE": 10,
+        "EARLY_TERMINATION": 10,
+        "HANDOVER": 14,
+        "NOTICE": 9,
+        "RENEWAL": 13,
+        "RENT": 29,
+        "REPAIRS": 7,
+        "SUBLETTING": 12,
+        "UTILITIES": 21
+      },
+      "documents": 21,
+      "entities": {
+        "EFFECTIVE_DATE": 13,
+        "END_DATE": 16,
+        "LANDLORD": 54,
+        "PROPERTY": 57,
+        "RENT_REVIEW": 12,
+        "START_DATE": 14,
+        "TENANT": 43
+      }
+    }
+  },
+  "dataset_version": "v1.0-source-gold",
+  "manual_annotation_queue_documents": 128,
+  "seed": 42
+}

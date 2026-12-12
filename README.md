@@ -50,14 +50,28 @@ download the approved public sources and reproduce the frozen processed dataset.
 Source, licence, review, duplicate and annotation-candidate records are stored in
 `data/manifests/`.
 
+Build the validated, template-family-safe source-gold release after processing
+ALeaseBERT:
+
+```powershell
+python scripts/build_dataset_release.py
+```
+
+The committed release contains 99 training, 21 validation and 22 protected test IDs.
+Test gold remains ignored. Use `--include-test-gold` only for the controlled final
+evaluation environment.
+
 ## Main documentation
 
 - [`docs/AI_PROJECT_BRIEF.md`](docs/AI_PROJECT_BRIEF.md): project scope and AI hand-off
 - [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md): implementation tasks
 - [`docs/data/processing_report.md`](docs/data/processing_report.md): dataset processing results
+- [`docs/data/annotation_handbook.md`](docs/data/annotation_handbook.md): annotation rules
+- [`docs/data/dataset_datasheet.md`](docs/data/dataset_datasheet.md): release scope and limitations
 - [`docs/model/ARCHITECTURE.md`](docs/model/ARCHITECTURE.md): model and system architecture
 - [`docs/model/API_GUIDE.md`](docs/model/API_GUIDE.md): API usage
 - [`docs/model/EVALUATION_REPORT.md`](docs/model/EVALUATION_REPORT.md): current evaluation results
+- [`docs/model/SOURCE_GOLD_EVALUATION.md`](docs/model/SOURCE_GOLD_EVALUATION.md): real public-source benchmark
 
 ## Demonstration
 
