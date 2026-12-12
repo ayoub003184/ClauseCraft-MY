@@ -1,0 +1,4 @@
+document_a,document_b,reason,reviewer,review_date
+ALB-LEASE-0063,ALB-LEASE-0192,Same lessor lessee and address with the same clause structure; different English translations so text similarity is low (0.03),M1,2026-12-10
+ALB-LEASE-0087,ALB-LEASE-0125,Same lease with Inmobiliaria Calibert; one unofficial and one certified English translation so text similarity is low (0.23),M1,2026-12-10
+ALB-LEASE-0094,ALB-LEASE-0335,Same Basic Lease Contract for flash memory manufacturing equipment; signature copy and execution version (similarity 0.24),M1,2026-12-10
