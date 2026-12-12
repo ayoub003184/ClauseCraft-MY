@@ -75,34 +75,82 @@ OCR_LANG = "eng"
 LOW_OCR_CONFIDENCE = 80  # mean word confidence (0-100) below this is flagged for manual checking
 LOW_NUMBER_CONFIDENCE = 85  # an OCR word with a digit (amount, date, clause no.) below this is listed
 WINDOWS_TESSERACT = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+LOCAL_TESSDATA = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".local")) / "ClauseCraft-MY" / "tessdata"
+
+
+class _PytesseractBackend:
+    def __init__(self, module):
+        self.module = module
+
+    def image_to_data(self, image, lang):
+        return self.module.image_to_data(
+            image, lang=lang, output_type=self.module.Output.DICT
+        )
+
+
+class _TesserocrBackend:
+    """Small adapter exposing tesserocr's TSV output as pytesseract-style columns."""
+
+    def __init__(self, module, tessdata):
+        self.module = module
+        self.tessdata = str(tessdata)
+
+    def image_to_data(self, image, lang):
+        keys = ("level", "page_num", "block_num", "par_num", "line_num", "word_num",
+                "left", "top", "width", "height", "conf", "text")
+        data = {key: [] for key in keys}
+        with self.module.PyTessBaseAPI(path=self.tessdata, lang=lang) as api:
+            api.SetImage(image)
+            tsv = api.GetTSVText(0)
+        for line in tsv.splitlines()[1:]:
+            fields = line.split("\t", 11)
+            if len(fields) < 12:
+                fields.extend([""] * (12 - len(fields)))
+            for key, value in zip(keys, fields):
+                data[key].append(value)
+        return data
 
 
 def setup_ocr():
-    """Load pytesseract and point it at the Tesseract program. Stops with a clear message if missing."""
+    """Load a Tesseract backend, preferring the system program then portable tesserocr."""
     try:
         import pytesseract
     except ImportError:
-        raise SystemExit("--ocr needs pytesseract: pip install pytesseract")
-    cmd = os.environ.get("TESSERACT_CMD")
-    if cmd:
-        pytesseract.pytesseract.tesseract_cmd = cmd
-    elif WINDOWS_TESSERACT.exists():
-        pytesseract.pytesseract.tesseract_cmd = str(WINDOWS_TESSERACT)
+        pytesseract = None
+    if pytesseract is not None:
+        cmd = os.environ.get("TESSERACT_CMD")
+        if cmd:
+            pytesseract.pytesseract.tesseract_cmd = cmd
+        elif WINDOWS_TESSERACT.exists():
+            pytesseract.pytesseract.tesseract_cmd = str(WINDOWS_TESSERACT)
+        try:
+            version = pytesseract.get_tesseract_version()
+            return _PytesseractBackend(pytesseract), str(version)
+        except Exception:
+            pass
+
     try:
-        version = pytesseract.get_tesseract_version()
-    except Exception:
-        raise SystemExit("Tesseract program not found. Install it or set TESSERACT_CMD to tesseract.exe")
-    return pytesseract, str(version)
+        import tesserocr
+    except ImportError:
+        tesserocr = None
+    tessdata = Path(os.environ.get("TESSDATA_PREFIX", LOCAL_TESSDATA))
+    if tesserocr is not None and (tessdata / f"{OCR_LANG}.traineddata").exists():
+        return _TesserocrBackend(tesserocr, tessdata), tesserocr.tesseract_version().splitlines()[0]
+
+    raise SystemExit(
+        "Tesseract OCR is unavailable. Install the Tesseract program or run "
+        "scripts/setup_ocr.py after installing requirements-data.txt."
+    )
 
 
-def ocr_page(page, pytesseract):
+def ocr_page(page, ocr_backend):
     """OCR one page. Returns (blocks of text, mean word confidence or None, doubtful number words).
     Words are grouped by Tesseract's block and line numbers so the output has the same
     shape as PyMuPDF text blocks (one string per block, lines joined by newlines)."""
     from PIL import Image
     pix = page.get_pixmap(dpi=OCR_DPI)
     img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-    data = pytesseract.image_to_data(img, lang=OCR_LANG, output_type=pytesseract.Output.DICT)
+    data = ocr_backend.image_to_data(img, lang=OCR_LANG)
     lines, confs, doubtful = defaultdict(list), [], []
     for i, word in enumerate(data["text"]):
         conf = float(data["conf"][i])

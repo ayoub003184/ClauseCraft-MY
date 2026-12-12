@@ -90,7 +90,7 @@ Raw results: [extraction_review_results.json](../../experiments/results/extracti
 ## 6. Known Limitations & Next Steps
 
 1. **Synthetic Dev Data Bias:** High F1 scores reflect clean synthetic English tenancy agreements; real Malaysian PDFs and OCR scans from Team 1 will introduce layout noise, tables, schedules, and phrasing diversity.
-2. **Transformer Fine-Tuning Requires Compute and Better Gold:** The frozen source-gold split now exists, but the optional Legal-BERT wrappers still require PyTorch/Transformers, suitable compute, and manually adjudicated Malaysian labels before transformer results would answer the project research question.
+2. **Transformer Fine-Tuning Completed on Source Gold:** Legal-BERT NER and clause-classification experiments are now trained and reported in `SOURCE_GOLD_EVALUATION.md`. Manually adjudicated Malaysian labels are still required before those scores answer the Malaysian residential research question.
 3. **Offline Prompt-Only Simulation:** The prompt-only LLM baseline defaults to deterministic offline simulation so CI runs without API keys; live external LLM evaluation is supported via `CLAUSECRAFT_ALLOW_EXTERNAL_LLM=1` and `CLAUSECRAFT_LLM_API_KEY`.
 4. **Human Evaluation Pending:** Use `experiments/human_eval_rubric.json` to collect reviewer ratings (completeness, consistency, readability, usefulness, traceability) during the user-study phase.
 5. **Legal Boundary:** Even a 100% verified, all-green draft remains a decision-support draft requiring qualified legal review before binding execution.

@@ -24,9 +24,15 @@ python -m venv .venv
 python -m pip install -r requirements.txt -r requirements-data.txt
 ```
 
-OCR also requires the external Tesseract program. Team 1 froze data-processing
-version 1.0 using Tesseract 5.5.3. The remaining tests run without Tesseract and
-report the OCR checks as skipped.
+OCR uses the external Tesseract program when available. On Windows, where a system
+installer is unavailable, install the pinned portable backend and English model:
+
+```powershell
+python scripts/setup_ocr.py
+```
+
+Team 1 froze data-processing version 1.0 using Tesseract 5.5.3. OCR engine or model
+changes require a new processing version because text and offsets can change.
 
 ## Tests
 
@@ -78,3 +84,16 @@ evaluation environment.
 ```powershell
 python demo/run_demo.py
 ```
+
+## Optional Legal-BERT experiments
+
+Install a CUDA-enabled PyTorch wheel appropriate for the machine, then:
+
+```powershell
+python -m pip install -r requirements-transformers.txt
+python experiments/train_legalbert_ner.py
+python experiments/train_legalbert_clause_classifier.py
+```
+
+Model weights are written to the ignored `.models/` directory. Reproducible metrics are
+stored under `experiments/results/`.

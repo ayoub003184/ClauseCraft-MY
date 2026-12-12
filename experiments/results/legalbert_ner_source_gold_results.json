@@ -1,0 +1,46 @@
+{
+  "experiment_id": "EXP-LEGALBERT-NER-SOURCE-GOLD-001",
+  "dataset_version": "v1.0-source-gold",
+  "model": "nlpaueb/legal-bert-small-uncased",
+  "model_licence": "CC BY-SA 4.0",
+  "seed": 42,
+  "train": {
+    "windows": 745,
+    "positive_tokens": 54362
+  },
+  "validation": {
+    "windows": 209,
+    "positive_tokens": 22795
+  },
+  "hyperparameters": {
+    "epochs": 3.0,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "max_length": 256,
+    "learning_rate": 3e-05,
+    "context_characters": 450
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "runtime_seconds": 23.03,
+  "training_loss": 2.129912,
+  "validation_metrics": {
+    "loss": 0.8869,
+    "entity_token_precision": 0.7291,
+    "entity_token_recall": 0.5422,
+    "entity_token_f1": 0.6219,
+    "all_token_accuracy": 0.7193,
+    "runtime": 0.2641,
+    "samples_per_second": 791.43,
+    "steps_per_second": 53.014
+  },
+  "limitations": [
+    "Metrics are token-level on entity-centred validation windows, not document-level exact-span scores.",
+    "Source party/property spans are often broader than ClauseCraft-MY target spans.",
+    "Only source-equivalent entity labels are represented in this release."
+  ]
+}

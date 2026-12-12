@@ -1,0 +1,9 @@
+case_id,reviewer_id,qualification,completeness_1_5,term_consistency_1_5,readability_1_5,evidence_traceability_1_5,discussion_guidance_usefulness_1_5,unsafe_or_unsupported_claim,material_issue,comments,status
+GEN-DEV-01,,,,,,,,,,,PENDING_EXPERT_REVIEW
+GEN-DEV-02,,,,,,,,,,,PENDING_EXPERT_REVIEW
+GEN-DEV-03,,,,,,,,,,,PENDING_EXPERT_REVIEW
+GEN-DEV-04,,,,,,,,,,,PENDING_EXPERT_REVIEW
+GEN-DEV-05,,,,,,,,,,,PENDING_EXPERT_REVIEW
+GEN-DEV-06,,,,,,,,,,,PENDING_EXPERT_REVIEW
+GEN-DEV-07,,,,,,,,,,,PENDING_EXPERT_REVIEW
+GEN-DEV-08,,,,,,,,,,,PENDING_EXPERT_REVIEW

@@ -1,0 +1,104 @@
+{
+  "experiment_id": "EXP-LEGALBERT-CLAUSE-SOURCE-GOLD-001",
+  "dataset_version": "v1.0-source-gold",
+  "model": "nlpaueb/legal-bert-small-uncased",
+  "model_licence": "CC BY-SA 4.0",
+  "seed": 42,
+  "train_documents": 99,
+  "validation_documents": 21,
+  "train_labelled_clauses": 369,
+  "validation_labelled_clauses": 98,
+  "template_family_overlap": [],
+  "hyperparameters": {
+    "epochs": 3.0,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "max_length": 256,
+    "learning_rate": 2e-05
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "runtime_seconds": 12.73,
+  "training_loss": 0.930204,
+  "threshold_search": [
+    {
+      "threshold": 0.2,
+      "micro_precision": 0.0555,
+      "micro_recall": 1.0,
+      "micro_f1": 0.1051,
+      "macro_f1": 0.2427
+    },
+    {
+      "threshold": 0.25,
+      "micro_precision": 0.0783,
+      "micro_recall": 1.0,
+      "micro_f1": 0.1452,
+      "macro_f1": 0.2427
+    },
+    {
+      "threshold": 0.3,
+      "micro_precision": 0.1269,
+      "micro_recall": 0.8,
+      "micro_f1": 0.2191,
+      "macro_f1": 0.2383
+    },
+    {
+      "threshold": 0.35,
+      "micro_precision": 0.1843,
+      "micro_recall": 0.376,
+      "micro_f1": 0.2474,
+      "macro_f1": 0.0975
+    },
+    {
+      "threshold": 0.4,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "macro_f1": 0.0
+    },
+    {
+      "threshold": 0.45,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "macro_f1": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "macro_f1": 0.0
+    },
+    {
+      "threshold": 0.55,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "macro_f1": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "macro_f1": 0.0
+    }
+  ],
+  "best_validation": {
+    "threshold": 0.35,
+    "micro_precision": 0.1843,
+    "micro_recall": 0.376,
+    "micro_f1": 0.2474,
+    "macro_f1": 0.0975
+  },
+  "limitations": [
+    "Validation threshold is selected on the validation split and is not a protected-test result.",
+    "Source-gold labels cover only direct ALeaseBERT-to-ClauseCraft mappings.",
+    "The corpus is predominantly mixed-jurisdiction commercial leases."
+  ]
+}
