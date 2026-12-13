@@ -35,7 +35,8 @@ def text_to_document_record(
     Preserves exact character offsets against ``clean_text``.
     """
     raw_text = text
-    clean_text = text.replace("\r\n", "\n").replace("\r", "\n").strip()
+    # Form feeds represent physical pages, including blank first/last pages.
+    clean_text = text.replace("\r\n", "\n").replace("\r", "\n").strip(" \t\n")
 
     # Split pages by form-feed if present, otherwise single page
     raw_pages = clean_text.split("\f")

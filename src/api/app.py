@@ -9,9 +9,16 @@ from typing import Any, Literal
 
 from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from src.api.webhooks import WebhookDispatcher
+from src.api.document_upload import MAX_UPLOAD_BYTES, MAX_TEXT_CHARS, read_upload
+from src.common.document_builder import text_to_document_record
+from src.review.document_profiles import (
+    DocumentType, ReviewPerspective, PROFILES, detect_document_type, profile_catalog, review_profile,
+)
 from src.common.constants import LEGAL_DISCLAIMER, REPO_ROOT
 from src.export.exporter import (
     export_docx_bytes,
@@ -29,8 +36,9 @@ from src.rules.term_sheet import validate_term_sheet
 
 
 class AnalysisRequest(BaseModel):
-    text: str = Field(..., min_length=20, description="Agreement text to extract and review.")
-    perspective: Literal["tenant", "landlord"] = "tenant"
+    text: str = Field(..., min_length=20, max_length=MAX_TEXT_CHARS, description="Agreement text to extract and review.")
+    perspective: ReviewPerspective = "tenant"
+    document_type: DocumentType = "auto"
     source_filename: str = "uploaded_agreement.txt"
     async_mode: bool = False
     webhook_url: str | None = None
@@ -79,10 +87,10 @@ class PlaybookPayload(BaseModel):
 def create_app(webhook_dispatcher: WebhookDispatcher | None = None) -> FastAPI:
     app = FastAPI(
         title="ClauseCraft-MY API",
-        version="1.0.0",
+        version="1.1.0",
         description=(
             "Controlled Malaysian residential tenancy generation, closed-loop verification, "
-            "and evidence-linked tenant/landlord review API. "
+            "and multi-document review with automatic PDF OCR. "
             + LEGAL_DISCLAIMER
         ),
     )
@@ -117,21 +125,39 @@ def create_app(webhook_dispatcher: WebhookDispatcher | None = None) -> FastAPI:
             }
         )
 
-    def _run_analysis(analysis_id: str, text: str, perspective: str, filename: str) -> dict[str, Any]:
-        doc_id = f"MY-UPL-{analysis_id[-4:]}"
-        doc, extraction = extraction_pipeline.extract_text(
-            text=text, document_id=doc_id, source_filename=filename
+    def _run_analysis(analysis_id: str, text: str, perspective: str, filename: str,
+                      document_type: str = "auto", document: dict | None = None,
+                      processing: dict | None = None) -> dict[str, Any]:
+        doc_id = f"MY-UPL-{int(analysis_id[2:], 16):010d}"
+        doc = document if document is not None else text_to_document_record(
+            text, document_id=doc_id, source_id="SRC-UPLOAD", source_filename=filename,
+            jurisdiction="unknown", file_type="txt",
         )
-        findings = playbook_engine.review(
-            doc=doc, extraction=extraction, perspective=perspective, analysis_id=analysis_id
-        )
-        summary = summarizer.summarize(
-            doc=doc, extraction=extraction, perspective=perspective, findings=findings
-        )
+        if len(doc["clean_text"].strip()) < 20:
+            raise HTTPException(400, "Enter at least 20 characters of agreement text.")
+        detection = detect_document_type(doc["clean_text"], document_type)
+        selected_type = detection["document_type"]
+        if perspective not in PROFILES[selected_type]["roles"]:
+            perspective = "neutral"
+        if selected_type == "residential_tenancy":
+            extraction = extraction_pipeline.extract_document(doc)
+            findings = []
+            for role in (["tenant", "landlord"] if perspective == "neutral" else [perspective]):
+                findings.extend(playbook_engine.review(doc, extraction, perspective=role, analysis_id=analysis_id))
+            for index, finding in enumerate(findings, 1):
+                finding["finding_id"] = f"F-{index:04d}"
+            summary = summarizer.summarize(doc, extraction, perspective=perspective, findings=findings)
+            summary["limitations"] = ["Residential review uses the Malaysian tenancy playbook. Confirm jurisdiction and source text."]
+        else:
+            extraction, findings, summary = review_profile(doc, selected_type, perspective, analysis_id)
         record = {
             "analysis_id": analysis_id,
             "status": "completed",
             "perspective": perspective,
+            "document_type": selected_type,
+            "type_detection": detection,
+            "review_method": "tenancy_playbook" if selected_type == "residential_tenancy" else "experimental_rules_v1",
+            "processing": processing or {"ocr_used": False, "page_count": doc["page_count"], "warnings": []},
             "document_id": doc["document_id"],
             "source_filename": filename,
             "disclaimer": LEGAL_DISCLAIMER,
@@ -147,7 +173,7 @@ def create_app(webhook_dispatcher: WebhookDispatcher | None = None) -> FastAPI:
     def _run_analysis_job(job_id: str, analysis_id: str, req: AnalysisRequest) -> None:
         jobs_store[job_id]["status"] = "running"
         try:
-            _run_analysis(analysis_id, req.text, req.perspective, req.source_filename)
+            _run_analysis(analysis_id, req.text, req.perspective, req.source_filename, req.document_type)
             jobs_store[job_id]["status"] = "completed"
             jobs_store[job_id]["resource_id"] = analysis_id
             if req.webhook_url:
@@ -204,6 +230,13 @@ def create_app(webhook_dispatcher: WebhookDispatcher | None = None) -> FastAPI:
     app.state.analyses_store = analyses_store
     app.state.jobs_store = jobs_store
 
+    app.mount("/ui-assets", StaticFiles(directory=REPO_ROOT / "src" / "ui"), name="ui-assets")
+
+    @app.get("/api/v1/document-types")
+    def document_types() -> dict[str, Any]:
+        return {"profiles": profile_catalog(), "upload_formats": ["pdf", "docx", "txt"],
+                "max_upload_mb": 20, "max_pdf_pages": 100, "ocr_language": "eng"}
+
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def serve_ui() -> HTMLResponse:
         ui_path = REPO_ROOT / "src" / "ui" / "index.html"
@@ -250,7 +283,7 @@ def create_app(webhook_dispatcher: WebhookDispatcher | None = None) -> FastAPI:
             background_tasks.add_task(_run_analysis_job, job_id, analysis_id, req)
             return JSONResponse(status_code=202, content={"job_id": job_id, "analysis_id": analysis_id, "status": "queued"})
 
-        rec = _run_analysis(analysis_id, req.text, req.perspective, req.source_filename)
+        rec = _run_analysis(analysis_id, req.text, req.perspective, req.source_filename, req.document_type)
         if req.webhook_url:
             webhooks.dispatch(req.webhook_url, "analysis.completed", "sync", analysis_id, "completed")
         return JSONResponse(status_code=200, content=rec)
@@ -258,22 +291,19 @@ def create_app(webhook_dispatcher: WebhookDispatcher | None = None) -> FastAPI:
     @app.post("/api/v1/analyses/upload")
     async def upload_analysis(
         file: UploadFile = File(...),
-        perspective: Literal["tenant", "landlord"] = Form("tenant"),
+        perspective: ReviewPerspective = Form("tenant"),
+        document_type: DocumentType = Form("auto"),
     ) -> dict[str, Any]:
-        raw_bytes = await file.read()
-        filename = file.filename or "uploaded.txt"
-        if filename.lower().endswith(".docx"):
-            import io
-            from docx import Document as DocxDoc
-
-            d = DocxDoc(io.BytesIO(raw_bytes))
-            text = "\n".join(p.text for p in d.paragraphs if p.text.strip())
-        else:
-            text = raw_bytes.decode("utf-8", errors="replace")
-        if len(text.strip()) < 20:
-            raise HTTPException(status_code=400, detail="Uploaded document contains insufficient readable text.")
+        raw_bytes = await file.read(MAX_UPLOAD_BYTES + 1)
+        filename = (file.filename or "uploaded.txt").replace("\\", "/").rsplit("/", 1)[-1]
         analysis_id = f"A-{uuid.uuid4().hex[:8].upper()}"
-        return _run_analysis(analysis_id, text, perspective, filename)
+        doc_id = f"MY-UPL-{int(analysis_id[2:], 16):010d}"
+        try:
+            parsed = await run_in_threadpool(read_upload, raw_bytes, filename, doc_id)
+        finally:
+            await file.close()
+        return await run_in_threadpool(_run_analysis, analysis_id, "", perspective, filename,
+                                      document_type, parsed["document"], parsed["processing"])
 
     @app.get("/api/v1/analyses/{analysis_id}")
     def get_analysis(analysis_id: str) -> dict[str, Any]:

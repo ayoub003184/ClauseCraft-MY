@@ -85,6 +85,16 @@ evaluation environment.
 python demo/run_demo.py
 ```
 
+## Multi-document workspace
+
+Run `python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000` and open
+<http://127.0.0.1:8000>. Review supports PDF/scanned PDF, DOCX and TXT, with automatic
+type detection for tenancy, employment, services, supply, NDA and sale/purchase
+agreements. The white-and-blue UI uses BIMT's Poppins font and top navigation.
+See [multi-document review](docs/model/MULTI_DOCUMENT_REVIEW.md) for profile limits,
+OCR setup, evidence format and integration details. New domain profiles are
+experimental rules; generation remains residential tenancy only.
+
 ## Optional Legal-BERT experiments
 
 Install a CUDA-enabled PyTorch wheel appropriate for the machine, then:

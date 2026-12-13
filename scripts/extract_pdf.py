@@ -36,7 +36,10 @@ from pathlib import Path, PureWindowsPath
 
 import pymupdf
 
-from structure import detect_schedules, tidy_clauses
+try:
+    from .structure import detect_schedules, tidy_clauses
+except ImportError:  # Direct CLI invocation
+    from structure import detect_schedules, tidy_clauses
 
 pymupdf.TOOLS.mupdf_display_errors(False)  # report problems as warnings instead of console noise
 ROOT = Path(__file__).resolve().parent.parent
