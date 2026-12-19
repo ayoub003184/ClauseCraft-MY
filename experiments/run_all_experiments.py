@@ -41,7 +41,7 @@ from src.verification.verifier import ClosedLoopVerifier
 
 
 def build_generation_dev_cases() -> list[dict[str, Any]]:
-    """10 diverse Malaysian tenancy generation dev cases (normal, landlord/tenant, boundary, lock-in, furnished)."""
+    """Eight diverse synthetic Malaysian tenancy generation development cases."""
     return [
         {
             "case_id": "GEN-DEV-01",

@@ -29,6 +29,11 @@ reviewer, not an automated model.
 
 The final report may state that the packages are prepared. It may state that human review
 is complete only after the completed files identify reviewers and contain their judgements.
+Human rating records use the format documented in `experiments/human_eval_rubric.json`.
+After independent evaluators complete the rubric, summarize the entered scores with
+`python experiments/summarize_human_eval.py experiments/human_eval_rubric.json`.
+The summarizer reports the number of ratings, mean, standard deviation and score counts
+per system and criterion. It returns `not_evaluated` while no ratings have been collected.
 
 ## Permissioned Malaysian agreements
 

@@ -1,7 +1,7 @@
 {
   "experiment_id": "EXP-TEAM2-GENERATION-VERIFICATION-DEV-001",
   "dataset_version": "dev-synthetic-v0.1",
-  "note": "Three-way comparison (Fixed-Template vs Prompt-Only LLM vs Proposed Hybrid) + Injected-Defect Verification Benchmark on 10 development tenancy term sheets.",
+  "note": "Three-way comparison (Fixed-Template vs Prompt-Only LLM vs Proposed Hybrid) on eight synthetic development tenancy term sheets, plus an injected-defect verification benchmark.",
   "seed": 42,
   "clause_library_id": "MY-RES-TENANCY-LIB",
   "clause_library_version": "1.0.0",
