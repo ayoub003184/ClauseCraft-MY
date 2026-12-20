@@ -8,11 +8,52 @@ produce an explicit not-evaluated status.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import statistics
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
+
+
+CSV_SCORE_COLUMNS = {
+    "completeness_1_5": "expert_completeness",
+    "term_consistency_1_5": "expert_term_consistency",
+    "readability_1_5": "expert_readability",
+    "evidence_traceability_1_5": "expert_evidence_traceability",
+    "discussion_guidance_usefulness_1_5": "expert_guidance_usefulness",
+}
+
+
+def load_records(path: Path) -> list[dict[str, Any]]:
+    if path.suffix.lower() == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        records = []
+        for row in rows:
+            scores = {}
+            for column, criterion in CSV_SCORE_COLUMNS.items():
+                value = (row.get(column) or "").strip()
+                if value:
+                    try:
+                        scores[criterion] = int(value)
+                    except ValueError as exc:
+                        raise ValueError(f"{column} must contain an integer from 1 to 5.") from exc
+            if scores:
+                reviewer = (row.get("reviewer_id") or "").strip()
+                case_id = (row.get("case_id") or "").strip()
+                if not reviewer or not case_id:
+                    raise ValueError("A rated CSV row must include reviewer_id and case_id.")
+                records.append({
+                    "evaluator_id": reviewer,
+                    "task": "generation",
+                    "case_id": case_id,
+                    "system": "clausecraft_my_hybrid",
+                    "criterion_scores": scores,
+                })
+        return records
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload.get("evaluator_records", [])
 
 
 def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -49,8 +90,7 @@ def main() -> None:
     parser.add_argument("input", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    payload = json.loads(args.input.read_text(encoding="utf-8"))
-    result = summarize(payload.get("evaluator_records", []))
+    result = summarize(load_records(args.input))
     rendered = json.dumps(result, indent=2, ensure_ascii=False)
     if args.output:
         args.output.write_text(rendered + "\n", encoding="utf-8")
