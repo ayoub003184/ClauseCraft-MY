@@ -12,7 +12,7 @@ DATASET_DEV_VERSION = "dev-synthetic-v0.1"
 DATASET_RELEASE_VERSION = "v1.0-source-gold"
 PROCESSING_VERSION = "v1.0"
 
-# 18 defined entity labels (aligned with Team 1 & AI_PROJECT_BRIEF.md Section 13)
+# Entity labels supported by the annotation and extraction schemas
 ENTITY_LABELS = [
     "AGREEMENT_TITLE",
     "LANDLORD",

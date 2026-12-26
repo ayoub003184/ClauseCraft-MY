@@ -29,7 +29,7 @@ No official government standard tenancy template was found: the proposed Residen
 
 ## Notes on Malay-language searching
 
-- Searching in Malay is within scope, but agreements written in Malay or bilingual agreements are a future extension in `AI_PROJECT_BRIEF.md`, so they are recorded here and not added to v1.
+- Searching in Malay is within scope, but agreements written in Malay or bilingual agreements are a future extension and are recorded here without being added to v1.
 - Malay queries return many Indonesian documents. Indonesian templates use different legal terms and law, so they must not be treated as Malaysian data.
 
 ## Sources

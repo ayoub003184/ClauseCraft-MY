@@ -69,8 +69,7 @@ evaluation environment.
 
 ## Main documentation
 
-- [`docs/AI_PROJECT_BRIEF.md`](docs/AI_PROJECT_BRIEF.md): project scope and AI hand-off
-- [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md): implementation tasks
+- [Results notebook](notebooks/ClauseCraft-MY_Results.ipynb): visual exploration of data and recorded evaluations
 - [`docs/data/processing_report.md`](docs/data/processing_report.md): dataset processing results
 - [`docs/data/annotation_handbook.md`](docs/data/annotation_handbook.md): annotation rules
 - [`docs/data/dataset_datasheet.md`](docs/data/dataset_datasheet.md): release scope and limitations
@@ -78,6 +77,20 @@ evaluation environment.
 - [`docs/model/API_GUIDE.md`](docs/model/API_GUIDE.md): API usage
 - [`docs/model/EVALUATION_REPORT.md`](docs/model/EVALUATION_REPORT.md): current evaluation results
 - [`docs/model/SOURCE_GOLD_EVALUATION.md`](docs/model/SOURCE_GOLD_EVALUATION.md): real public-source benchmark
+
+## Results notebook
+
+The notebook reads the committed release manifests, synthetic fixtures and saved evaluation
+results. It includes executed charts and can be rerun from the repository root.
+
+```powershell
+python -m pip install -r requirements-notebook.txt
+python -m jupyter lab notebooks/ClauseCraft-MY_Results.ipynb
+```
+
+The notebook does not require private test annotations or model weights. Source-gold
+annotations retain the CC BY-NC 4.0 terms described in
+`data/releases/v1.0-source-gold/NOTICE.md`.
 
 ## Demonstration
 
