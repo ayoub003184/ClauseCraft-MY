@@ -24,9 +24,15 @@ python -m venv .venv
 python -m pip install -r requirements.txt -r requirements-data.txt
 ```
 
-OCR also requires the external Tesseract program. Team 1 froze data-processing
-version 1.0 using Tesseract 5.5.3. The remaining tests run without Tesseract and
-report the OCR checks as skipped.
+OCR uses the external Tesseract program when available. On Windows, where a system
+installer is unavailable, install the pinned portable backend and English model:
+
+```powershell
+python scripts/setup_ocr.py
+```
+
+Team 1 froze data-processing version 1.0 using Tesseract 5.5.3. OCR engine or model
+changes require a new processing version because text and offsets can change.
 
 ## Tests
 
@@ -63,8 +69,7 @@ evaluation environment.
 
 ## Main documentation
 
-- [`docs/AI_PROJECT_BRIEF.md`](docs/AI_PROJECT_BRIEF.md): project scope and AI hand-off
-- [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md): implementation tasks
+- [Results notebook](notebooks/ClauseCraft-MY_Results.ipynb): visual exploration of data and recorded evaluations
 - [`docs/data/processing_report.md`](docs/data/processing_report.md): dataset processing results
 - [`docs/data/annotation_handbook.md`](docs/data/annotation_handbook.md): annotation rules
 - [`docs/data/dataset_datasheet.md`](docs/data/dataset_datasheet.md): release scope and limitations
@@ -73,8 +78,45 @@ evaluation environment.
 - [`docs/model/EVALUATION_REPORT.md`](docs/model/EVALUATION_REPORT.md): current evaluation results
 - [`docs/model/SOURCE_GOLD_EVALUATION.md`](docs/model/SOURCE_GOLD_EVALUATION.md): real public-source benchmark
 
+## Results notebook
+
+The notebook reads the committed release manifests, synthetic fixtures and saved evaluation
+results. It includes executed charts and can be rerun from the repository root.
+
+```powershell
+python -m pip install -r requirements-notebook.txt
+python -m jupyter lab notebooks/ClauseCraft-MY_Results.ipynb
+```
+
+The notebook does not require private test annotations or model weights. Source-gold
+annotations retain the CC BY-NC 4.0 terms described in
+`data/releases/v1.0-source-gold/NOTICE.md`.
+
 ## Demonstration
 
 ```powershell
 python demo/run_demo.py
 ```
+
+## Multi-document workspace
+
+Run `python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000` and open
+<http://127.0.0.1:8000>. Review supports PDF/scanned PDF, DOCX and TXT, with automatic
+type detection for tenancy, employment, services, supply, NDA and sale/purchase
+agreements. The white-and-blue UI uses BIMT's Poppins font and top navigation.
+See [multi-document review](docs/model/MULTI_DOCUMENT_REVIEW.md) for profile limits,
+OCR setup, evidence format and integration details. New domain profiles are
+experimental rules; generation remains residential tenancy only.
+
+## Optional Legal-BERT experiments
+
+Install a CUDA-enabled PyTorch wheel appropriate for the machine, then:
+
+```powershell
+python -m pip install -r requirements-transformers.txt
+python experiments/train_legalbert_ner.py
+python experiments/train_legalbert_clause_classifier.py
+```
+
+Model weights are written to the ignored `.models/` directory. Reproducible metrics are
+stored under `experiments/results/`.

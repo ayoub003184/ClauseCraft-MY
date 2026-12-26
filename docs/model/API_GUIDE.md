@@ -25,7 +25,8 @@ uvicorn src.api.app:app --reload --port 8000
 | `GET` | `/api/v1/contracts/{contract_id}/export?format=docx\|pdf\|json\|report` | Export DRAFT DOCX, PDF, structured JSON, or Markdown review report |
 | `POST` | `/api/v1/contracts/{contract_id}/handoff-signature` | Mock e-signature handoff (returns **HTTP 409** unless contract is verified AND human-approved) |
 | `POST` | `/api/v1/analyses` | Extract and review raw agreement text (supports `async_mode` + `webhook_url`) |
-| `POST` | `/api/v1/analyses/upload` | Upload `.txt` or `.docx` agreement for extraction & party-specific review |
+| `POST` | `/api/v1/analyses/upload` | Upload PDF (automatic OCR), DOCX or TXT with `document_type` and `perspective` |
+| `GET` | `/api/v1/document-types` | List review profiles, roles and upload limits |
 | `GET` | `/api/v1/analyses/{analysis_id}` | Retrieve full analysis (extraction, summary, findings) |
 | `GET` | `/api/v1/analyses/{analysis_id}/findings` | Retrieve evidence-linked findings only |
 | `GET` / `POST` | `/api/v1/playbooks` | List or register custom versioned tenant/landlord playbooks |

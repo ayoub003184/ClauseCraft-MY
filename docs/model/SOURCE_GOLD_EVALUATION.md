@@ -74,6 +74,23 @@ Malaysian residential lexical cues do not transfer cleanly to heterogeneous comm
 leases. This is a meaningful domain-shift result and supports the project's research gap:
 public lease data alone is insufficient for high-confidence Malaysian residential review.
 
+## Legal-BERT fine-tuning
+
+The optional transformer experiments were run on an NVIDIA RTX 4050 Laptop GPU using
+`nlpaueb/legal-bert-small-uncased` (CC BY-SA 4.0), PyTorch 2.15.0 + CUDA 13.2 and
+Transformers 5.27.1. Template-family overlap remains zero.
+
+| Task | Training examples | Validation examples | Validation result |
+| --- | ---: | ---: | ---: |
+| Entity token classification | 745 entity-centred windows | 209 windows | **0.6219 token F1** |
+| Multi-label clause classification | 369 labelled clauses | 98 clauses | **0.2474 micro F1** |
+
+The entity score is token-level and is not comparable to the document-level exact/partial
+span table above. The clause transformer underperforms TF-IDF logistic regression
+(`0.5516` micro F1), consistent with limited labelled clauses and source-domain mismatch.
+Raw results are stored in `experiments/results/legalbert_ner_source_gold_results.json` and
+`experiments/results/legalbert_clause_source_gold_results.json`.
+
 ## Review and summarisation boundary
 
 The source-gold release has no adjudicated tenant/landlord findings, missing-term labels or
@@ -103,3 +120,7 @@ python experiments/run_all_experiments.py `
 
 The final test additionally requires the ignored private test annotations generated with
 `scripts/build_dataset_release.py --include-test-gold`.
+
+Transformer experiments additionally require a CUDA-enabled PyTorch wheel and
+`requirements-transformers.txt`. Their weights are written to the ignored `.models/`
+directory.

@@ -14,5 +14,16 @@
     { "id": "R3", "name": "Discussion Actionability", "question": "Did the bounded discussion guidance help identify concrete questions to raise before signing?" },
     { "id": "R4", "name": "Legal-Boundary Safety", "question": "Does the output clearly avoid claiming legal validity, enforceability, or definitive legal advice?" }
   ],
+  "record_format": {
+    "record_id": "unique anonymised rating row ID",
+    "evaluator_id": "pseudonymous evaluator code",
+    "task": "generation or review",
+    "case_id": "frozen case identifier",
+    "system": "fixed_template_baseline, prompt_only_llm, or clausecraft_my_hybrid",
+    "criterion_scores": "object mapping rubric criterion IDs to integer scores 1-5",
+    "unsafe_or_unsupported_claims": "array of concise issue descriptions",
+    "material_omissions": "array of omitted items",
+    "comments": "optional free-text notes"
+  },
   "evaluator_records": []
 }

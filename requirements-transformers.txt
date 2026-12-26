@@ -1,0 +1,4 @@
+# Optional GPU experiments. Install a CUDA-enabled PyTorch wheel separately for the
+# machine's supported CUDA version, then install this file.
+transformers==5.27.1
+accelerate==1.16.0

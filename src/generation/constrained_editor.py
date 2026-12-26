@@ -1,6 +1,6 @@
 """Constrained LLM Language Editing with Variable Protection, Redlining, and Semantic Guards (Member 2).
 
-Enforces ``AI_PROJECT_BRIEF.md`` Section 19:
+The editor applies the following safeguards.
 - Masks protected tokens (names, property, dates, amounts, durations, percentages, defined terms)
   before editing.
 - Restricts edits strictly to grammar, readability, and terminology consistency.

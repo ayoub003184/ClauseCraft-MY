@@ -25,7 +25,7 @@
   "properties": {
     "finding_id": { "type": "string" },
     "analysis_id": { "type": "string" },
-    "perspective": { "enum": ["tenant", "landlord"] },
+    "perspective": { "enum": ["neutral", "tenant", "landlord", "employee", "employer", "client", "provider", "buyer", "supplier", "seller", "disclosing_party", "receiving_party"] },
     "category": { "enum": ["red", "amber", "green", "grey", "informational"] },
     "severity": { "enum": ["high", "medium", "low", "info"] },
     "topic": { "type": "string" },

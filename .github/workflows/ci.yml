@@ -1,0 +1,45 @@
+name: ClauseCraft-MY CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Tesseract OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes tesseract-ocr tesseract-ocr-eng
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-data.txt
+
+      - name: Run model, API and integration tests
+        run: python -m pytest
+
+      - name: Run data and OCR tests
+        run: python tests/run_tests.py
+
+      - name: Check release files do not contain protected test gold
+        run: |
+          test ! -f data/releases/v1.0-source-gold/annotations_test.private.jsonl
+          test ! -f data/releases/v1.0-source-gold/annotations_all.private.jsonl
+
